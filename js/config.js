@@ -35,16 +35,25 @@ const BOARDS = [
 const SEED_POSTS = [
   { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n 원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n 유진이 대학가는게 너무 보고싶었어요 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨진 기분이었습니다.\n 팬미팅은 제 이뤄질 수 없는 사심이었어요.......\n 요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n 아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n 우리 평생 스급해요 ♡/n 당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다!/n 모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
 //자유게시판 글
+  { id:"p12", board:"free", nick:"S931", title:"아니 ㅅㅂ 나 한소장 과팅 깜카 갔었던 팬인데", text:"저사람 세성길짱이었다고? 구라치지마", likes:67, time:"5월 7일",
+    comments:[
+      { id:"c120", nick:"S893", text:"너네도 몰랐던거였음?", likes:0, time:"5월 7일",
+         repilies:[{id:"r120", nick:"S931 (글쓴이)", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", like:0, time:"5월 7일"}]},
+      { id:"c121", nick:"S260", text:"액자식 구성의 깜짝카메라", likes:0, time:"5월 7일",
+         repilies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", like:0, time:"5월 7일"}]},
+      { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
+         repilies:[{id:"r122", nick:"S931 (글쓴이)", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", like:0, time:"5월 7일"}]}]},
+  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n 한소장님 이상형\n 잘 알아들엇습니다.", likes:13, time:"5월 7일",
+    comments:[]},
   { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
       { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
       { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}]},
 //비밀게시판 글
-  { id:"p32", board:"secret", nick:"S807", text:"야 성현제 미친ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
-  { id:"p32", board:"secret", nick:"S530", text:"미인계 지렷다고 생각했는데 샹 세성길짱ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n 그 자리가 내 자리였어야 했어", likes:0, time:"5월 7일",
+  { id:"p34", board:"secret", nick:"S807", text:"마지막에 인터뷰 좀 룽하다.. 한소장님 오래 사세요", likes:1, time:"5월 7일", comments:[] },
+  { id:"p33", board:"secret", nick:"S530", text:"미인계 지렷다고 생각했는데 샹 세성길짱ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n ...그 자리가 내 자리였어야 했어", likes:0, time:"5월 7일",
     comments:[
-       {id:"c320", nick:"S011", text:"조카랑 같이 보다가 생일선물로 갖고싶대서 식은땀흘림", likes:0, time:"5월 7일"}
-    ] },
+      {id:"c330", nick:"S480", text:"내말이", likes:0, time:"5월 7일"}] },
   { id:"p32", board:"secret", nick:"S217", text:"야 성현제 미친ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
   { id:"p31", board:"secret", nick:"S744", text:"뭐임?", likes:0, time:"5월 7일", comments:[] },
   { id:"p30", board:"secret", nick:"S735", text:"저요 제발 저요 한소장님싸인받고싶은사람제발저요 하 내가리뺏어가서당연하다는듯이살지마", likes:0, time:"5월 7일",
