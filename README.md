@@ -1,0 +1,35 @@
+# 갤럭시 이벤트 웹페이지
+
+GitHub Pages에 올려서 쓰는 정적 웹페이지입니다. 폴더 구조 그대로 저장소 루트에 올리세요.
+
+```
+index.html          폰 프레임 + 홈 화면(앱 아이콘)
+css/
+  base.css          공통 (프레임, 상태바, 내비게이션 바, 홈 화면)
+  everytime.css     에브리타임
+  huntalk.css       헌톡
+  messages.css      메시지(문자)   ※ huntalk.css 뒤에 불러와야 함
+  instagram.css     인스타그램
+  youtube.css       유튜브
+  gallery.css       갤러리
+js/
+  config.js         ★ 이벤트 운영자 설정 (내용 수정은 대부분 여기서)
+  core.js           공통 기능 (저장, 화면 전환, 아이콘 함수)
+  everytime.js      에브리타임 화면 + 동작
+  huntalk.js        헌톡 화면 + 동작
+  messages.js       메시지 앱
+  instagram.js      인스타그램
+  youtube.js        유튜브
+  gallery.js        갤러리
+  main.js           시작 화면 설정 (맨 마지막에 실행)
+```
+
+## 자주 하는 수정
+- 글, 대화, 영상, 사진 내용 → `js/config.js`
+- 접속 시 처음 열리는 화면 → `js/main.js` 맨 아래 (`show("comm")`)
+- 앱 모양/색 → 해당 앱의 `css/*.css`
+- 새 앱 추가 → `js/새앱.js` 작성 (`addViews()`로 화면 등록, `BACK`/`ON_OPEN` 등록) 후 `index.html`에 `<script>`와 홈 아이콘 추가
+
+## 주의
+- `index.html`에서 script 순서를 바꾸지 마세요 (config → core → 앱들 → main).
+- 설정 데이터를 바꿨는데 반영이 안 되면 `js/core.js`의 `KEY` 뒤 숫자를 올리세요 (브라우저에 저장된 데이터 초기화).

@@ -1,0 +1,90 @@
+/* 에브리타임 (홈 탭, 게시판, 글 상세, 글쓰기) */
+.clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.more{display:none;font-size:13px;color:#999;margin:-2px 0 8px}
+.ptitle{font-weight:700;font-size:16px;margin-top:8px}
+.ptitle+.txt{margin-top:4px!important}
+#comm{background:#f4f5f7}
+.inp{flex:none;display:flex;gap:8px;padding:8px 12px;background:#fff;border-top:1px solid #eee;align-items:center}
+.inp input,.inp textarea{flex:1;border:0;background:#f0f1f3;border-radius:18px;padding:10px 14px;font:inherit;font-size:14px;outline:none;resize:none}
+.inp button{border:0;background:var(--blue);color:#fff;border-radius:16px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.replyto{font-size:12px;color:var(--blue);padding:6px 16px;background:#eef2ff;display:none;justify-content:space-between}
+.fab{position:absolute;right:18px;bottom:60px;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-size:26px;border:0;box-shadow:0 4px 12px rgba(59,108,255,.5);cursor:pointer}
+.write{padding:14px;background:#fff;flex:1;display:flex;flex-direction:column;gap:10px}
+.write textarea{flex:1;border:0;outline:none;font:inherit;font-size:16px;resize:none}
+.write .note{font-size:12px;color:#999}
+.etabs div.on{color:#c62917}
+.etfab{background:#c62917;box-shadow:0 4px 12px rgba(198,41,23,.45);font-size:22px}
+.bi{padding:14px 18px;border-bottom:1px solid #f1f1f1;cursor:pointer}
+.bn{font-size:15px;font-weight:700}
+.bp{font-size:12.5px;color:#888;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et{padding:14px 16px;border-bottom:1px solid #eee;cursor:pointer}
+.et .ptitle{margin:0 0 4px}
+.et .txt{font-size:14px;line-height:1.45;color:#444;white-space:pre-wrap;word-break:break-all;margin:0}
+.et .more{margin:2px 0 0}
+.etm{display:flex;gap:8px;font-size:12px;color:#999;margin-top:8px;align-items:center}
+.etm .r{margin-left:auto;display:flex;gap:10px}
+.etm b{display:inline-flex;align-items:center;gap:3px;font-weight:400}
+.up{color:#c62917}
+.cc{color:#1ba5a5}
+.dp{padding:14px 16px;border-bottom:1px solid #eee}
+.dau{display:flex;gap:10px;align-items:center}
+.pf{width:36px;height:36px;border-radius:50%;background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.pf.s{width:24px;height:24px;font-size:12px}
+.pf svg{width:62%;height:62%}
+.dn{font-weight:700;font-size:14px}
+.dn small,.ech small{color:#999;font-weight:400;margin-left:4px}
+.dt{font-size:11.5px;color:#999;margin-top:1px}
+.dtx{font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+.ec{padding:12px 16px;border-bottom:1px solid #f1f1f1}
+.ec.re{background:#f6f6f6;padding-left:40px}
+.ech{display:flex;align-items:center;gap:8px;font-size:13px}
+.ech b{font-weight:700}
+.ech small.op{color:#c62917;font-weight:700}
+.ea{margin-left:auto;display:flex;gap:10px}
+.ea button{background:none;border:0;color:#999;cursor:pointer;display:flex}
+.ea button.on{color:#c62917}
+.ect{font-size:14px;line-height:1.5;margin:6px 0 4px;white-space:pre-wrap;word-break:break-all}
+.ecm{font-size:11.5px;color:#999;display:flex;gap:8px;align-items:center}
+.replyto{background:#fdecea;color:#c62917}
+.etinp button{background:none;color:#c62917;font-size:20px;padding:4px 8px}
+.etbar{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:#fff;font-weight:700;font-size:17px;color:#222}
+.etbar .rt{margin-left:auto;display:flex;gap:16px}
+.etbar .rt span,.etbar svg{display:flex;cursor:pointer}
+#blbody{padding:0 12px}
+.card{background:#fff;border-radius:14px;margin-top:10px;overflow:hidden}
+.todo{width:62%;padding:12px 14px;font-size:12px;color:#999;margin-top:12px}
+.todo .ct{color:#222;font-weight:700;font-size:13px}
+.todo .cd{margin:2px 0 10px}
+.todo .tb{display:flex;gap:14px}
+.todo .tb span{display:flex;align-items:center;gap:3px;cursor:pointer}
+.sh{display:flex;align-items:center;margin:24px 4px 0;font-size:16px}
+.sh .mr{margin-left:auto;font-size:12px;color:#999;display:flex;align-items:center;gap:2px;cursor:pointer}
+.card .bi{display:flex;align-items:center;gap:14px;padding:13px 16px;border:0}
+.card .bn{font-size:13.5px;font-weight:500;width:84px;flex:none}
+.card .bp{margin:0;flex:1;min-width:0;font-size:13px}
+.nb{font-style:normal;background:#c62917;color:#fff;width:15px;height:15px;border-radius:50%;font-size:9px;display:flex;align-items:center;justify-content:center;flex:none}
+.pcard{padding:14px 16px;cursor:pointer}
+.pt{display:flex;align-items:center;gap:8px;font-size:13px}
+.pt .pd{margin-left:auto;font-size:11px;color:#aaa}
+.pc{font-size:14px;line-height:1.45;margin:10px 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pb{display:flex;align-items:center;font-size:11.5px;color:#aaa}
+.pb .r{margin-left:auto;display:flex;gap:10px}
+.pb b,.hr b{display:inline-flex;align-items:center;gap:3px;font-weight:400;font-size:12px}
+.lec{padding:14px 16px}
+.stars{color:#f5a623;font-size:13px;letter-spacing:1px;margin-bottom:6px}
+.lt{font-size:13.5px;line-height:1.45}
+.hr{display:flex;align-items:center;gap:12px;padding:13px 16px;font-size:13.5px;cursor:pointer}
+.hd{font-size:11.5px;color:#aaa;width:46px;flex:none}
+.hp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hr .r{display:flex;gap:8px}
+.etb{display:flex;gap:10px;align-items:flex-start}
+.etc{flex:1;min-width:0}
+.th{width:64px;height:64px;border-radius:8px;background-size:cover;background-position:center;flex:none}
+.dimg{width:100%;border-radius:8px;margin-top:10px;display:block}
+.lkb{background:none;border:0;color:#c62917;display:inline-flex;align-items:center;gap:3px;font-size:12px;cursor:pointer;font-family:inherit;padding:0}
+.ect .to{color:#c62917;font-weight:500}
+.wtool{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid #eee}
+.pbtn{display:flex;align-items:center;gap:6px;font-size:14px;color:#555;cursor:pointer}
+.prev{display:flex;gap:8px;flex-wrap:wrap}
+.prev div{position:relative;width:72px;height:72px;border-radius:8px;background-size:cover;background-position:center}
+.prev i{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#333;color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}

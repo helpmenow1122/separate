@@ -1,0 +1,6 @@
+/* 메시지(문자) 앱 - huntalk.css 이후에 불러와야 합니다 */
+.sms .bub{background:#e9ecef}
+.sms .me .bub{background:var(--blue);color:#fff}
+.sms .rh,.sms .rin{background:#fff}
+.sms .rin button{background:var(--blue);color:#fff}
+.sms .tm{color:#999}

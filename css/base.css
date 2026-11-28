@@ -1,0 +1,50 @@
+/* 공통: 폰 프레임, 상태바, 내비게이션 바, 홈 화면, 공용 부품 */
+:root{--bg:#0b0b0f;--yellow:#fee500;--blue:#3b6cff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);font-family:"Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.device{position:relative;width:min(400px,calc(100vw - 16px),calc((100vh - 16px) * 9 / 19.5));width:min(400px,calc(100vw - 16px),calc((100dvh - 16px) * 9 / 19.5));aspect-ratio:9/19.5;background:#111;border-radius:44px;padding:10px;box-shadow:0 0 0 2px #2b2b33,0 0 0 4px #0a0a0d,0 30px 80px rgba(0,0,0,.6)}
+.device::before,.device::after{content:"";position:absolute;right:-5px;width:4px;border-radius:2px;background:#2b2b33}
+.device::before{top:150px;height:50px}
+.device::after{top:230px;height:90px}
+.screen{position:absolute;inset:10px;background:#fff;border-radius:34px;overflow:hidden;display:flex;flex-direction:column}
+.cam{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:#000;z-index:100;box-shadow:0 0 0 2px #1a1a1f}
+button,input,textarea{font-family:inherit}
+.status{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:13px;font-weight:600;z-index:90;color:#111}
+.status.light{color:#fff}
+.status .r{display:flex;gap:6px;align-items:center;font-size:11px}
+.bat{display:inline-block;width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px;position:relative}
+.bat::after{content:"";position:absolute;inset:1px;width:75%;background:currentColor;border-radius:1px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:44px;display:flex;justify-content:center;align-items:center;gap:40px;z-index:100;background:#fff;color:#222}
+.nav.dark{background:transparent;color:#fff}
+.nav button{background:none;border:0;width:56px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:inherit}
+.nav i{display:block}
+.nav .rc{width:2px;height:16px;background:currentColor;box-shadow:7px 0 0 currentColor,-7px 0 0 currentColor}
+.nav .hm{width:16px;height:16px;border:2px solid currentColor;border-radius:50%}
+.nav .bk{width:11px;height:11px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px}
+.view{position:absolute;inset:0;display:none;flex-direction:column;padding-bottom:44px}
+.view.on{display:flex}
+.body{flex:1;overflow-y:auto}
+#home{background:linear-gradient(160deg,#1c2b5a,#5b3a8c 55%,#c0577a)}
+.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding:30px 22px;margin-top:0}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;cursor:pointer}
+.ico{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.dock{height:90px}
+.hdr{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #eee;font-weight:700;font-size:18px}
+.hdr button{background:none;border:0;font-size:20px;cursor:pointer;color:#222}
+.lk{background:none;border:0;cursor:pointer;font-size:13px;color:#777;display:inline-flex;align-items:center;gap:3px}
+.lk.on{color:#ff3b5c;font-weight:700}
+.empty{text-align:center;color:#aaa;padding:60px 0;font-size:14px}
+.tabs{flex:none;display:flex;border-top:1px solid #eee;background:#fff;padding-bottom:4px}
+.tabs div{flex:1;text-align:center;padding:10px 0;font-size:12px;color:#aaa;cursor:pointer}
+.tabs div.on{color:#222;font-weight:700}
+.tabs div span{display:block;font-size:20px}
+.av{width:46px;height:46px;border-radius:17px;background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;padding:8px 16px;border-radius:18px;opacity:0;transition:.3s;pointer-events:none;z-index:200}
+.toast.on{opacity:1}
+.pic{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:90px;background-size:cover;background-position:center}
+.ico{overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.ico svg{width:100%;height:100%;display:block}
+.tabs svg{display:block;margin:0 auto 3px}
+.hdr button svg{display:block}
+.av svg{width:62%;height:62%}

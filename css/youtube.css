@@ -1,0 +1,21 @@
+/* 유튜브 */
+.ytlogo{display:flex;align-items:center;gap:4px;font-weight:700;font-size:18px;letter-spacing:-.5px}
+.ytlogo i{background:#f00;color:#fff;border-radius:6px;font-style:normal;font-size:10px;padding:3px 7px}
+.chips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;flex:none}
+.chips span{flex:none;background:#f0f0f0;border-radius:8px;padding:6px 12px;font-size:13px}
+.chips span:first-child{background:#111;color:#fff}
+.yv{margin-bottom:14px;cursor:pointer}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:64px;background-size:cover;background-position:center}
+.dur{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.8);color:#fff;font-size:12px;padding:1px 5px;border-radius:4px;font-family:inherit}
+.play{position:absolute;width:56px;height:56px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.yi{display:flex;gap:10px;padding:10px 12px}
+.yi .av{width:36px;height:36px;border-radius:50%;font-size:18px}
+.yi .tt{font-weight:500;font-size:14.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.yi .sub{font-size:12px;color:#606060;margin-top:3px}
+.ywt{padding:10px 14px 4px;font-weight:700;font-size:17px;line-height:1.35}
+.ywm{padding:0 14px;font-size:12px;color:#606060}
+.ych{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.ych b{font-size:14px}
+.sbtn{margin-left:auto;border:0;border-radius:18px;background:#111;color:#fff;padding:8px 14px;font-size:13px;font-weight:500;cursor:pointer}
+.sbtn.on{background:#f0f0f0;color:#111}
+.ywd{margin:6px 14px 20px;background:#f2f2f2;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.5;white-space:pre-wrap}
