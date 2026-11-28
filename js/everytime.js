@@ -51,9 +51,9 @@ function renderBoards(){
   const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
+    if(b.off) return `<div class="bi" onclick="toast('사용할 수 없는 게시판입니다')"><div class="bn">${b.name}</div><div class="bp"></div></div>`;
     const l=S.posts.find(p=>p.board===b.id);
-    return `<div class="bi" onclick="openBoard('${b.id}')"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")
-   +DISABLED_BOARDS.map(n=>`<div class="bi" onclick="toast('사용할 수 없는 게시판입니다')"><div class="bn">${n}</div><div class="bp"></div></div>`).join("")+'</div>';
+    return `<div class="bi" onclick="openBoard('${b.id}')"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
   h+=sh("실시간 인기 글")+hot.slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
   h+=sh("최근 강의평")+LECTURES.map(l=>`<div class="card lec"><div class="stars">${"★".repeat(l.stars)}${"☆".repeat(5-l.stars)}</div><div class="lt"><b>${esc(l.course)}</b> ${esc(l.text)}</div></div>`).join("");
   h+=sh("HOT 게시물")+'<div class="card list">'+hot.slice(0,4).map(p=>`<div class="hr" onclick="openPostFrom('${p.id}')"><span class="hd">${esc(p.time)}</span><span class="hp">${esc(pv(p))}</span>${cnt(p)}</div>`).join("")+'</div>';
