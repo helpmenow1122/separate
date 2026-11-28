@@ -2,22 +2,22 @@
 addViews(`
 <!-- COMMUNITY (에브리타임 UI) -->
 <section class="view" id="boards" style="top:34px;background:#f4f4f6">
-  <div class="etbar"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 10a7 7 0 0 0 14 0" fill="none" stroke="#c62917" stroke-width="3" stroke-linecap="round"/><circle cx="17.5" cy="5" r="2" fill="#c62917"/></svg><span id="school">에브리대학교</span><span class="rt"><span onclick="toast('사용할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('사용할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('사용할 수 없습니다')">${ic('menu',22)}</span></span></div>
+  <div class="etbar"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 10a7 7 0 0 0 14 0" fill="none" stroke="#c62917" stroke-width="3" stroke-linecap="round"/><circle cx="17.5" cy="5" r="2" fill="#c62917"/></svg><span id="school">에브리대학교</span><span class="rt"><span onclick="toast('접근할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('menu',22)}</span></span></div>
   <div class="body" id="blbody"></div>
-  <div class="tabs etabs"><div class="on"><span>${ic('home',22)}</span>홈</div><div onclick="toast('사용할 수 없습니다')"><span>${ic('calendar',22)}</span>시간표</div><div onclick="toast('사용할 수 없습니다')"><span>${ic('board',22)}</span>게시판</div><div onclick="toast('사용할 수 없습니다')"><span>${ic('chat',22)}</span>채팅</div><div onclick="toast('사용할 수 없습니다')"><span>${ic('bag',22)}</span>쇼핑</div></div>
+  <div class="tabs etabs"><div class="on"><span>${ic('home',22)}</span>홈</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('calendar',22)}</span>시간표</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('board',22)}</span>게시판</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('chat',22)}</span>채팅</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('bag',22)}</span>쇼핑</div></div>
 </section>
 <section class="view" id="comm" style="top:34px;background:#fff">
-  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="ctitle" style="font-size:16px">게시판</span><button onclick="toast('사용할 수 없습니다')">${ic('search',22)}</button></div>
+  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="ctitle" style="font-size:16px">게시판</span><button onclick="toast('접근할 수 없습니다')">${ic('search',22)}</button></div>
   <div class="body" id="feed"></div>
   <button class="fab etfab" onclick="openWrite()">${ic('pencil',22)}</button>
 </section>
 <section class="view" id="write" style="top:34px;background:#fff">
   <div class="hdr"><button onclick="goBack()">${ic('close',22)}</button><span id="wh" style="font-size:16px">글쓰기</span><button onclick="submitPost()" style="font-size:15px;color:#c62917;font-weight:700">완료</button></div>
-  <div class="write"><input id="wtitle" placeholder="제목" maxlength="60" style="border:0;border-bottom:1px solid #eee;outline:none;padding:6px 0 10px;font-size:17px;font-weight:700;display:none"><textarea id="wtxt" placeholder="내용을 입력하세요. 닉네임은 자동으로 부여됩니다."></textarea><div class="prev" id="wprev"></div><div class="note">등록 시 S000~S999 중 랜덤 닉네임이 부여됩니다.</div></div>
+  <div class="write"><input id="wtitle" placeholder="제목" maxlength="60" style="border:0;border-bottom:1px solid #eee;outline:none;padding:6px 0 10px;font-size:17px;font-weight:700;display:none"><textarea id="wtxt" placeholder="내용을 입력하세요."></textarea><div class="prev" id="wprev"></div><div class="note">다른 사람을 비난하는 글은 불시에 삭제됩니다.</div></div>
   <div class="wtool"><label class="pbtn">${ic('image',22)} 사진<input type="file" id="wfile" accept="image/*" multiple hidden onchange="addPhotos(this)"></label><span id="wcnt" style="font-size:12px;color:#999">0/3</span></div>
 </section>
 <section class="view" id="detail" style="top:34px;background:#fff">
-  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="dtitle" style="font-size:16px"></span><button onclick="toast('사용할 수 없습니다')">${ic('more',22)}</button></div>
+  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="dtitle" style="font-size:16px"></span><button onclick="toast('접근할 수 없습니다')">${ic('more',22)}</button></div>
   <div class="body" id="dbody"></div>
   <div class="replyto" id="rto"><span id="rtxt"></span><button onclick="setReply(null)" style="background:none;border:0;color:#c62917">취소</button></div>
   <div class="inp etinp"><input id="cin" placeholder="댓글을 입력하세요." onkeydown="if(event.key==='Enter')submitComment()"><button onclick="submitComment()">${ic('send',22)}</button></div>
@@ -45,13 +45,13 @@ const pv=p=>(p.title||p.text).replace(/\n/g," ");
 function renderBoards(){
   $("school").textContent=SCHOOL;
   const d=new Date(), dateStr=(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+"일월화수목금토"[d.getDay()]+")";
-  const na="toast('사용할 수 없습니다')";
+  const na="toast('접근할 수 없습니다')";
   const hot=[...S.posts].sort((a,b)=>b.likes-a.likes);
   const sh=(t)=>`<div class="sh"><b>${t}</b><span class="mr" onclick="${na}">더보기 ${ic('right',12)}</span></div>`;
   const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
-    if(b.off) return `<div class="bi" onclick="toast('사용할 수 없는 게시판입니다')"><div class="bn">${b.name}</div><div class="bp"></div></div>`;
+    if(b.off) return `<div class="bi" onclick="toast('접근할 수 없는 게시판입니다')"><div class="bn">${b.name}</div><div class="bp"></div></div>`;
     const l=S.posts.find(p=>p.board===b.id);
     return `<div class="bi" onclick="openBoard('${b.id}')"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
   h+=sh("실시간 인기 글")+hot.slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
