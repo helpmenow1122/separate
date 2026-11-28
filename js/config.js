@@ -38,11 +38,11 @@ const SEED_POSTS = [
   { id:"p12", board:"free", nick:"S931", title:"아니 ㅅㅂ 나 한소장 과팅 깜카 갔었던 팬인데", text:"저사람 세성길짱이었다고? 구라치지마", likes:67, time:"5월 7일",
     comments:[
       { id:"c120", nick:"S893", text:"너네도 몰랐던거였음?", likes:0, time:"5월 7일",
-         repilies:[{id:"r120", nick:"S931 (글쓴이)", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", like:0, time:"5월 7일"}]},
+          replies:[{id:"r120", nick:"S931 (글쓴이)", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", likes:0, time:"5월 7일"}]},
       { id:"c121", nick:"S260", text:"액자식 구성의 깜짝카메라", likes:0, time:"5월 7일",
-         repilies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", like:0, time:"5월 7일"}]},
+          replies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일"}]},
       { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
-         repilies:[{id:"r122", nick:"S931 (글쓴이)", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", like:0, time:"5월 7일"}]}]},
+          replies:[{id:"r122", nick:"S931 (글쓴이)", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일"}]}]},
   { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n 한소장님 이상형\n 잘 알아들엇습니다.", likes:13, time:"5월 7일",
     comments:[]},
   { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
@@ -59,15 +59,15 @@ const SEED_POSTS = [
   { id:"p30", board:"secret", nick:"S735", text:"저요 제발 저요 한소장님싸인받고싶은사람제발저요 하 내가리뺏어가서당연하다는듯이살지마", likes:0, time:"5월 7일",
     comments:[
       {id:"c300", nick:"S818", text:"내가리는 뭔 오타야 내 대가리의 줄임말?", likes:0, time:"5월 7일",
-         repilies:[{id:"r300", nick:"S052", text:"갑자기 분위기 호러", like:0, time:"5월 7일"}]}]},
+         replies:[{id:"r300", nick:"S052", text:"갑자기 분위기 호러", likes:0, time:"5월 7일"}]}]},
   { id:"p29", board:"secret", nick:"S315", text:"PPL이고 뭐고 저 한정판 피스 인형이랑 피규어 재판해라 ㅈㅂ 플미 조오오온나 심함", likes:0, time:"5월 7일",
     comments:[
       {id:"c290", nick:"S127", text:"굿즈만 보느라 오히려 광고 효과가 반감되는 효과", likes:0, time:"5월 7일",
-         repilies:[{id:"r290", nick:"S511", text:"도담 마케팅팀의 큰 그림", like:0, time:"5월 7일",
+         replies:[{id:"r290", nick:"S511", text:"도담 마케팅팀의 큰 그림", likes:0, time:"5월 7일"},
                    {id:"r291", nick:"S010", text:"이정도면 굿즈 홍보다 ㅅㅂ 방송 나오고 값 더 올라갔잖아;", like:0, time:"5월 7일"}]}
-      {id:"c291", nick:"S011", text:"조카랑 같이 보다가 생일선물로 갖고싶대서 식은땀흘림", likes:0, time:"5월 7일"}
+      {id:"c291", nick:"S011", text:"조카랑 같이 보다가 생일선물로 갖고싶대서 식은땀흘림", likes:0, time:"5월 7일"},
       {id:"c292", nick:"S525", text:"난 잇다^^", likes:0, time:"5월 7일",
-         repilies:[{id:"r292", nick:"S315 (글쓴이)", text:"문 열고 자라.", like:0, time:"5월 7일"}]}]},
+         replies:[{id:"r292", nick:"S315 (글쓴이)", text:"문 열고 자라.", likes:0, time:"5월 7일"}]}]},
   { id:"p28", board:"secret", nick:"S629", text:"PPL이 샐러드 밀키트ㅋㅋㅋㅋ 동생들이 건강걱정해서 그런가", likes:0, time:"5월 7일",
     comments:[
       {id:"c280", nick:"S926", text:"디저트 초콜릿도 ㅈㄴ 고급임", likes:0, time:"5월 7일"}      
@@ -76,17 +76,17 @@ const SEED_POSTS = [
   { id:"p26", board:"secret", nick:"S158", text:"팬들 옷 차려입고 온거 봐라ㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
   { id:"p25", board:"secret", nick:"S765", text:"아니 저런건 신청을 어디서 받은거임? 나도 갈래ㅁㅊ 왜 나빼고하는데", likes:0, time:"5월 7일",
     comments:[
-      {id:"c250", nick:"S765", text:"도담 소장 팬은 팬사이트에서 따로 모집한 듯", likes:0, time:"5월 7일"}
+      {id:"c250", nick:"S765", text:"도담 소장 팬은 팬사이트에서 따로 모집한 듯", likes:0, time:"5월 7일"},
       {id:"c251", nick:"S756", text:"한유진 보고싶으면 교육학과 강의 청강해", likes:0, time:"5월 7일",
-         repilies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", like:0, time:"5월 7일"}
-                   {id:"r251", nick:"S492", text:"그정도 수준은 걍 스토커잔슴 학교 조용히 다니게 냅둬라", like:0, time:"5월 7일"}]}
+         replies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", likes:0, time:"5월 7일"}
+                  {id:"r251", nick:"S492", text:"그정도 수준은 걍 스토커잔슴 학교 조용히 다니게 냅둬라", likes:0, time:"5월 7일"}]}
    ] },
   { id:"p24", board:"secret", nick:"S937", text:"ㅎㅇㅈ과팅이 뭔말이냐이게", likes:0, time:"5월 7일", comments:[] },
   { id:"p23", board:"secret", nick:"S765", text:"왜 벌써 덥냐;;;", likes:0, time:"5월 7일", comments:[] },
   { id:"p22", board:"secret", nick:"S055", text:"포케 포장하러 갔는데 여기 골목에 사람 왤케 많아 카메라도 있네", likes:0, time:"4월 23일",
     comments:[
       {id:"c220", nick:"S139", text:"연예인 오나?", likes:0, time:"4월 23일",
-          repilies:[{id:"r220", nick:"S444", text:"광고 촬영인가", like:0, time:"4월 23일"}]}]},
+          replies:[{id:"r220", nick:"S444", text:"광고 촬영인가", likes:0, time:"4월 23일"}]}]},
   { id:"p21", board:"secret", nick:"S274", text:"예림이 생일파티 개쩔었네 이 가짜 이모도 끼워다오.", likes:0, time:"4월 13일",
     comments:[
       {id:"c210", nick:"S166", text:"???: 아 저리 가세요", likes:0, time:"4월 13일"}]},
@@ -97,7 +97,7 @@ const SEED_POSTS = [
   { id:"p51", board:"qna", nick:"S810", text:"지금에서야 안거지만 나 입학식 무조건 가야되는 줄 알았음", likes:0, time:"4월 13일",
     comments:[
       {id:"c310", nick:"S123", text:"ㅇ즘 누가 대학교 입학식을 가", likes:3, time:"4월 13일",
-       replies:[{id:"r310", nick:"S830", text:"근데 한유진이 온다면?", like:9, time:"4월 13일"}]}]},
+          replies:[{id:"r310", nick:"S830", text:"근데 한유진이 온다면?", likes:9, time:"4월 13일"}]}]},
   { id:"p50", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
     comments:[
        {id:"c500", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
