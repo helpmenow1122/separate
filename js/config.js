@@ -33,29 +33,41 @@ const BOARDS = [
 
 // 커뮤니티 초기 게시글 (nick을 "S123"처럼 지정, likes는 초기 좋아요 수)
 const SEED_POSTS = [
-  { id:"p1", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
+  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n1. 원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n2. 유진이 대학가는게 너무 보고싶었어요 작가님이 언급많 가신 바람에 저만 홀로 남겨진 기분이었습니다.\n3. 팬미팅은 제 이뤄질 수 없는 사심이었어요.......\n4. 요즘 캠서프 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n5. 아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n6. 우리 평생 스급해요 ♡ /n7. 당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다!/n8. 모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다./n9.", likes:0, time:"12월 5일", comments:[] },
+//자유게시판 글
+  { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
-      { id:"c1", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
-      { id:"c2", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}]},
-  { id:"p2", board:"secret", nick:"S246", text:"천원의 아침밥 다 나감. 내가 막타침", likes:0, time:"4월 13일",
+      { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
+      { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}]},
+//비밀게시판 글
+  { id:"p23", board:"secret", nick:"S765", text:"왜 벌써 덥냐;;;", likes:0, time:"5월 7일", comments:[] },
+  { id:"p22", board:"secret", nick:"S055", text:"포케 포장하러 갔는데 여기 골목에 사람 왤케 많아 카메라도 있네", likes:0, time:"4월 23일",
     comments:[
-      {id:"c3", nick:"S813", text:"방금 본관 도착했는데 까비", likes:0, time:"4월 13일"}]},
-  { id:"p3", board:"qna", nick:"S810", text:"지금에서야 안거지만 나 입학식 무조건 가야되는 줄 알았음", likes:0, time:"4월 13일",
+      {id:"c220", nick:"S139", text:"연예인 오나?", likes:0, time:"4월 23일",
+       repilies:[{id:"r220", nick:"S444", text:"광고 촬영인가", like:0, time:"4월 23일"}]}]},
+  { id:"p21", board:"secret", nick:"S274", text:"예림이 생일파티 개쩔었네 이 가짜 이모도 끼워다오.", likes:0, time:"4월 13일",
     comments:[
-      {id:"c4", nick:"S123", text:"ㅇ즘 누가 대학교 입학식을 가", likes:3, time:"4월 13일",
-       replies:[{id:"r1", nick:"S830", text:"근데 한유진이 온다면?", like:9, time:"4월 13일"}]}]},
-  { id:"p4", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
+      {id:"c210", nick:"S166", text:"???: 아 저리 가세요", likes:0, time:"4월 13일"}]},
+  { id:"p20", board:"secret", nick:"S246", text:"천원의 아침밥 다 나감. 내가 막타침", likes:0, time:"4월 13일",
     comments:[
-    {id:"c5", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
-    {id:"c6", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
-    {id:"c7", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
-     replies:[{id:"r2", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
-  { id:"p5", board:"review", nick:"례다", text:"안녕하세요.\n1. 분위기가 좋았어요\n2. 진행이 매끄러웠어요\n3. 다음에도 꼭 참여하고 싶어요\n4. 다만 장소가 조금 좁았어요\n5. 그래도 만족합니다", likes:4, time:"어제", comments:[] },
+      {id:"c200", nick:"S813", text:"방금 본관 도착했는데 까비", likes:0, time:"4월 13일"}]},
+//질문게시판 글   
+  { id:"p31", board:"qna", nick:"S810", text:"지금에서야 안거지만 나 입학식 무조건 가야되는 줄 알았음", likes:0, time:"4월 13일",
+    comments:[
+      {id:"c310", nick:"S123", text:"ㅇ즘 누가 대학교 입학식을 가", likes:3, time:"4월 13일",
+       replies:[{id:"r310", nick:"S830", text:"근데 한유진이 온다면?", like:9, time:"4월 13일"}]}]},
+  { id:"p30", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
+    comments:[
+    {id:"c300", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
+    {id:"c301", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
+    {id:"c302", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
+     replies:[{id:"r300", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
+ //지울거?  
   { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] },
   { id:"p7", board:"free", nick:"S-", title:"뻘하게 궁금한거", text:"-", likes:3, time:"10분 전",
     comments:[
-      { id:"c111", nick:"S-", text:"-", likes:5, time:"8분 전",
-        replies:[{ id:"r111", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
+      { id:"c0", nick:"S-", text:"-", likes:5, time:"8분 전",
+        replies:[{ id:"r0", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
     ]}
 ];
 
