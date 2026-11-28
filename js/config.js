@@ -4,18 +4,18 @@
 
 // 외부 링크 (홈 화면의 유튜브/리디북스 앱을 누르면 이동)
 const LINKS = {
-  ridi: "https://ridibooks.com/books/2065016312?_rdt_sid=linked_contents&_rdt_idx=0"};
+  ridi: "https://ridibooks.com/books/2065016312?_rdt_sid=linked_contents&_rdt_idx=0"
+};
 
 
 // ===== 에브리타임 설정 =====
 const SCHOOL = "S대학교";                                   // 홈 상단에 표시되는 학교 이름
 const COMM_ICON_IMG = "";                                        // 실제 에브리타임 아이콘 파일 경로(예: "images/everytime.png"). 비우면 직접 그린 아이콘
 const LECTURES = [                                               // 최근 강의평
-  { course:"미적분과 벡터해석 기초 :", stars:2, text:"시험이 어렵고 과제가 많아요. 그래도 설명은 꼼꼼하세요." },
-  { course:"웹프로그래밍기초 :", stars:4, text:"실습 위주라 따라가기 쉽고 재미있어요." },
-  { course:"교육학개론 :", stars:4, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 작성이라 미리 해두면 시험기간에 편합니다." }
-];
-const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 겨울방학 운영시간 변경","학생식당 메뉴 개편 안내"];   // 교내 소식
+  { course:"- :", stars:2, text:"-" },
+  { course:"- :", stars:4, text:"-" },
+  { course:"교육학개론 :", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 작성이라 미리 해두면 시험기간에 편합니다." }];
+const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
 
 // 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
 // off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
@@ -42,8 +42,7 @@ const SEED_POSTS = [
           replies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일"}]},
       { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
           replies:[{id:"r122", nick:"S931 (글쓴이)", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일"}]}]},
-  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n 한소장님 이상형\n 잘 알아들엇습니다.", likes:13, time:"5월 7일",
-    comments:[]},
+  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n 한소장님 이상형\n 잘 알아들엇습니다.", likes:13, time:"5월 7일",comments:[]},
   { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
       { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
@@ -110,7 +109,11 @@ const SEED_POSTS = [
       { id:"c281", nick:"S543", text:"헌페스 게시판으로 가라", likes:0, time:"5월 7일",
         replies:[{ id:"r281", nick:"S127 (글쓴이)", text:"이게 왜", likes:0, time:"5월 7일" }]},
       { id:"c283", nick:"S-", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
-        replies:[{ id:"r282", nick:"S-", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]}];
+        replies:[{ id:"r282", nick:"S-", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]},
+  { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n 선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
+    comments:[
+       {id:"c600", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:0, time:"4월 17일"}]}   
+];
 
 
 // ===== 헌톡 설정 =====
