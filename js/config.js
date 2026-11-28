@@ -36,17 +36,26 @@ const SEED_POSTS = [
   { id:"p1", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
       { id:"c1", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
-      { id:"c2", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}
-    ]},
-  { id:"p2", board:"free", nick:"S731", title:"점심 추천 부탁해요", text:"오늘 점심 뭐 먹을지 추천 좀요", likes:3, time:"1시간 전", comments:[] },
-  { id:"p3", board:"qna", nick:"S204", text:"수강신청 정정기간 언제까지인가요?", likes:1, time:"2시간 전", comments:[] },
-  { id:"p4", board:"grad", nick:"S655", text:"졸업하고 나서 제일 후회되는 것 하나만 말해줄게요", likes:9, time:"어제", comments:[] },
-  { id:"p5", board:"review", nick:"S318", text:"지난 행사 후기 남깁니다. 생각보다 재밌었어요!\n\n1. 분위기가 좋았어요\n2. 진행이 매끄러웠어요\n3. 다음에도 꼭 참여하고 싶어요\n4. 다만 장소가 조금 좁았어요\n5. 그래도 만족합니다", likes:4, time:"어제", comments:[] },
+      { id:"c2", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}]},
+  { id:"p2", board:"secret", nick:"S246", text:"천원의 아침밥 다 나감. 내가 막타침", likes:0, time:"4월 13일",
+    comments:[
+      {id:"c3", nick:"S813", text:"방금 본관 도착했는데 까비", likes:0, time:"4월 13일"}]},
+  { id:"p3", board:"qna", nick:"S810", text:"지금에서야 안거지만 나 입학식 무조건 가야되는 줄 알았음", likes:0, time:"4월 13일",
+    comments:[
+      {id:"c4", nick:"S123", text:"ㅇ즘 누가 대학교 입학식을 가", likes:3, time:"4월 13일",
+       replies:[{id:"r1", nick:"S830", text:"근데 한유진이 온다면?", like:9, time:"4월 13일"}]}]},
+  { id:"p4", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
+    comments:[
+    {id:"c5", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
+    {id:"c6", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
+    {id:"c7", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
+     replies:[{id:"r2", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
+  { id:"p5", board:"review", nick:"례다", text:"안녕하세요.\n1. 분위기가 좋았어요\n2. 진행이 매끄러웠어요\n3. 다음에도 꼭 참여하고 싶어요\n4. 다만 장소가 조금 좁았어요\n5. 그래도 만족합니다", likes:4, time:"어제", comments:[] },
   { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] },
   { id:"p7", board:"free", nick:"S-", title:"뻘하게 궁금한거", text:"-", likes:3, time:"10분 전",
     comments:[
       { id:"c111", nick:"S-", text:"-", likes:5, time:"8분 전",
-        replies:[{ id:"r1", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
+        replies:[{ id:"r111", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
     ]}
 ];
 
