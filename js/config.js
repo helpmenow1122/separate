@@ -4,7 +4,7 @@
 
 // 외부 링크 (홈 화면의 유튜브/리디북스 앱을 누르면 이동)
 const LINKS = {
-  ridi: "https://ridibooks.com/books/2065016312?_rdt_sid=linked_contents&_rdt_idx=0"
+  ridi: "https://ridibooks.com/books/2065016312"
 };
 
 
