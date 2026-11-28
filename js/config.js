@@ -44,7 +44,7 @@ const SEED_POSTS = [
   { id:"p22", board:"secret", nick:"S055", text:"포케 포장하러 갔는데 여기 골목에 사람 왤케 많아 카메라도 있네", likes:0, time:"4월 23일",
     comments:[
       {id:"c220", nick:"S139", text:"연예인 오나?", likes:0, time:"4월 23일",
-       repilies:[{id:"r220", nick:"S444", text:"광고 촬영인가", like:0, time:"4월 23일"}]}]},
+          repilies:[{id:"r220", nick:"S444", text:"광고 촬영인가", like:0, time:"4월 23일"}]}]},
   { id:"p21", board:"secret", nick:"S274", text:"예림이 생일파티 개쩔었네 이 가짜 이모도 끼워다오.", likes:0, time:"4월 13일",
     comments:[
       {id:"c210", nick:"S166", text:"???: 아 저리 가세요", likes:0, time:"4월 13일"}]},
@@ -58,10 +58,10 @@ const SEED_POSTS = [
        replies:[{id:"r310", nick:"S830", text:"근데 한유진이 온다면?", like:9, time:"4월 13일"}]}]},
   { id:"p30", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
     comments:[
-    {id:"c300", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
-    {id:"c301", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
-    {id:"c302", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
-     replies:[{id:"r300", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
+       {id:"c300", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
+       {id:"c301", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
+       {id:"c302", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
+           replies:[{id:"r300", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
  //지울거?  
   { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] },
   { id:"p7", board:"free", nick:"S-", title:"뻘하게 궁금한거", text:"-", likes:3, time:"10분 전",
