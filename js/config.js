@@ -35,7 +35,7 @@ const BOARDS = [
 const SEED_POSTS = [
   { id:"p1", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
-      { id:"c1", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"}
+      { id:"c1", nick:"S511", text:"너 N이지", likes:10, time:"8분 전"},
       { id:"c2", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"8분 전"}
     ]},
   { id:"p2", board:"free", nick:"S731", title:"점심 추천 부탁해요", text:"오늘 점심 뭐 먹을지 추천 좀요", likes:3, time:"1시간 전", comments:[] },
