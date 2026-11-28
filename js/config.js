@@ -108,8 +108,8 @@ const SEED_POSTS = [
         replies:[{ id:"r280", nick:"S123", text:"ㅍㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일" }]},
       { id:"c281", nick:"S543", text:"헌페스 게시판으로 가라", likes:0, time:"5월 7일",
         replies:[{ id:"r281", nick:"S127 (글쓴이)", text:"이게 왜", likes:0, time:"5월 7일" }]},
-      { id:"c283", nick:"S-", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
-        replies:[{ id:"r282", nick:"S-", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]},
+      { id:"c283", nick:"S447", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
+        replies:[{ id:"r282", nick:"S133", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]},
   { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n 선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
     comments:[
        {id:"c600", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:0, time:"4월 17일"}]}   
