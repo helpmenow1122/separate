@@ -21,9 +21,9 @@ const NEWS = ["2학기 기말고사 시간표 안내","도서관 겨울방학 �
 // 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
 // off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
 const BOARDS = [
-  { id:"review", name:"후기" }
+  { id:"review", name:"후기" },
   { id:"free",   name:"자유게시판" },
-  { id:"info",   name:"정보게시판", off:true }
+  { id:"info",   name:"정보게시판", off:true },
   { id:"fresh",  name:"새내기게시판", off:true },
   { id:"qna",    name:"질문게시판" },
   { id:"secret", name:"비밀게시판" },
@@ -42,12 +42,12 @@ const SEED_POSTS = [
   { id:"p3", board:"qna", nick:"S204", text:"수강신청 정정기간 언제까지인가요?", likes:1, time:"2시간 전", comments:[] },
   { id:"p4", board:"grad", nick:"S655", text:"졸업하고 나서 제일 후회되는 것 하나만 말해줄게요", likes:9, time:"어제", comments:[] },
   { id:"p5", board:"review", nick:"S318", text:"지난 행사 후기 남깁니다. 생각보다 재밌었어요!\n\n1. 분위기가 좋았어요\n2. 진행이 매끄러웠어요\n3. 다음에도 꼭 참여하고 싶어요\n4. 다만 장소가 조금 좁았어요\n5. 그래도 만족합니다", likes:4, time:"어제", comments:[] },
-  { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] }
+  { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] },
   { id:"p7", board:"free", nick:"S-", title:"뻘하게 궁금한거", text:"-", likes:3, time:"10분 전",
     comments:[
       { id:"c111", nick:"S-", text:"-", likes:5, time:"8분 전",
         replies:[{ id:"r1", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
-
+    ]}
 ];
 
 // 헌톡 친구 + 채팅방 (from:"them"=상대, "me"=나)
