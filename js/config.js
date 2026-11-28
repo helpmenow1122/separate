@@ -1,5 +1,5 @@
 /* =====================================================
-   ★ 이벤트 운영자 설정 영역 (여기만 수정하세요) ★
+   ★ 이벤트 운영자 수정 영역 (여기만 수정하세요) ★
    ===================================================== */
 const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
 
@@ -19,6 +19,12 @@ const LECTURES = [                                               // 최근 강�
 ];
 const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 겨울방학 운영시간 변경","학생식당 메뉴 개편 안내"];   // 교내 소식
 
+// 게시판 목록 (id는 SEED_POSTS의 board 값과 일치해야 함)
+const BOARDS = [
+  { id:"review", name:"후기" }, { id:"free", name:"자유게시판" }, { id:"qna", name:"질문게시판" },
+  { id:"secret", name:"비밀게시판" }, { id:"grad", name:"졸업생게시판" }, { id:"h-rps", name:"헌페스게시판" }
+];
+
 // 에브리타임 초기 게시글 (nick을 "S123"처럼 지정, likes는 초기 좋아요 수)
 const SEED_POSTS = [
   { id:"p1", board:"free", nick:"S482", title:"요즘 이상한 소문 아시나요?", text:"요즘 우리 동네 이상한 소문 도는 거 아시는 분?", likes:12, time:"10분 전",
@@ -31,13 +37,6 @@ const SEED_POSTS = [
   { id:"p4", board:"grad", nick:"S655", text:"졸업하고 나서 제일 후회되는 것 하나만 말해줄게요", likes:9, time:"어제", comments:[] },
   { id:"p5", board:"review", nick:"S318", text:"지난 행사 후기 남깁니다. 생각보다 재밌었어요!\n\n1. 분위기가 좋았어요\n2. 진행이 매끄러웠어요\n3. 다음에도 꼭 참여하고 싶어요\n4. 다만 장소가 조금 좁았어요\n5. 그래도 만족합니다", likes:4, time:"어제", comments:[] },
   { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] }
-];
-
-
-// 게시판 목록 (id는 SEED_POSTS의 board 값과 일치해야 함)
-const BOARDS = [
-  { id:"review", name:"후기" }, { id:"free", name:"자유게시판" }, { id:"qna", name:"질문게시판" },
-  { id:"secret", name:"비밀게시판" }, { id:"grad", name:"졸업생게시판" }, { id:"h-rps", name:"헌페스게시판" }
 ];
 
 // 헌톡 친구 + 채팅방 (from:"them"=상대, "me"=나)
