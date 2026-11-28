@@ -1,12 +1,11 @@
 /* =====================================================
    ★ 이벤트 운영자 설정 영역 (여기만 수정하세요) ★
    ===================================================== */
-const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
 
 // 외부 링크 (홈 화면의 유튜브/리디북스 앱을 누르면 이동)
 const LINKS = {
-  ridi: "https://ridibooks.com/books/2065016312?_rdt_sid=linked_contents&_rdt_idx=0"
-};
+  ridi: "https://ridibooks.com/books/2065016312?_rdt_sid=linked_contents&_rdt_idx=0"};
+
 
 // ===== 에브리타임 설정 =====
 const SCHOOL = "S대학교";                                   // 홈 상단에 표시되는 학교 이름
@@ -16,7 +15,7 @@ const LECTURES = [                                               // 최근 강�
   { course:"웹프로그래밍기초 :", stars:4, text:"실습 위주라 따라가기 쉽고 재미있어요." },
   { course:"교육학개론 :", stars:4, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 작성이라 미리 해두면 시험기간에 편합니다." }
 ];
-const NEWS = ["2학기 기말고사 시간표 안내","도서관 겨울방학 운영시간 변경","학생식당 메뉴 개편 안내"];   // 교내 소식
+const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 겨울방학 운영시간 변경","학생식당 메뉴 개편 안내"];   // 교내 소식
 
 // 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
 // off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
@@ -70,8 +69,7 @@ const SEED_POSTS = [
          replies:[{id:"r292", nick:"S315 (글쓴이)", text:"문 열고 자라.", likes:0, time:"5월 7일"}]}]},
   { id:"p28", board:"secret", nick:"S629", text:"PPL이 샐러드 밀키트ㅋㅋㅋㅋ 동생들이 건강걱정해서 그런가", likes:0, time:"5월 7일",
     comments:[
-      {id:"c280", nick:"S926", text:"디저트 초콜릿도 ㅈㄴ 고급임", likes:0, time:"5월 7일"}      
-    ] },
+      {id:"c280", nick:"S926", text:"디저트 초콜릿도 ㅈㄴ 고급임", likes:0, time:"5월 7일"}] },
   { id:"p27", board:"secret", nick:"S111", text:"ㄹㅈㄷ 짤 탄생", likes:27, time:"5월 7일", comments:[] },
   { id:"p26", board:"secret", nick:"S158", text:"팬들 옷 차려입고 온거 봐라ㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
   { id:"p25", board:"secret", nick:"S765", text:"아니 저런건 신청을 어디서 받은거임? 나도 갈래ㅁㅊ 왜 나빼고하는데", likes:0, time:"5월 7일",
@@ -104,14 +102,19 @@ const SEED_POSTS = [
        {id:"c501", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
        {id:"c502", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
            replies:[{id:"5300", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
- //지울거?  
-  { id:"p6", board:"secret", nick:"S077", text:"여기는 비밀게시판입니다. 아무 말이나 편하게 남겨보세요.", likes:21, time:"2시간 전", comments:[] },
-  { id:"p7", board:"free", nick:"S-", title:"뻘하게 궁금한거", text:"-", likes:3, time:"10분 전",
+//졸업생게시판 글
+  { id:"p60", board:"grad", nick:"S217", text:"너넨 거래처 사장한테 저렇게 웃어주는거 가능?", likes:0, time:"5월 7일",
     comments:[
-      { id:"c0", nick:"S-", text:"-", likes:5, time:"8분 전",
-        replies:[{ id:"r0", nick:"S-", text:"헐 그거 맞아요. 자세히 좀 알려주세요", likes:2, time:"10분 전" }] }  //대댓글 예시
-    ]}
-];
+      { id:"c280", nick:"S356", text:"내가 이걸 왜 고민해야해", likes:5, time:"5월 7일",
+        replies:[{ id:"r280", nick:"S123", text:"ㅍㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일" }]},
+      { id:"c281", nick:"S543", text:"헌페스 게시판으로 가라", likes:0, time:"5월 7일",
+        replies:[{ id:"r281", nick:"S127 (글쓴이)", text:"이게 왜", likes:0, time:"5월 7일" }]},
+      { id:"c283", nick:"S-", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
+        replies:[{ id:"r282", nick:"S-", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]}];
+
+
+// ===== 헌톡 설정 =====
+const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
 
 // 헌톡 친구 + 채팅방 (from:"them"=상대, "me"=나)
 const CHATS = [
