@@ -88,3 +88,11 @@
 .prev{display:flex;gap:8px;flex-wrap:wrap}
 .prev div{position:relative;width:72px;height:72px;border-radius:8px;background-size:cover;background-position:center}
 .prev i{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:#333;color:#fff;font-style:normal;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ec.dl .ect{color:#aaa;margin:2px 0}
+.sheet{position:absolute;inset:0;z-index:60;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sbg{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.sbox{position:relative;width:100%;background:#fff;border-radius:16px 16px 0 0;padding:20px 16px 56px}
+.smsg{text-align:center;font-size:15px;margin-bottom:14px}
+.sbox button{width:100%;padding:13px;border:0;border-radius:10px;font-size:15px;margin-top:8px;font-family:inherit;cursor:pointer;background:#f1f1f1;color:#222}
+.sbox .sdel{background:#c62917;color:#fff;font-weight:700}
