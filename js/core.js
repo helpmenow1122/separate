@@ -17,7 +17,7 @@ function nowLabel(){ return "방금"; }
 
 /* ---- 화면 전환 ---- */
 // 각 앱 파일(js/*.js)이 아래 표에 자기 화면 정보를 등록합니다.
-const VIEW_STYLE = { home:{ navDark:true } };  // 화면별 상단바/내비게이션 바 색 (status:배경, light:흰 글씨, navDark:투명+흰 아이콘)
+const VIEW_STYLE = { home:{ status:"#e9eae7", nav:"#e9eae7" } };  // 화면별 상단바/내비게이션 바 색 (status:상단바 배경, nav:내비 바 배경, light:상단바 흰 글씨, navDark:내비 바 투명+흰 아이콘)
 const BACK    = {};   // 뒤로가기를 누르면 이동할 상위 화면  예) detail:"comm"
 const ON_OPEN = {};   // 홈에서 앱 아이콘을 눌렀을 때 실행할 함수
 const ON_BACK = {};   // 뒤로가기로 그 화면에 돌아왔을 때 실행할 함수
@@ -30,6 +30,7 @@ function show(id){
   $(id).classList.add("on");
   const vs=VIEW_STYLE[id]||{}, st=$("status");
   st.classList.toggle("light", !!vs.light); $("nav").classList.toggle("dark", !!vs.navDark);
+  $("nav").style.background = vs.nav || "";
   st.style.background = vs.status || "#fff";
   st.style.position = "relative"; st.style.width="100%";
 }
