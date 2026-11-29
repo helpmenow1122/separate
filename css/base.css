@@ -3,7 +3,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{background:var(--bg);font-family:"Noto Sans KR",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.device{position:relative;width:min(400px,calc(100vw - 16px),calc((100vh - 16px) * 9 / 19.5));width:min(400px,calc(100vw - 16px),calc((100dvh - 16px) * 9 / 19.5));aspect-ratio:9/19.5;background:#111;border-radius:44px;padding:10px;box-shadow:0 0 0 2px #2b2b33,0 0 0 4px #0a0a0d,0 30px 80px rgba(0,0,0,.6)}
+.device{position:relative;width:min(420px,calc(100vw - 16px),calc((100vh - 16px) * 9 / 18.5));width:min(420px,calc(100vw - 16px),calc((100dvh - 16px) * 9 / 18.5));aspect-ratio:9/18.5;background:#111;border-radius:44px;padding:10px;box-shadow:0 0 0 2px #2b2b33,0 0 0 4px #0a0a0d,0 30px 80px rgba(0,0,0,.6)}
 .device::before,.device::after{content:"";position:absolute;right:-5px;width:4px;border-radius:2px;background:#2b2b33}
 .device::before{top:150px;height:50px}
 .device::after{top:230px;height:90px}
