@@ -1,0 +1,9 @@
+/* 홈 화면: 스와이프 페이지, 페이지 표시 점, 하단 독 */
+.pages{flex:1;min-height:0;display:flex;width:300%;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.hpage{width:33.3333%;flex:none;overflow:hidden}
+.dots{flex:none;display:flex;justify-content:center;align-items:center;gap:14px;height:22px;margin-bottom:10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#9a9a9a;display:block}
+.dots i.on{background:#222}
+.dots svg{display:block}
+.dock{flex:none;display:flex;justify-content:space-around;align-items:center;padding:6px 24px 14px}
+.dock .app{gap:0}

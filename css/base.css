@@ -13,6 +13,7 @@ button,input,textarea{font-family:inherit}
 .status{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0;font-size:13px;font-weight:600;z-index:90;color:#111}
 .status.light{color:#fff}
 .status .r{display:flex;gap:6px;align-items:center;font-size:11px}
+.status .r svg{display:block}
 .bat{display:inline-block;width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px;position:relative}
 .bat::after{content:"";position:absolute;inset:1px;width:75%;background:currentColor;border-radius:1px}
 .nav{position:absolute;bottom:0;left:0;right:0;height:44px;display:flex;justify-content:center;align-items:center;gap:40px;z-index:100;background:#fff;color:#222}
@@ -25,11 +26,10 @@ button,input,textarea{font-family:inherit}
 .view{position:absolute;inset:0;display:none;flex-direction:column;padding-bottom:44px}
 .view.on{display:flex}
 .body{flex:1;overflow-y:auto}
-#home{background:linear-gradient(160deg,#1c2b5a,#5b3a8c 55%,#c0577a)}
+#home{background:#e9eae7;overflow:hidden}
 .apps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 8px;padding:30px 22px;margin-top:0}
-.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;cursor:pointer}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;color:#333;font-size:12px;cursor:pointer}
 .ico{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
-.dock{height:90px}
 .hdr{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#fff;border-bottom:1px solid #eee;font-weight:700;font-size:18px}
 .hdr button{background:none;border:0;font-size:20px;cursor:pointer;color:#222}
 .lk{background:none;border:0;cursor:pointer;font-size:13px;color:#777;display:inline-flex;align-items:center;gap:3px}
