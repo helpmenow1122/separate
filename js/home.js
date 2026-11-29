@@ -1,6 +1,6 @@
 /* 홈 화면: 좌우 스와이프로 페이지 넘기기 + 페이지 표시 점 */
 (function(){
-  const track=$("pages"), N=3, MAIN=1;        // 페이지 3장, 가운데(1)가 메인 홈
+  const track=$("pages"), N=3, MAIN=0;        // 페이지 3장, 처음 페이지가 메인 홈
   let page=MAIN, startX=null, dx=0, moved=false;
   const HOME_ICO=on=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="${on?'#222':'#9a9a9a'}"><path d="M12 3l9 8v10h-6v-6H9v6H3V11z"/></svg>`;
 
