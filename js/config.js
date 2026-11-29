@@ -32,16 +32,16 @@ const BOARDS = [
 
 // 커뮤니티 초기 게시글 (nick을 "S123"처럼 지정, likes는 초기 좋아요 수)
 const SEED_POSTS = [
-  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n 원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n 유진이 대학가는게 너무 보고싶었어요 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨진 기분이었습니다.\n 팬미팅은 제 이뤄질 수 없는 사심이었어요.......\n 요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n 아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n 우리 평생 스급해요 ♡/n 당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다!/n 모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
+  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n 원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n 유진이 대학가는게 너무 보고싶었어요 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨진 기분이었습니다.\n 팬미팅은 제 이뤄질 수 없는 사심이었어요.......\n 요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n 아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n 우리 평생 스급해요 ♡\n 당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다!\n 모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
 //자유게시판 글
   { id:"p12", board:"free", nick:"S931", title:"아니 ㅅㅂ 나 한소장 과팅 깜카 갔었던 팬인데", text:"저사람 세성길짱이었다고? 구라치지마", likes:67, time:"5월 7일",
     comments:[
       { id:"c120", nick:"S893", text:"너네도 몰랐던거였음?", likes:0, time:"5월 7일",
-          replies:[{id:"r120", nick:"S931 (글쓴이)", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", likes:0, time:"5월 7일"}]},
+          replies:[{id:"r120", nick:"S931", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", likes:0, time:"5월 7일"}]},
       { id:"c121", nick:"S260", text:"액자식 구성의 깜짝카메라", likes:0, time:"5월 7일",
           replies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일"}]},
       { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
-          replies:[{id:"r122", nick:"S931 (글쓴이)", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일"}]}]},
+          replies:[{id:"r122", nick:"S931", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일"}]}]},
   { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n 한소장님 이상형\n 잘 알아들엇습니다.", likes:13, time:"5월 7일",comments:[]},
   { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"9분 전",
     comments:[
@@ -62,10 +62,10 @@ const SEED_POSTS = [
     comments:[
       {id:"c290", nick:"S127", text:"굿즈만 보느라 오히려 광고 효과가 반감되는 효과", likes:0, time:"5월 7일",
          replies:[{id:"r290", nick:"S511", text:"도담 마케팅팀의 큰 그림", likes:0, time:"5월 7일"},
-                   {id:"r291", nick:"S010", text:"이정도면 굿즈 홍보다 ㅅㅂ 방송 나오고 값 더 올라갔잖아;", like:0, time:"5월 7일"}]}
+                   {id:"r291", nick:"S010", text:"이정도면 굿즈 홍보다 ㅅㅂ 방송 나오고 값 더 올라갔잖아;", likes:0, time:"5월 7일"}]},
       {id:"c291", nick:"S011", text:"조카랑 같이 보다가 생일선물로 갖고싶대서 식은땀흘림", likes:0, time:"5월 7일"},
       {id:"c292", nick:"S525", text:"난 잇다^^", likes:0, time:"5월 7일",
-         replies:[{id:"r292", nick:"S315 (글쓴이)", text:"문 열고 자라.", likes:0, time:"5월 7일"}]}]},
+         replies:[{id:"r292", nick:"S315", text:"문 열고 자라.", likes:0, time:"5월 7일"}]}]},
   { id:"p28", board:"secret", nick:"S629", text:"PPL이 샐러드 밀키트ㅋㅋㅋㅋ 동생들이 건강걱정해서 그런가", likes:0, time:"5월 7일",
     comments:[
       {id:"c280", nick:"S926", text:"디저트 초콜릿도 ㅈㄴ 고급임", likes:0, time:"5월 7일"}] },
@@ -75,7 +75,7 @@ const SEED_POSTS = [
     comments:[
       {id:"c250", nick:"S765", text:"도담 소장 팬은 팬사이트에서 따로 모집한 듯", likes:0, time:"5월 7일"},
       {id:"c251", nick:"S756", text:"한유진 보고싶으면 교육학과 강의 청강해", likes:0, time:"5월 7일",
-         replies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", likes:0, time:"5월 7일"}
+         replies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", likes:0, time:"5월 7일"},
                   {id:"r251", nick:"S492", text:"그정도 수준은 걍 스토커잔슴 학교 조용히 다니게 냅둬라", likes:0, time:"5월 7일"}]}
    ] },
   { id:"p24", board:"secret", nick:"S937", text:"ㅎㅇㅈ과팅이 뭔말이냐이게", likes:0, time:"5월 7일", comments:[] },
@@ -100,14 +100,14 @@ const SEED_POSTS = [
        {id:"c500", nick:"S125", text:"교육학개론 듣잖아", likes:0, time:"4월 13일"},
        {id:"c501", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
        {id:"c502", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:1, time:"4월 13일",
-           replies:[{id:"5300", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
+           replies:[{id:"r500", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
 //졸업생게시판 글
   { id:"p60", board:"grad", nick:"S217", text:"너넨 거래처 사장한테 저렇게 웃어주는거 가능?", likes:0, time:"5월 7일",
     comments:[
       { id:"c600", nick:"S356", text:"내가 이걸 왜 고민해야해", likes:5, time:"5월 7일",
         replies:[{ id:"r600", nick:"S123", text:"ㅍㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일" }]},
       { id:"c601", nick:"S543", text:"헌페스 게시판으로 가라", likes:0, time:"5월 7일",
-        replies:[{ id:"r601", nick:"S127 (글쓴이)", text:"이게 왜", likes:0, time:"5월 7일" }]},
+        replies:[{ id:"r601", nick:"S127", text:"이게 왜", likes:0, time:"5월 7일" }]},
       { id:"c602", nick:"S447", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
         replies:[{ id:"r602", nick:"S133", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일"}]}]},
   { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n 선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
