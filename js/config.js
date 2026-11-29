@@ -9,9 +9,9 @@ const LINKS = {
 
 
 // ===== 에브리타임 설정 =====
-const SCHOOL = "S대학교";                                   // 홈 상단에 표시되는 학교 이름
+const SCHOOL = "S대학교";
 const COMM_ICON_IMG = "";                                        // 실제 에브리타임 아이콘 파일 경로(예: "images/everytime.png"). 비우면 직접 그린 아이콘
-const LECTURES = [                                               // 최근 강의평
+const LECTURES = [
   { course:"- :", stars:2, text:"-" },
   { course:"- :", stars:4, text:"-" },
   { course:"교육학개론 :", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 작성이라 미리 해두면 시험기간에 편합니다." }];
@@ -20,7 +20,7 @@ const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 �
 // 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
 // off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
 const BOARDS = [
-  { id:"review", name:"후기" },
+  { id:"review", name:"♥후기♥" },
   { id:"free",   name:"자유게시판" },
   { id:"info",   name:"정보게시판", off:true },
   { id:"fresh",  name:"새내기게시판", off:true },
@@ -30,7 +30,7 @@ const BOARDS = [
   { id:"h-rps",  name:"헌페스게시판" }
 ];
 
-// 커뮤니티 초기 게시글 (nick을 "S123"처럼 지정, likes는 초기 좋아요 수)
+// 에타 초기 게시글
 const SEED_POSTS = [
   { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까.\n팬미팅은 제 이뤄질 수 없는 사심이었어요.......\n요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n우리 평생 스급해요 ♡\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다!\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
 //자유게시판 글
@@ -224,20 +224,20 @@ const CHATS = [
 //  img: 썸네일 사진 경로(예: "images/t1.jpg"), 비우면 bg+emoji로 표시
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
 const YOUTUBE = [
-  { id:"y1", title:"[단독] 그날 밤 무슨 일이 있었나", channel:"헌터TV", bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
-    duration:"12:34", views:"조회수 12만회", time:"3일 전", likes:1200, desc:"영상 설명을 여기에 적으세요." },
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"헌터TV", bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
+    duration:"30:27", views:"조회수 12만회", time:"6개월 전", likes:1200, desc:"영상 설명을 여기에 적으세요." },
   { id:"y2", title:"편의점 신상 라면 10종 먹어봤습니다", channel:"먹방러", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
     duration:"8:21", views:"조회수 3.4만회", time:"1주 전", likes:540, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
-  { id:"y3", title:"밤에 듣기 좋은 로파이 플레이리스트", channel:"Lofi Night", bg:"linear-gradient(135deg,#0f2027,#2c5364)", img:"", video:"",
+  { id:"y3", title:"노동요 플레이리스트", channel:"Lofi Night", bg:"linear-gradient(135deg,#0f2027,#2c5364)", img:"", video:"",
     duration:"1:02:10", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
 ];
 
 // 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
 const INSTA = [
-  { id:"i1", user:"hunter_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
-    caption:"오늘 밤, 여기서 만나자 #비밀", likes:128, time:"3시간 전", comments:[{user:"minji_0", text:"어디예요?"}] },
+  { id:"i1", user:"Dodam_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
+    caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12k, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
   { id:"i2", user:"doyun_lee", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"",
-    caption:"점심은 역시 라면", likes:42, time:"어제", comments:[] }
+    caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
 ];
 
 // 갤러리 사진 (img를 비우면 bg+emoji로 표시됨)
