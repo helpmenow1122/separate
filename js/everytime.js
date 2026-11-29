@@ -14,7 +14,7 @@ addViews(`
 <section class="view" id="write" style="top:34px;background:#fff">
   <div class="hdr"><button onclick="goBack()">${ic('close',22)}</button><span id="wh" style="font-size:16px">글쓰기</span><button onclick="submitPost()" style="font-size:15px;color:#c62917;font-weight:700">완료</button></div>
   <div class="write"><input id="wtitle" placeholder="제목" maxlength="60" style="border:0;border-bottom:1px solid #eee;outline:none;padding:6px 0 10px;font-size:17px;font-weight:700;display:none"><textarea id="wtxt" placeholder="내용을 입력하세요."></textarea><div class="prev" id="wprev"></div><div class="note">다른 사람을 비난하는 글은 불시에 삭제됩니다.</div></div>
-  <div class="wtool"><label class="pbtn">${ic('image',22)} 사진<input type="file" id="wfile" accept="image/*" multiple hidden onchange="addPhotos(this)"></label><span id="wcnt" style="font-size:12px;color:#999">0/3</span></div>
+  <div class="wtool"><label class="pbtn">${ic('image',22)} 사진<input type="file" id="wfile" accept="image/*" multiple hidden onchange="addPhotos(this)"></label><span id="wcnt" style="font-size:12px;color:#999">0/5</span></div>
 </section>
 <section class="view" id="detail" style="top:34px;background:#fff">
   <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="dtitle" style="font-size:16px"></span><button onclick="postMenu()">${ic('more',22)}</button></div>
@@ -43,20 +43,21 @@ function toggleLike(id){
 function countC(p){ let n=0; eachReply(p.comments,c=>{ if(!c.deleted) n++; }); return n; }
 const IC_UP=ic('thumb',14), IC_CM=ic('chat',14);
 let curBoard="review", wImgs=[];
+const MAX_PHOTOS=5;               // 글 하나에 올릴 수 있는 사진 수
 const boardName=id=>BOARDS.find(b=>b.id===id).name;
+const isOff=id=>{ const b=BOARDS.find(b=>b.id===id); return !!(b&&b.off); };
 const pv=p=>(p.title||p.text).replace(/\n/g," ");
 function renderBoards(){
   $("school").textContent=SCHOOL;
   const d=new Date(), dateStr=(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+"일월화수목금토"[d.getDay()]+")";
   const na="toast('접근할 수 없습니다')";
-  const hot=[...S.posts].sort((a,b)=>b.likes-a.likes);
+  const hot=S.posts.filter(p=>!isOff(p.board)).sort((a,b)=>b.likes-a.likes);   // 막힌 게시판 글은 인기글/HOT에서 제외
   const sh=(t)=>`<div class="sh"><b>${t}</b><span class="mr" onclick="${na}">더보기 ${ic('right',12)}</span></div>`;
   const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
-    if(b.off) return `<div class="bi" onclick="toast('접근할 수 없는 게시판입니다')"><div class="bn">${b.name}</div><div class="bp"></div></div>`;
-    const l=S.posts.find(p=>p.board===b.id);
-    return `<div class="bi" onclick="openBoard('${b.id}')"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
+    const l=S.posts.find(p=>p.board===b.id);   // off 게시판도 미리보기는 보여주고, 눌렀을 때만 막음
+    return `<div class="bi" onclick="${b.off?"toast('접근할 수 없는 게시판입니다')":`openBoard('${b.id}')`}"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
   h+=sh("실시간 인기 글")+hot.slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
   h+=sh("최근 강의평")+LECTURES.map(l=>`<div class="card lec"><div class="stars">${"★".repeat(l.stars)}${"☆".repeat(5-l.stars)}</div><div class="lt"><b>${esc(l.course)}</b> ${esc(l.text)}</div></div>`).join("");
   h+=sh("HOT 게시물")+'<div class="card list">'+hot.slice(0,4).map(p=>`<div class="hr" onclick="openPostFrom('${p.id}')"><span class="hd">${esc(p.time)}</span><span class="hp">${esc(pv(p))}</span>${cnt(p)}</div>`).join("")+'</div>';
@@ -73,23 +74,23 @@ function renderFeed(){
   f.innerHTML=list.map(p=>`<div class="et" onclick="openPost('${p.id}')"><div class="etb"><div class="etc">
       ${p.title?`<div class="ptitle">${esc(p.title)}</div>`:''}
       <div class="txt clamp">${esc(p.text)}</div><div class="more">더보기</div></div>
-      ${(p.images&&p.images.length)?`<div class="th" style="background-image:url('${p.images[0]}')"></div>`:''}</div>
+      ${(p.images&&p.images.length)?`<div class="th" style="background-image:url('${p.images[0]}')">${p.images.length>1?`<i class="thn">${p.images.length}</i>`:''}</div>`:''}</div>
       <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
   f.querySelectorAll(".clamp").forEach(el=>{ if(el.scrollHeight>el.clientHeight+1) el.nextElementSibling.style.display="block"; });
 }
 /* 사진 첨부 (최대 3장, 자동 축소) */
 function renderPrev(){
   $("wprev").innerHTML=wImgs.map((u,i)=>`<div style="background-image:url('${u}')"><i onclick="wImgs.splice(${i},1);renderPrev()">×</i></div>`).join("");
-  $("wcnt").textContent=wImgs.length+"/3";
+  $("wcnt").textContent=wImgs.length+"/"+MAX_PHOTOS;
 }
 function addPhotos(inp){
-  [...inp.files].slice(0,Math.max(0,3-wImgs.length)).forEach(f=>{
+  [...inp.files].slice(0,Math.max(0,MAX_PHOTOS-wImgs.length)).forEach(f=>{
     const r=new FileReader();
     r.onload=()=>{ const im=new Image(); im.onload=()=>{
-      const sc=Math.min(1,720/Math.max(im.width,im.height)), c=document.createElement("canvas");
+      const sc=Math.min(1,640/Math.max(im.width,im.height)), c=document.createElement("canvas");
       c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc);
       c.getContext("2d").drawImage(im,0,0,c.width,c.height);
-      wImgs.push(c.toDataURL("image/jpeg",.7)); renderPrev(); }; im.src=r.result; };
+      wImgs.push(c.toDataURL("image/jpeg",.65)); renderPrev(); }; im.src=r.result; };
     r.readAsDataURL(f);
   });
   inp.value="";
@@ -118,6 +119,7 @@ function renderDetail(){
     <div class="dtx">${esc(p.text)}</div>
     ${(p.images||[]).map(u=>`<img class="dimg" src="${u}" alt="">`).join("")}
     <div class="etm" style="margin-top:12px"><button class="lkb ${on?'on':''}" onclick="toggleLike('${p.id}')">${ic('thumb',15,on)} ${p.likes}</button><b class="cc">${IC_CM} ${countC(p)}</b></div></div>`;
+  h+=`<div class="chd">댓글 ${countC(p)}</div>`;
   if(!p.comments.length) h+='<div class="empty" style="padding:30px 0">첫 댓글을 남겨보세요</div>';
   h+=threadHtml(p.comments,0);
   const b=$("dbody"), st=b.scrollTop; b.innerHTML=h; b.scrollTop=st;

@@ -31,6 +31,8 @@ const BOARDS = [
 ];
 
 // 에타 초기 게시글
+//  images: (선택) 글에 붙일 사진 경로 목록. 예) images:["images/a.jpg","images/b.jpg"]  ← 사진 파일은 저장소의 images 폴더에 올리세요.
+//          글 목록에는 첫 사진이 썸네일로, 사진이 2장 이상이면 장수도 같이 표시됩니다.
 const SEED_POSTS = [
   { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까. 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
 //자유게시판 글
@@ -223,8 +225,9 @@ const CHATS = [
 // 유튜브 영상 목록
 //  img: 썸네일 사진 경로(예: "images/t1.jpg"), 비우면 bg+emoji로 표시
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
+//  collab: (선택) 공동작업자 채널 이름들. 예) collab:["채널B"] → 아이콘이 겹쳐 보이고 "채널A 및 채널B"로 표시
 const YOUTUBE = [
-  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"헌터TV", bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"헌터TV", collab:["Lofi Night"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
     duration:"30:27", views:"조회수 12만회", time:"6개월 전", likes:1200, desc:"영상 설명을 여기에 적으세요." },
   { id:"y2", title:"편의점 신상 라면 10종 먹어봤습니다", channel:"먹방러", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
     duration:"8:21", views:"조회수 3.4만회", time:"1주 전", likes:540, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },

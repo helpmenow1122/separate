@@ -3,8 +3,8 @@
 .stories{display:flex;gap:12px;padding:10px 12px;overflow-x:auto;border-bottom:1px solid #eee}
 .story{text-align:center;font-size:11px;flex:none;width:62px}
 .story .rg{width:58px;height:58px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#d62976,#4f5bd5);margin-bottom:3px}
-.story .rg div{width:100%;height:100%;border-radius:50%;background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #fff}
-.story .rg div svg{width:62%;height:62%}
+.story .rg div{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #fff}
+.story .rg div svg{width:100%;height:100%;display:block}
 .igp .top{display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:600;font-size:14px}
 .igp .acts{padding:8px 12px 4px}
 .igp .cap{padding:0 12px 14px;font-size:13.5px;line-height:1.45}

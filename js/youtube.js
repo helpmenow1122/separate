@@ -15,11 +15,16 @@ addViews(`
 `);
 
 /* ---- 유튜브 ---- */
+/* 공동작업자(collab): 채널 아이콘이 겹쳐 보이고 이름이 "A 및 B"로 표시됩니다 */
+const ytNames=v=>{ const a=[v.channel,...(v.collab||[])]; return a.length===1?a[0]:a.length===2?a[0]+" 및 "+a[1]:a[0]+" 외 "+(a.length-1)+"개 채널"; };
+const ytAv=v=>(v.collab&&v.collab.length)
+  ? `<div class="avs"><div class="av">${AV}</div><div class="av b">${AV}</div></div>`
+  : `<div class="av" style="width:36px;height:36px;border-radius:50%;flex:none">${AV}</div>`;
 function renderYt(){
   $("ytbody").innerHTML=YOUTUBE.map(v=>`<div class="yv" onclick="openVideo('${v.id}')">
     <div class="thumb" style="${pic(v)}"><span class="dur">${esc(v.duration)}</span></div>
-    <div class="yi"><div class="av" style="background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;flex:none">${AV}</div>
-    <div><div class="tt">${esc(v.title)}</div><div class="sub">${esc(v.channel)} · ${esc(v.views)} · ${esc(v.time)}</div></div></div></div>`).join("");
+    <div class="yi">${ytAv(v)}
+    <div><div class="tt">${esc(v.title)}</div><div class="sub">${esc(ytNames(v))} · ${esc(v.views)} · ${esc(v.time)}</div></div></div></div>`).join("");
 }
 let curVid=null;
 function openVideo(id){
@@ -32,7 +37,7 @@ function openVideo(id){
 function renderYtw(){
   const v=curVid, on=S.liked[v.id], sub=S.liked["sub:"+v.channel];
   $("ytwbody").innerHTML=`<div class="ywt">${esc(v.title)}</div><div class="ywm">${esc(v.views)} · ${esc(v.time)}</div>
-   <div class="ych"><div class="av" style="width:36px;height:36px;border-radius:50%;font-size:18px">${AV}</div><b>${esc(v.channel)}</b>
+   <div class="ych">${ytAv(v)}<div><b>${esc(ytNames(v))}</b>${(v.collab&&v.collab.length)?`<div class="collab">${ic('users',13)} 공동작업자</div>`:''}</div>
    <button class="sbtn ${sub?'on':''}" onclick="ytSub()">${sub?'구독중':'구독'}</button></div>
    <div style="padding:0 14px 8px"><button class="lk ${on?'on':''}" style="font-size:15px;background:#f2f2f2;border-radius:18px;padding:8px 14px" onclick="ytLike()">${ic('thumb',18,on)} ${v.likes+(on?1:0)}</button></div>
    <div class="ywd">${esc(v.desc)}</div>`;
