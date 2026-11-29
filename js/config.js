@@ -253,6 +253,6 @@ const SMS = [
   { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
   { id:"s2", name:"택배", msgs:[{ from:"them", text:"고객님의 상품이 배송 완료되었습니다.", time:"오전 9:30" }] },
   { id:"s3", name:"엄마", msgs:[{ from:"them", text:"와이파이 안 터져서 문자줘용", time:"오후 2:10" }] },
-  { id:"s4", name:"위급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }
+  { id:"s4", name:"위급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }]}
 ];
 /* ===================================================== */
