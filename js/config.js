@@ -67,7 +67,7 @@ const SEED_POSTS = [
       {id:"r133", nick:"S678", text:"맛있는데 혼자 다 갔네", likes:0, time:"4월 15일",
          replies:[{id:"r134", nick:"S306", text:"애인이랑도 가떠염", likes:0, time:"4월 15일",
                     replies:[{id:"r135", nick:"S678", text:"ㅗ안궁금해", likes:10, time:"4월 15일"}]}]},
-      {id:"r136", nick:"S794", text:"음식 사진 잘찍는다", likes:0, time:"4월 15일"},
+      {id:"r136", nick:"S794", text:"음식 사진 잘찍는다", likes:0, time:"4월 15일"}
       ]},
   { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"4월 2일",
     comments:[
@@ -235,7 +235,7 @@ const YOUTUBE = [
 // 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
 const INSTA = [
   { id:"i1", user:"Dodam_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
-    caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12k, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
+    caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12000, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
   { id:"i2", user:"doyun_lee", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"",
     caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
 ];
