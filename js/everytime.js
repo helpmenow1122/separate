@@ -17,10 +17,11 @@ addViews(`
   <div class="wtool"><label class="pbtn">${ic('image',22)} 사진<input type="file" id="wfile" accept="image/*" multiple hidden onchange="addPhotos(this)"></label><span id="wcnt" style="font-size:12px;color:#999">0/3</span></div>
 </section>
 <section class="view" id="detail" style="top:34px;background:#fff">
-  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="dtitle" style="font-size:16px"></span><button onclick="toast('접근할 수 없습니다')">${ic('more',22)}</button></div>
+  <div class="hdr"><button onclick="goBack()">${ic('back',24)}</button><span id="dtitle" style="font-size:16px"></span><button onclick="postMenu()">${ic('more',22)}</button></div>
   <div class="body" id="dbody"></div>
   <div class="replyto" id="rto"><span id="rtxt"></span><button onclick="setReply(null)" style="background:none;border:0;color:#c62917">취소</button></div>
   <div class="inp etinp"><input id="cin" placeholder="댓글을 입력하세요." onkeydown="if(event.key==='Enter')submitComment()"><button onclick="submitComment()">${ic('send',22)}</button></div>
+  <div class="sheet" id="sheet"><div class="sbg" onclick="closeSheet()"></div><div class="sbox"><div class="smsg" id="smsg"></div><button class="sdel" onclick="sheetConfirm()">삭제</button><button onclick="closeSheet()">취소</button></div></div>
 </section>
 `);
 
@@ -37,7 +38,7 @@ function toggleLike(id){
   if(S.liked[id]){ delete S.liked[id]; it.likes--; } else { S.liked[id]=1; it.likes++; }
   save(); $("detail").classList.contains("on") ? renderDetail() : renderFeed();
 }
-function countC(p){ return p.comments.reduce((a,c)=>a+1+(c.replies||[]).length,0); }
+function countC(p){ return p.comments.reduce((a,c)=>a+(c.deleted?0:1)+(c.replies||[]).filter(r=>!r.deleted).length,0); }
 const IC_UP=ic('thumb',14), IC_CM=ic('chat',14);
 let curBoard="review", wImgs=[];
 const boardName=id=>BOARDS.find(b=>b.id===id).name;
@@ -102,7 +103,7 @@ function submitPost(){
   if(isFree&&!title){ toast("제목을 입력해주세요"); return; }
   if(!t&&!wImgs.length){ toast("내용을 입력해주세요"); return; }
   const id=uid(), nick=randNick(); S.myNick[id]=nick;
-  S.posts.unshift({ id, board:curBoard, nick, title:isFree?title:"", text:t, images:[...wImgs], likes:0, time:nowLabel(), comments:[] });
+  S.posts.unshift({ id, board:curBoard, nick, title:isFree?title:"", text:t, images:[...wImgs], likes:0, time:nowLabel(), comments:[], mine:true });
   save(); show("comm"); renderFeed(); $("feed").scrollTop=0;
 }
 function openPost(id){ curPost=id; replyTarget=null; setReply(null); show("detail"); renderDetail(); }
@@ -120,9 +121,10 @@ function renderDetail(){
   const b=$("dbody"), st=b.scrollTop; b.innerHTML=h; b.scrollTop=st;
 }
 function cmHtml(c,isRe){
-  const mine=S.myNick[curPost]===c.nick, on=S.liked[c.id];
+  if(c.deleted) return `<div class="ec ${isRe?'re':''} dl"><div class="ect">삭제된 댓글입니다</div></div>`;
+  const mine=isMine(c,S.posts.find(x=>x.id===curPost)), on=S.liked[c.id];
   return `<div class="ec ${isRe?'re':''}"><div class="ech"><span class="pf s">${AV}</span><b>${esc(c.nick)}${isOP(c.nick)?'<small class="op">글쓴이</small>':''}${mine?'<small>(나)</small>':''}</b>
-    <span class="ea"><button onclick="setReply('${c.id}')">${IC_CM}</button><button class="${on?'on':''}" onclick="toggleLike('${c.id}')">${ic('thumb',14,on)}</button></span></div>
+    <span class="ea">${mine?`<button onclick="askDeleteComment('${c.id}')">${ic('trash',14)}</button>`:''}<button onclick="setReply('${c.id}')">${IC_CM}</button><button class="${on?'on':''}" onclick="toggleLike('${c.id}')">${ic('thumb',14,on)}</button></span></div>
     <div class="ect">${c.to?`<span class="to">${esc(c.to)}</span> `:''}${esc(c.text)}</div>
     <div class="ecm">${esc(c.time)}${c.likes?` <b class="up">${IC_UP} ${c.likes}</b>`:''}</div></div>`;
 }
@@ -139,11 +141,36 @@ function nickFor(p){
   let n; do{ n=randNick(); }while(used.has(n));
   return S.myNick[p.id]=n;
 }
+/* ---- 삭제 (내가 쓴 글/댓글만) ---- */
+const isMine=(it,p)=>!!(it.mine || (S.myNick[p.id] && it.nick===S.myNick[p.id]));
+let sheetOk=null;
+function openSheet(msg,ok){ $("smsg").textContent=msg; sheetOk=ok; $("sheet").classList.add("on"); }
+function closeSheet(){ $("sheet").classList.remove("on"); sheetOk=null; }
+function sheetConfirm(){ const f=sheetOk; closeSheet(); if(f) f(); }
+function postMenu(){
+  const p=S.posts.find(x=>x.id===curPost); if(!p) return;
+  if(isMine(p,p)) openSheet("이 글을 삭제하시겠습니까?",()=>deletePost(p.id));
+  else toast("접근할 수 없습니다");
+}
+function deletePost(id){
+  const p=S.posts.find(x=>x.id===id); if(!p) return;
+  delete S.liked[id]; delete S.myNick[id];
+  p.comments.forEach(c=>{ delete S.liked[c.id]; (c.replies||[]).forEach(r=>delete S.liked[r.id]); });
+  S.posts=S.posts.filter(x=>x.id!==id); save();
+  goBack(); toast("삭제되었습니다");
+}
+function askDeleteComment(id){ openSheet("댓글을 삭제하시겠습니까?",()=>deleteComment(id)); }
+function deleteComment(id){          // 댓글은 지우지 않고 '삭제된 댓글입니다'로 남김 (대댓글은 유지)
+  const it=findItem(id); if(!it) return;
+  delete S.liked[id]; it.deleted=true; it.text="삭제된 댓글입니다"; it.likes=0;
+  if(replyTarget===id) setReply(null);
+  save(); renderDetail(); toast("삭제되었습니다");
+}
 function isOP(n){ const p=S.posts.find(x=>x.id===curPost); return p&&p.nick===n; }
 function submitComment(){
   const t=$("cin").value.trim(); if(!t) return;
   const p=S.posts.find(x=>x.id===curPost);
-  const item={ id:uid(), nick:nickFor(p), text:t, likes:0, time:nowLabel() };
+  const item={ id:uid(), nick:nickFor(p), text:t, likes:0, time:nowLabel(), mine:true };
   if(replyTarget){   // 댓글 또는 대댓글에 답글 (대댓글에 달면 @닉네임 표시)
     const top=p.comments.find(x=>x.id===replyTarget);
     const par=top||p.comments.find(c=>(c.replies||[]).some(r=>r.id===replyTarget));
@@ -161,3 +188,4 @@ Object.assign(BACK,{ comm:"boards", boards:"home", write:"comm", detail:"comm" }
 ON_OPEN.boards = renderBoards;
 ON_BACK.comm   = renderFeed;
 ON_BACK.boards = renderBoards;
+ON_HIDE.detail = closeSheet;       // 글 상세를 떠나면 삭제 확인창 닫기
