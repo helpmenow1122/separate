@@ -8,6 +8,18 @@ const KEY = "galaxy-event-v2";
 let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
 if (!S) S = { posts: JSON.parse(JSON.stringify(SEED_POSTS)), chats: JSON.parse(JSON.stringify(CHATS)), liked:{}, myNick:{}, sms: JSON.parse(JSON.stringify(SMS)) };
+S.posts.forEach(p=>{ if(!p.comments) p.comments=[]; });   // comments를 빠뜨린 글이 있어도 오류가 나지 않게
+
+/* config.js에 적은 초기 공감 수는 접속할 때마다 설정값으로 맞춥니다.
+   (브라우저에 저장된 예전 숫자를 덮어씀. 내가 누른 공감은 +1로 유지, 방문자가 새로 쓴 글/댓글은 그대로) */
+(function syncSeedLikes(){
+  const seed={};
+  const collect=l=>(l||[]).forEach(c=>{ seed[c.id]=c.likes; collect(c.replies); });
+  SEED_POSTS.forEach(p=>{ seed[p.id]=p.likes; collect(p.comments); });
+  const fix=it=>{ if(typeof seed[it.id]==="number") it.likes=seed[it.id]+(S.liked[it.id]?1:0); };
+  const walk=l=>(l||[]).forEach(c=>{ fix(c); walk(c.replies); });
+  S.posts.forEach(p=>{ fix(p); walk(p.comments); });
+})();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("저장 공간이 부족합니다"); } }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),1500); }
