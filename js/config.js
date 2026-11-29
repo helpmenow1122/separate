@@ -111,7 +111,7 @@ const SEED_POSTS = [
          replies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", likes:0, time:"5월 7일",
                    replies:[{id:"r251", nick:"S970", text:"다른 헌터들도 잘만 다니는데 프급 대우 지리네;", likes:0, time:"5월 7일",
                              replies:[{id:"r252", nick:"S074", text:"니새끼가 지금 방구석에 누워 이딴 댓글다는거 그거 다 한유진이 이 세상을 구해줘서 할 수 있는거라고", likes:0, time:"5월 7일"},
-                                      {id:"r253," nick:"S581", text:"너 뭐 어디 동결건조 됐다 왓냐??", likes:0, time:"5월 7일"}]}]},
+                                      {id:"r253", nick:"S581", text:"너 뭐 어디 동결건조 됐다 왓냐??", likes:0, time:"5월 7일"}]}]},
                   {id:"r254", nick:"S492", text:"그정도 수준은 걍 스토커잔슴 학교 조용히 다니게 냅둬라", likes:0, time:"5월 7일"}]}
    ] },
   { id:"p24", board:"secret", nick:"S937", text:"ㅎㅇㅈ과팅이 뭔말이냐이게", likes:0, time:"5월 7일", comments:[] },
@@ -121,7 +121,7 @@ const SEED_POSTS = [
       {id:"c360", nick:"S666", text:"보나마나 별볼일 없을 듯ㅋ", likes:0, time:"4월 24일",
           replies:[{id:"r361", nick:"S777", text:"왜 갑자기 시비질", likes:0, time:"4월 24일"},
                    {id:"r362", nick:"S549", text:"[방구석 키보드 찌질이' 칭호를 획득하셨습니다]", likes:4, time:"4월 24일",
-                      replies:[{id:"r363", nick:"S-", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"4월 24일"}]},
+                      replies:[{id:"r363", nick:"S971", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"4월 24일"}]},
                    {id:"r364", nick:"S666", text:"ㅎ", likes:0, time:"4월 24일"}]}]},
   { id:"p22", board:"secret", nick:"S055", text:"포케 포장하러 갔는데 여기 골목에 사람 왤케 많아 카메라도 있네", likes:0, time:"4월 23일",
     comments:[
@@ -151,7 +151,7 @@ const SEED_POSTS = [
   { id:"p54", board:"qna", nick:"S847", text:"님들아 부모님 모시고 여행가려는데 패키지가 낫겠지?", likes:0, time:"5월 1일",
     comments:[
        {id:"c540", nick:"S703", text:"무조건", likes:0, time:"5월 1일",
-          replies:[{id:"r540", nick:"S847", text:"ㄱㅅ", likes:0, time:"5월 1일"]}]}},
+          replies:[{id:"r540", nick:"S847", text:"ㄱㅅ", likes:0, time:"5월 1일"}]}]},
   { id:"p51", board:"qna", nick:"S999", text:"팅팅팅자로 끝나는 말은", likes:0, time:"4월 29일",
     comments:[
        {id:"c510", nick:"S685", text:"플러팅", likes:3, time:"4월 29일"},
@@ -196,7 +196,8 @@ const SEED_POSTS = [
           replies:[{ id:"r601", nick:"S127", text:"이게 왜", likes:0, time:"5월 7일" }]},
       { id:"c602", nick:"S447", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:0, time:"5월 7일",
          replies:[{ id:"r602", nick:"S133", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일",
-                    replies:[{id:"r603", nick:"S474", text:"거래처사장한테장난칠생각에신난다는 문장 자체가 뭐랄까 좀 이상하게 느껴짐", likes:0, time:"5월 7일"}]}]},
+                    replies:[{id:"r603", nick:"S474", text:"거래처사장한테장난칠생각에신난다는 문장 자체가 뭐랄까 좀 이상하게 느껴짐", likes:0, time:"5월 7일"}]}]}]
+  },
   { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
     comments:[
        {id:"c610", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:0, time:"4월 17일"}]}   
