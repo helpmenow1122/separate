@@ -27,10 +27,12 @@ addViews(`
 
 /* ---- 커뮤니티 ---- */
 let curPost=null, replyTarget=null;
+/* 댓글 트리를 끝까지(대댓글의 댓글까지) 순회 */
+const eachReply=(list,fn)=>(list||[]).forEach(c=>{ fn(c); eachReply(c.replies,fn); });
 function findItem(id){
   for(const p of S.posts){
     if(p.id===id) return p;
-    for(const c of p.comments){ if(c.id===id) return c; for(const r of c.replies||[]) if(r.id===id) return r; }
+    let f=null; eachReply(p.comments,c=>{ if(c.id===id) f=c; }); if(f) return f;
   }
 }
 function toggleLike(id){
@@ -38,7 +40,7 @@ function toggleLike(id){
   if(S.liked[id]){ delete S.liked[id]; it.likes--; } else { S.liked[id]=1; it.likes++; }
   save(); $("detail").classList.contains("on") ? renderDetail() : renderFeed();
 }
-function countC(p){ return p.comments.reduce((a,c)=>a+(c.deleted?0:1)+(c.replies||[]).filter(r=>!r.deleted).length,0); }
+function countC(p){ let n=0; eachReply(p.comments,c=>{ if(!c.deleted) n++; }); return n; }
 const IC_UP=ic('thumb',14), IC_CM=ic('chat',14);
 let curBoard="review", wImgs=[];
 const boardName=id=>BOARDS.find(b=>b.id===id).name;
@@ -117,15 +119,18 @@ function renderDetail(){
     ${(p.images||[]).map(u=>`<img class="dimg" src="${u}" alt="">`).join("")}
     <div class="etm" style="margin-top:12px"><button class="lkb ${on?'on':''}" onclick="toggleLike('${p.id}')">${ic('thumb',15,on)} ${p.likes}</button><b class="cc">${IC_CM} ${countC(p)}</b></div></div>`;
   if(!p.comments.length) h+='<div class="empty" style="padding:30px 0">첫 댓글을 남겨보세요</div>';
-  p.comments.forEach(c=>{ h+=cmHtml(c,false); (c.replies||[]).forEach(r=>h+=cmHtml(r,true)); });
+  h+=threadHtml(p.comments,0);
   const b=$("dbody"), st=b.scrollTop; b.innerHTML=h; b.scrollTop=st;
 }
-function cmHtml(c,isRe){
-  if(c.deleted) return `<div class="ec ${isRe?'re':''} dl"><div class="ect">삭제된 댓글입니다</div></div>`;
+/* 댓글(0단계) -> 대댓글(1단계) -> 대댓글의 댓글(2단계)... 단계마다 한 칸씩 들여쓰기 */
+const pad=d=>d?`padding-left:${16+24*Math.min(d,5)}px`:'';
+const threadHtml=(list,d)=>(list||[]).map(c=>cmHtml(c,d)+threadHtml(c.replies,d+1)).join("");
+function cmHtml(c,depth){
+  if(c.deleted) return `<div class="ec ${depth?'re':''} dl" style="${pad(depth)}"><div class="ect">삭제된 댓글입니다</div></div>`;
   const mine=isMine(c,S.posts.find(x=>x.id===curPost)), on=S.liked[c.id];
-  return `<div class="ec ${isRe?'re':''}"><div class="ech"><span class="pf s">${AV}</span><b>${esc(c.nick)}${isOP(c.nick)?'<small class="op">글쓴이</small>':''}${mine?'<small>(나)</small>':''}</b>
+  return `<div class="ec ${depth?'re':''}" style="${pad(depth)}"><div class="ech"><span class="pf s">${AV}</span><b>${esc(c.nick)}${isOP(c.nick)?'<small class="op">글쓴이</small>':''}${mine?'<small>(나)</small>':''}</b>
     <span class="ea">${mine?`<button onclick="askDeleteComment('${c.id}')">${ic('trash',14)}</button>`:''}<button onclick="setReply('${c.id}')">${IC_CM}</button><button class="${on?'on':''}" onclick="toggleLike('${c.id}')">${ic('thumb',14,on)}</button></span></div>
-    <div class="ect">${c.to?`<span class="to">${esc(c.to)}</span> `:''}${esc(c.text)}</div>
+    <div class="ect">${esc(c.text)}</div>
     <div class="ecm">${esc(c.time)}${c.likes?` <b class="up">${IC_UP} ${c.likes}</b>`:''}</div></div>`;
 }
 function setReply(cid){
@@ -137,7 +142,7 @@ function setReply(cid){
 function nickFor(p){
   if(S.myNick[p.id]) return S.myNick[p.id];
   const used=new Set([p.nick]);
-  p.comments.forEach(c=>{ used.add(c.nick); (c.replies||[]).forEach(r=>used.add(r.nick)); });
+  eachReply(p.comments,c=>used.add(c.nick));
   let n; do{ n=randNick(); }while(used.has(n));
   return S.myNick[p.id]=n;
 }
@@ -155,7 +160,7 @@ function postMenu(){
 function deletePost(id){
   const p=S.posts.find(x=>x.id===id); if(!p) return;
   delete S.liked[id]; delete S.myNick[id];
-  p.comments.forEach(c=>{ delete S.liked[c.id]; (c.replies||[]).forEach(r=>delete S.liked[r.id]); });
+  eachReply(p.comments,c=>{ delete S.liked[c.id]; });
   S.posts=S.posts.filter(x=>x.id!==id); save();
   goBack(); toast("삭제되었습니다");
 }
@@ -171,11 +176,9 @@ function submitComment(){
   const t=$("cin").value.trim(); if(!t) return;
   const p=S.posts.find(x=>x.id===curPost);
   const item={ id:uid(), nick:nickFor(p), text:t, likes:0, time:nowLabel(), mine:true };
-  if(replyTarget){   // 댓글 또는 대댓글에 답글 (대댓글에 달면 @닉네임 표시)
-    const top=p.comments.find(x=>x.id===replyTarget);
-    const par=top||p.comments.find(c=>(c.replies||[]).some(r=>r.id===replyTarget));
-    if(!top) item.to="@"+findItem(replyTarget).nick;
-    (par.replies=par.replies||[]).push(item);
+  if(replyTarget){   // 댓글/대댓글/대댓글의 댓글... 어디에든 답글 가능 (대상 바로 아래에 한 칸 더 들여써서 표시)
+    const t=findItem(replyTarget);
+    (t.replies=t.replies||[]).push(item);
   }
   else { item.replies=[]; p.comments.push(item); }
   $("cin").value=""; setReply(null); save(); renderDetail();
