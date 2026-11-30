@@ -12,15 +12,34 @@ try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
 if (!S) S = { posts: JSON.parse(JSON.stringify(SEED_POSTS)), chats: JSON.parse(JSON.stringify(CHATS)), liked:{}, myNick:{}, sms: JSON.parse(JSON.stringify(SMS)) };
 S.posts.forEach(p=>{ if(!p.comments) p.comments=[]; });   // comments를 빠뜨린 글이 있어도 오류가 나지 않게
 
-/* config.js에 적은 초기 공감 수는 접속할 때마다 설정값으로 맞춥니다.
-   (브라우저에 저장된 예전 숫자를 덮어씀. 내가 누른 공감은 +1로 유지, 방문자가 새로 쓴 글/댓글은 그대로) */
-(function syncSeedLikes(){
-  const seed={};
-  const collect=l=>(l||[]).forEach(c=>{ seed[c.id]=c.likes; collect(c.replies); });
-  SEED_POSTS.forEach(p=>{ seed[p.id]=p.likes; collect(p.comments); });
-  const fix=it=>{ if(typeof seed[it.id]==="number") it.likes=seed[it.id]+(S.liked[it.id]?1:0); };
-  const walk=l=>(l||[]).forEach(c=>{ fix(c); walk(c.replies); });
-  S.posts.forEach(p=>{ fix(p); walk(p.comments); });
+/* config.js의 에브리타임 초기 글/댓글/대댓글은 접속할 때마다 설정값으로 다시 맞춥니다.
+   - 설정을 고치면(내용, 공감 수, 사진, 시간, 글/댓글 추가·삭제) 이미 접속해 본 브라우저에서도 바로 반영됩니다.
+   - 방문자가 직접 쓴 글/댓글/대댓글, 누른 공감, 내 닉네임은 그대로 유지됩니다. */
+(function syncSeedPosts(){
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const savedById={}; S.posts.forEach(p=>savedById[p.id]=p);
+  const seedIds=new Set(SEED_POSTS.map(p=>p.id));
+  const mineOf=p=>it=>!!(it.mine||(S.myNick[p.id]&&it.nick===S.myNick[p.id]));   // 방문자가 쓴 것인지
+  function merge(seedList,savedList,isMine){
+    const seedSet=new Set((seedList||[]).map(c=>c.id)), saved={};
+    (savedList||[]).forEach(c=>saved[c.id]=c);
+    const out=(seedList||[]).map(sc=>{               // 설정에 있는 댓글: 설정값으로 새로 만듦(+내가 누른 공감 1)
+      const c=clone(sc);
+      c.likes=(typeof sc.likes==="number"?sc.likes:0)+(S.liked[sc.id]?1:0);
+      c.replies=merge(sc.replies, saved[sc.id]&&saved[sc.id].replies, isMine);
+      return c;
+    });
+    (savedList||[]).forEach(c=>{ if(!seedSet.has(c.id)&&isMine(c)) out.push(c); });   // 방문자가 쓴 댓글은 뒤에 유지
+    return out;
+  }
+  const seedPosts=SEED_POSTS.map(sp=>{
+    const p=clone(sp), old=savedById[sp.id];
+    p.likes=(typeof sp.likes==="number"?sp.likes:0)+(S.liked[sp.id]?1:0);
+    p.comments=merge(sp.comments, old&&old.comments, mineOf(sp));
+    return p;
+  });
+  const myPosts=S.posts.filter(p=>!seedIds.has(p.id)&&mineOf(p)(p));                 // 방문자가 쓴 글
+  S.posts=myPosts.concat(seedPosts);
 })();
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("저장 공간이 부족합니다"); } }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
