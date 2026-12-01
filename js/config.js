@@ -144,7 +144,7 @@ const SEED_POSTS = [
       {id:"c200", nick:"S813", text:"방금 본관 도착했는데 까비", likes:0, time:"4월 13일"}]},
   { id:"p35", board:"secret", nick:"S647", text:"과거의 나새끼를 죽이고싶다\n왜 진작 안하고 밤새는거지 도저히 이해가 안가네", likes:1, time:"4월 12일", comments:[]},
   { id:"p42", board:"secret", nick:"S411", text:"예림아 생일 축하해\n#세상에_물보라를_일으킬_거대한_파도", likes:100, time:"4월 11일", comments:[] },
-  { id:"p40", board:"secret", nick:"S350", text:"우리 털동생 귀욥지", likes:14, time:"4월 8일",images:["images/IMG-puppy"],
+  { id:"p40", board:"secret", nick:"S350", text:"우리 털동생 귀욥지", likes:14, time:"4월 8일",images:["images/IMG-puppy.jpg"],
     comments:[
       {id:"c400", nick:"S888", text:"사진 20장 꽉 채워서 안 올리면 신고당해", likes:7, time:"4월 8일",
          replies:[{id:"r400", nick:"S350", text:"헉 정말?", likes:0, time:"4월 8일"}]}] },
