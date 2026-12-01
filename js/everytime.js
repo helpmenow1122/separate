@@ -2,7 +2,7 @@
 addViews(`
 <!-- COMMUNITY (에브리타임 UI) -->
 <section class="view" id="boards" style="top:34px;background:#f4f4f6">
-  <div class="etbar"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 10a7 7 0 0 0 14 0" fill="none" stroke="#c62917" stroke-width="3" stroke-linecap="round"/><circle cx="17.5" cy="5" r="2" fill="#c62917"/></svg><span id="school">에브리대학교</span><span class="rt"><span onclick="toast('접근할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('menu',22)}</span></span></div>
+  <div class="etbar"><img src="images/every.png" alt="" style="width:24px;height:24px;object-fit:contain"><span id="school">S대학교</span><span class="rt"><span onclick="toast('접근할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('menu',22)}</span></span></div>
   <div class="body" id="blbody"></div>
   <div class="tabs etabs"><div class="on"><span>${ic('home',22)}</span>홈</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('calendar',22)}</span>시간표</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('board',22)}</span>게시판</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('chat',22)}</span>채팅</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('bag',22)}</span>쇼핑</div></div>
 </section>
