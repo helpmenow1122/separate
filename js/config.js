@@ -10,15 +10,14 @@ const LINKS = {
 
 // ===== 에브리타임 설정 =====
 const SCHOOL = "S대학교";
-const COMM_ICON_IMG = "";                                        // 실제 에브리타임 아이콘 파일 경로(예: "images/everytime.png"). 비우면 직접 그린 아이콘
+const COMM_ICON_IMG = "images/every.png";
 const LECTURES = [
   { course:"빅데이터의 이해 : 김서윤", stars:1, text:"이 교수님 강의는 듣지 마세요..." },
   { course:"독일어 기초 : 오민재", stars:4, text:"재밌어요. 학생들 수준에 맞게 잘 가르쳐 주십니다." },
   { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험기간에 편합니다." }];
 const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
 
-// 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
-// off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
+// 게시판 목록 (off:true 안 열리는 게시판) 
 const BOARDS = [
   { id:"review", name:"♥후기♥" },
   { id:"free",   name:"자유게시판" },
