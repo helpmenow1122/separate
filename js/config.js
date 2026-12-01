@@ -77,7 +77,7 @@ const SEED_POSTS = [
 //비밀게시판 글
   { id:"p43", board:"secret", nick:"S124", text:"주식 꼬라지", likes:0, time:"11월 27일",
     comments:[
-      {id:"c330", nick:"S242", text:"ㅠㅠ", likes:0, time:"11월 27일"}] },
+      {id:"c430", nick:"S242", text:"ㅠㅠ", likes:0, time:"11월 27일"}] },
   { id:"p39", board:"secret", nick:"S716", text:"아씨바 둘이사귄다고? 하 성현젲ㄴ다가졌네욕심쟁이새끼", likes:0, time:"5월 11일",
     comments:[
       {id:"c390", nick:"S555", text:"왤케화남", likes:0, time:"5월 11일",
@@ -91,6 +91,12 @@ const SEED_POSTS = [
       {id:"c330", nick:"S480", text:"내말이", likes:0, time:"5월 7일"}] },
   { id:"p32", board:"secret", nick:"S217", text:"야 성현제 미친ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
   { id:"p31", board:"secret", nick:"S744", text:"뭐임?", likes:0, time:"5월 7일", comments:[] },
+  { id:"p44", board:"secret", nick:"S147", text:"그거 가져온 사람 있을 줄 알았는데 미국에서 팔았던 ㅎㅇㅈ 잡지", likes:0, time:"5월 7일",
+    comments:[
+      {id:"c440", nick:"S222", text:"나 그거 있는데 안 뽑혀서 팬미팅 못감^^ ㅎㅏ", likes:0, time:"5월 7일",
+         replies:[{id:"r440", nick:"S150", text:"아이고 랜덤이니까 어쩔 수 없지", likes:0, time:"5월 7일",
+                   replies:[{id:"r441", nick:"S222", text:"랜덤 아냐 면접 봤어...", likes:0, time:"5월 7일",
+                             replies:[{id:"r442", nick:"S150", text:"?", likes:0, time:"5월 7일"}]}]}]}]},
   { id:"p30", board:"secret", nick:"S735", text:"저요 제발 저요 한소장님싸인받고싶은사람제발저요 하 내가리뺏어가서당연하다는듯이살지마", likes:0, time:"5월 7일",
     comments:[
       {id:"c300", nick:"S818", text:"내가리는 뭔 오타야 내 대가리의 줄임말?", likes:0, time:"5월 7일",
