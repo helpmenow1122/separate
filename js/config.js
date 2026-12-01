@@ -27,7 +27,7 @@ const BOARDS = [
   { id:"qna",    name:"질문게시판" },
   { id:"secret", name:"비밀게시판" },
   { id:"grad",   name:"졸업생게시판" },
-  { id:"h-rps",  name:"헌페스게시판" }
+  { id:"h-rps",  name:"헌페스게시판", off:true }
 ];
 
 // 에타 초기 게시글
@@ -39,13 +39,13 @@ const SEED_POSTS = [
   { id:"p14", board:"free", nick:"S222", title:"저번에 한윶 팬밑 다녀온 사람들아 이번에 새로 뜬 도담 굿즈 그때 미리 받은거 맞음?", text:"ㅈㄱㄴ", likes:2, time:"5월 29일",
     comments:[
       { id:"c140", nick:"S596", text:"ㅇㅇ", likes:0, time:"5월 29일"},
-      { id:"c141", nick:"S415", text:"맞음 근데 아직 안 뜬거 몇개 더 있는데 얘는 더 나중에 공개될 건가봄?", likes:0, time:"5월 29일",
-          replies:[{id:"r142", nick:"084", text:"울 언니가 도담에서 일해서 물어봤는데 팬미팅 기념 굿즈로 따로 만든거라고 안 판대", likes:11, time:"5월 29일",
+      { id:"c141", nick:"S415", text:"맞음 근데 받은 것들 중에 공지에 포함 안 된거 몇개 더 있는데 얘는 나중에 공개될 건가봄?", likes:0, time:"5월 29일",
+          replies:[{id:"r142", nick:"084", text:"울 언니가 도담에서 일해서 물어봤는데 다른건 팬미팅 기념 굿즈로 따로 만든거라고 안 판대", likes:11, time:"5월 29일",
                       replies:[{id:"r143", nick:"S415", text:"헐", likes:0, time:"5월 29일"},
                                {id:"r144", nick:"S377", text:"???????????????????????", likes:0, time:"5월 29일"},
                                {id:"r145", nick:"S940", text:"에바 이건아니죠", likes:0, time:"5월 29일"},
                                {id:"r146", nick:"S405", text:"20개 한정판 실화냐", likes:0, time:"5월 29일"},
-                               {id:"r147", nick:"S941", text:"무덤까지 갖고 간다 한소장님 사랑해요", likes:0, time:"5월 29일"},
+                               {id:"r147", nick:"S941", text:"무덤까지 갖고 간다 한소장님 사랑해요", likes:3, time:"5월 29일"},
                                {id:"r148", nick:"S314", text:"뭐 줬는데? 구경이나 해보자", likes:0, time:"5월 29일"}]}]},
       { id:"c148", nick:"S320", text:"맞아~ 6월 여름휴가버전", likes:0, time:"5월 29일"}]},
   { id:"p12", board:"free", nick:"S931", title:"아니 ㅅㅂ 나 한소장 과팅 깜카 갔었던 팬인데", text:"저사람 세성길짱이었다고? 구라치지마", likes:83, time:"5월 7일",
@@ -76,6 +76,9 @@ const SEED_POSTS = [
       { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"4월 2일"},
       { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"4월 2일"}]},
 //비밀게시판 글
+  { id:"p43", board:"secret", nick:"S124", text:"주식 꼬라지", likes:0, time:"11월 27일",
+    comments:[
+      {id:"c330", nick:"S242", text:"ㅠㅠ", likes:0, time:"11월 27일"}] },
   { id:"p39", board:"secret", nick:"S716", text:"아씨바 둘이사귄다고? 하 성현젲ㄴ다가졌네욕심쟁이새끼", likes:0, time:"5월 11일",
     comments:[
       {id:"c390", nick:"S555", text:"왤케화남", likes:0, time:"5월 11일",
@@ -170,11 +173,11 @@ const SEED_POSTS = [
        {id:"c501", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
        {id:"c502", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:3, time:"4월 13일",
            replies:[{id:"r500", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
-   { id:"p53", board:"qna", nick:"S537", text:"이거 살말?", likes:0, time:"4월 2일",
+   { id:"p53", board:"qna", nick:"S537", text:"이거 살말?", likes:0, time:"4월 2일", images:["images/p53_1.png","images/p53_2.png"],
     comments:[
        {id:"c530", nick:"S669", text:"둘 다 별론데", likes:3, time:"4월 2일",
           replies:[{id:"r530", nick:"S941", text:"222", likes:1, time:"4월 2일"},
-                   {id:"r531", nick:"S537", text:"그래? 하 여렵네", likes:0, time:"4월 2일"}]},
+                   {id:"r531", nick:"S537", text:"그래? 하 어렵네", likes:0, time:"4월 2일"}]},
        {id:"c531", nick:"S437", text:"와 개 비싸다", likes:0, time:"4월 2일",
           replies:[{id:"r532", nick:"S669", text:"코트는 좀 비싸게 사서 오래 입어야됨", likes:0, time:"4월 2일"}]},
        {id:"c532", nick:"S921", text:"두번째거 실레키아 날개 닮지 않음?", likes:5, time:"4월 2일",
@@ -225,14 +228,13 @@ const CHATS = [
 // 유튜브 영상 목록
 //  img: 썸네일 사진 경로(예: "images/t1.jpg"), 비우면 bg+emoji로 표시
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
-//  collab: (선택) 공동작업자 채널 이름들. 예) collab:["채널B"] → 아이콘이 겹쳐 보이고 "채널A 및 채널B"로 표시
 const YOUTUBE = [
-  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"헌터TV", collab:["Lofi Night"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
-    duration:"30:27", views:"조회수 12만회", time:"6개월 전", likes:1200, desc:"영상 설명을 여기에 적으세요." },
-  { id:"y2", title:"편의점 신상 라면 10종 먹어봤습니다", channel:"먹방러", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
-    duration:"8:21", views:"조회수 3.4만회", time:"1주 전", likes:540, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
+    duration:"30:27", views:"조회수 285만회", time:"6개월 전", likes:12000, desc:"영상 설명을 여기에 적으세요." },
+  { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
+    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
   { id:"y3", title:"노동요 플레이리스트", channel:"Lofi Night", bg:"linear-gradient(135deg,#0f2027,#2c5364)", img:"", video:"",
-    duration:"1:02:10", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
+    duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
 ];
 
 // 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
@@ -245,28 +247,28 @@ const INSTA = [
 
 // 갤러리 사진 (img를 비우면 bg+emoji로 표시됨)
 const GALLERY = [
-  { id:"g1", img:"images/20181015.png", title:"IMG_0231", date:"2018년 10월 15일" },
-  { id:"g2", img:"images/20181107.png", title:"IMG_0232", date:"2018년 11월 7일" },
-  { id:"g3", img:"images/20181109.png", title:"IMG_0232", date:"2018년 11월 9일" },
-  { id:"g4", img:"images/20181112.png", title:"IMG_0232", date:"2018년 11월 12일" },
-  { id:"g5", img:"images/20181115.png", title:"IMG_0232", date:"2018년 11월 15일" },
-  { id:"g6", img:"images/20181228.png", title:"IMG_0232", date:"2018년 12월 28일" },
-  { id:"g7", img:"images/20181228_2.png", title:"IMG_0232", date:"2018년 12월 28일" },
-  { id:"g8", img:"images/20190422.png", title:"IMG_0232", date:"2019년 4월 22일" },
-  { id:"g9", img:"images/20190426.png", title:"IMG_0232", date:"2019년 4월 26일" },
-  { id:"g10", img:"images/20190610.png", title:"IMG_0232", date:"2019년 6월 10일" },
-  { id:"g11", img:"images/20191104.png", title:"IMG_0232", date:"2019년 11월 4일" },
-  { id:"g12", img:"images/20191227.png", title:"IMG_0232", date:"2019년 12월 27일" },
-  { id:"g13", img:"images/20200525.png", title:"IMG_0232", date:"2020년 5월 25일" },
-  { id:"g14", img:"images/20210125.png", title:"IMG_0232", date:"2021년 1월 25일" },
-  { id:"g15", img:"images/20210216.png", title:"IMG_0232", date:"2021년 2월 16일" },
-  { id:"g16", img:"images/20210709.png", title:"IMG_0232", date:"2021년 7월 9일" },
-  { id:"g17", img:"images/20210818.png", title:"IMG_0232", date:"2021년 8월 18일" },
-  { id:"g18", img:"images/20220425.png", title:"IMG_0232", date:"2022년 4월 25일" },
-  { id:"g19", img:"images/20220425_2.png", title:"IMG_0232", date:"2022년 4월 25일" },
-  { id:"g20", img:"images/20220425_3", title:"IMG_0233", date:"2022년 4월 5일" },
-  { id:"g21", img:"images/20241220.png", title:"IMG_0232", date:"2024년 12월 20일" },
-  { id:"g22", img:"images/20241220_2.png", title:"IMG_0234", date:"2024년 12월 20일" }
+  { id:"g1", img:"images/20181015.png", title:"IMG_0083", date:"2018년 10월 15일" },
+  { id:"g2", img:"images/20181107.png", title:"IMG_0100", date:"2018년 11월 7일" },
+  { id:"g3", img:"images/20181109.png", title:"IMG_0102", date:"2018년 11월 9일" },
+  { id:"g4", img:"images/20181112.png", title:"IMG_0103", date:"2018년 11월 12일" },
+  { id:"g5", img:"images/20181115.png", title:"IMG_0106", date:"2018년 11월 15일" },
+  { id:"g6", img:"images/20181228.png", title:"IMG_0136", date:"2018년 12월 28일" },
+  { id:"g7", img:"images/20181228_2.png", title:"IMG_0136", date:"2018년 12월 28일" },
+  { id:"g8", img:"images/20190422.png", title:"IMG_0216", date:"2019년 4월 22일" },
+  { id:"g9", img:"images/20190426.png", title:"IMG_0220", date:"2019년 4월 26일" },
+  { id:"g10", img:"images/20190610.png", title:"IMG_0249", date:"2019년 6월 10일" },
+  { id:"g11", img:"images/20191104.png", title:"IMG_0348", date:"2019년 11월 4일" },
+  { id:"g12", img:"images/20191227.png", title:"IMG_0385", date:"2019년 12월 27일" },
+  { id:"g13", img:"images/20200525.png", title:"IMG_0487", date:"2020년 5월 25일" },
+  { id:"g14", img:"images/20210125.png", title:"IMG_0630", date:"2021년 1월 25일" },
+  { id:"g15", img:"images/20210216.png", title:"IMG_0642", date:"2021년 2월 16일" },
+  { id:"g16", img:"images/20210709.png", title:"IMG_0695", date:"2021년 7월 9일" },
+  { id:"g17", img:"images/20210818.png", title:"IMG_0718", date:"2021년 8월 18일" },
+  { id:"g18", img:"images/20220425.png", title:"IMG_0851", date:"2022년 4월 25일" },
+  { id:"g19", img:"images/20220425_2.png", title:"IMG_0851", date:"2022년 4월 25일" },
+  { id:"g20", img:"images/20220425_3.png", title:"IMG_0851", date:"2022년 4월 25일" },
+  { id:"g21", img:"images/20241220.png", title:"IMG_7000", date:"2024년 12월 20일" },
+  { id:"g22", img:"images/20241220_2.png", title:"IMG_7000", date:"2024년 12월 20일" }
 ];
 
 // 메시지(문자) 앱 대화
