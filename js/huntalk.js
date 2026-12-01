@@ -1,6 +1,6 @@
-/* 헌톡: 친구/채팅 목록, 채팅방 */
+/* 카카오톡: 친구/채팅 목록, 채팅방 */
 addViews(`
-<!-- 헌톡 -->
+<!-- 카카오톡 -->
 <section class="view" id="talk" style="top:34px">
   <div class="hdr"><span id="ttitle">친구</span><button onclick="toast('설정은 사용할 수 없습니다')">${ic('gear',22)}</button></div>
   <div class="body" id="tbody"></div>
@@ -13,7 +13,7 @@ addViews(`
 </section>
 `);
 
-/* ---- 헌톡 ---- */
+/* ---- 카카오톡 ---- */
 let curTab="f", curRoom=null;
 function talkTab(t){
   curTab=t; $("tab-f").classList.toggle("on",t==="f"); $("tab-c").classList.toggle("on",t==="c");

@@ -119,7 +119,6 @@ function renderDetail(){
     <div class="dtx">${esc(p.text)}</div>
     ${(p.images||[]).map(u=>`<img class="dimg" src="${u}" alt="">`).join("")}
     <div class="etm" style="margin-top:12px"><button class="lkb ${on?'on':''}" onclick="toggleLike('${p.id}')">${ic('thumb',15,on)} ${p.likes}</button><b class="cc">${IC_CM} ${countC(p)}</b></div></div>`;
-  h+=`<div class="chd">댓글 ${countC(p)}</div>`;
   if(!p.comments.length) h+='<div class="empty" style="padding:30px 0">첫 댓글을 남겨보세요</div>';
   h+=threadHtml(p.comments,0);
   const b=$("dbody"), st=b.scrollTop; b.innerHTML=h; b.scrollTop=st;

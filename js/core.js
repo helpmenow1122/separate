@@ -91,3 +91,13 @@ tick(); setInterval(tick,20000);
 function tm(){ const d=new Date(),h=d.getHours(); return (h<12?"오전 ":"오후 ")+(h%12||12)+":"+String(d.getMinutes()).padStart(2,"0"); }
 const pic=o=>o.img?`background-image:url('${o.img}')`:`background:${o.bg}`;
 function openLink(k){ window.open(LINKS[k],"_blank","noopener"); }
+
+/* 숫자 줄여서 표시: 999 → 999, 1000 → 1k, 1234 → 1.2k, 12345 → 12.3k, 123456 → 123k, 1500000 → 1.5M (소수 첫째 자리 아래는 버림) */
+function fmtCount(n){
+  n=Number(n)||0;
+  if(n<1000) return String(n);
+  const tr=(t,u)=>(t%10===0 ? t/10 : (t/10).toFixed(1))+u;
+  if(n<100000) return tr(Math.floor(n/100),"k");
+  if(n<1000000) return Math.floor(n/1000)+"k";
+  return tr(Math.floor(n/100000),"M");
+}

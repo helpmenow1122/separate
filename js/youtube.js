@@ -39,7 +39,7 @@ function renderYtw(){
   $("ytwbody").innerHTML=`<div class="ywt">${esc(v.title)}</div><div class="ywm">${esc(v.views)} · ${esc(v.time)}</div>
    <div class="ych">${ytAv(v)}<div><b>${esc(ytNames(v))}</b>${(v.collab&&v.collab.length)?`<div class="collab">${ic('users',13)} 공동작업자</div>`:''}</div>
    <button class="sbtn ${sub?'on':''}" onclick="ytSub()">${sub?'구독중':'구독'}</button></div>
-   <div style="padding:0 14px 8px"><button class="lk ${on?'on':''}" style="font-size:15px;background:#f2f2f2;border-radius:18px;padding:8px 14px" onclick="ytLike()">${ic('thumb',18,on)} ${v.likes+(on?1:0)}</button></div>
+   <div style="padding:0 14px 8px"><button class="lk ${on?'on':''}" style="font-size:15px;background:#f2f2f2;border-radius:18px;padding:8px 14px" onclick="ytLike()">${ic('thumb',18,on)} ${fmtCount(v.likes+(on?1:0))}</button></div>
    <div class="ywd">${esc(v.desc)}</div>`;
 }
 function ytLike(){ const k=curVid.id; if(S.liked[k]) delete S.liked[k]; else S.liked[k]=1; save(); renderYtw(); }

@@ -13,7 +13,7 @@ function renderInsta(){
   h+=INSTA.map(p=>{ const on=S.liked[p.id]; return `<div class="igp">
     <div class="top"><div class="av" style="width:32px;height:32px;border-radius:50%;font-size:16px">${AV}</div>${esc(p.user)}</div>
     <div class="pic" style="${pic(p)}"></div>
-    <div class="acts"><button class="lk ${on?'on':''}" style="font-size:22px" onclick="igLike('${p.id}')">${ic('heart',22,on)}</button> <span style="font-weight:600;font-size:13px">좋아요 ${p.likes+(on?1:0)}개</span></div>
+    <div class="acts"><button class="lk ${on?'on':''}" style="font-size:22px" onclick="igLike('${p.id}')">${ic('heart',22,on)}</button> <span style="font-weight:600;font-size:13px">좋아요 ${fmtCount(p.likes+(on?1:0))}개</span></div>
     <div class="cap"><b>${esc(p.user)}</b> ${esc(p.caption)}${p.comments.map(c=>`<div style="color:#555"><b>${esc(c.user)}</b> ${esc(c.text)}</div>`).join("")}<div class="time" style="margin:4px 0 0">${esc(p.time)}</div></div></div>`; }).join("");
   $("igbody").innerHTML=h;
 }
