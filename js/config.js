@@ -233,7 +233,7 @@ const YOUTUBE = [
     duration:"30:27", views:"조회수 285만회", time:"6개월 전", likes:12000, desc:"영상 설명을 여기에 적으세요." },
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
     duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
-  { id:"y3", title:"노동요 플레이리스트", channel:"Lofi Night", bg:"linear-gradient(135deg,#0f2027,#2c5364)", img:"", video:"",
+  { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.png", video:"",
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
 ];
 
@@ -245,7 +245,7 @@ const INSTA = [
     caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
 ];
 
-// 갤러리 사진 (img를 비우면 bg+emoji로 표시됨)
+// 갤러리 사진
 const GALLERY = [
   { id:"g1", img:"images/20181015.png", title:"IMG_0083", date:"2018년 10월 15일" },
   { id:"g2", img:"images/20181107.png", title:"IMG_0100", date:"2018년 11월 7일" },
@@ -271,7 +271,7 @@ const GALLERY = [
   { id:"g22", img:"images/20241220_2.png", title:"IMG_7000", date:"2024년 12월 20일" }
 ];
 
-// 메시지(문자) 앱 대화
+// 문자
 const SMS = [
   { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
   { id:"s2", name:"택배", msgs:[{ from:"them", text:"고객님의 상품이 배송 완료되었습니다.", time:"오전 9:30" }] },
