@@ -7,7 +7,7 @@ index.html          폰 프레임 + 홈 화면(앱 아이콘)
 css/
   base.css          공통 (프레임, 상태바, 내비게이션 바, 홈 화면)
   everytime.css     에브리타임
-  huntalk.css       헌톡
+  huntalk.css       카카오톡
   messages.css      메시지(문자)   ※ huntalk.css 뒤에 불러와야 함
   instagram.css     인스타그램
   youtube.css       유튜브
@@ -16,7 +16,7 @@ js/
   config.js         ★ 이벤트 운영자 설정 (내용 수정은 대부분 여기서)
   core.js           공통 기능 (저장, 화면 전환, 아이콘 함수)
   everytime.js      에브리타임 화면 + 동작
-  huntalk.js        헌톡 화면 + 동작
+  huntalk.js        카카오톡 화면 + 동작
   messages.js       메시지 앱
   instagram.js      인스타그램
   youtube.js        유튜브
