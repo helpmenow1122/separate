@@ -232,7 +232,7 @@ const YOUTUBE = [
     duration:"30:27", views:"조회수 285만회", time:"6개월 전", likes:12000, desc:"영상 설명을 여기에 적으세요." },
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
     duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
-  { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.png", video:"",
+  { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
 ];
 
