@@ -30,7 +30,7 @@ const BOARDS = [
 ];
 
 // 에타 초기 게시글
-//  images: (선택) 글에 붙일 사진 경로 목록. 예) images:["images/a.jpg","images/b.jpg"]  ← 사진 파일은 저장소의 images 폴더에 올리세요.
+//  images: (선택) 글에 붙일 사진 경로 목록. 예) images:["images/a.jpg","images/b.jpg"]
 //          글 목록에는 첫 사진이 썸네일로, 사진이 2장 이상이면 장수도 같이 표시됩니다.
 const SEED_POSTS = [
   { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까. 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
@@ -60,7 +60,7 @@ const SEED_POSTS = [
                              {id:"r125", nick:"S099", text:"헐 설마 새 굿즈?", likes:0, time:"5월 7일"},
                              {id:"r126", nick:"S129", text:"이거면 진짜 ㄱ부럽다", likes:0, time:"5월 7일"}]}]}]},
   { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n한소장님 이상형\n잘 알아들엇습니다.", likes:33, time:"5월 7일",comments:[]},
-  { id:"p13", board:"free", nick:"S306", title:"어~ 다들 공부하느라 수고링", text:"\n\n\n\n\n잘가라", likes:22, time:"4월 15일",
+  { id:"p13", board:"free", nick:"S306", title:"어~ 다들 공부하느라 수고링", text:"\n\n\n\n\n잘가라", likes:22, time:"4월 15일",images:["images/food1.jpg","images/food2.jpg","images/food3.jpg","images/food4.jpg","images/food5.jpg"],
     comments:[
       {id:"r130", nick:"S359", text:"샤갈", likes:0, time:"4월 15일"},
       {id:"r131", nick:"S111", text:"이런거 올릴거면 가게이름도 알려줘야지 기본이 안 되어있네;;;;;", likes:7, time:"4월 15일"},
