@@ -245,8 +245,8 @@ const INSTA = [
 
 // 갤러리 사진 (img를 비우면 bg+emoji로 표시됨)
 const GALLERY = [
-  { id:"g1", bg:"#cfd8dc", img:"", title:"IMG_0231", date:"11월 24일" },
-  { id:"g2", bg:"#ffe0b2", img:"", title:"IMG_0232", date:"11월 24일" },
+  { id:"g1", img:"images/20181015.png", title:"IMG_0231", date:"10월 15일" },
+  { id:"g2", img:"images/20181107.png", title:"IMG_0232", date:"11월 7일" },
   { id:"g3", bg:"#9fa8da", img:"", title:"IMG_0233", date:"11월 23일" },
   { id:"g4", bg:"#c8e6c9", img:"", title:"IMG_0234", date:"11월 22일" }
 ];
