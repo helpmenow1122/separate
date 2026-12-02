@@ -64,7 +64,7 @@ function imgFail(el){                                            // 사진을 �
   const d=document.createElement("div"); d.className="imgerr";
   d.innerHTML='사진을 불러올 수 없습니다<small>'+esc(el.getAttribute("src"))+'</small>'; el.replaceWith(d);
 }
-const phIc=p=>imgList(p).length?`<b class="ph" title="사진">${ic('image',14)}</b>`:'';   // 사진이 있는 글 표시
+const phI=p=>imgList(p).length?`<span class="ph" title="사진">${ic('image',14)}</span>`:'';   // 사진이 있는 글: 제목/내용 맨 앞에 붙는 회색 사진 아이콘
 const pv=p=>(p.title||p.text).replace(/\n/g," ");
 function renderBoards(){
   $("school").textContent=SCHOOL;
@@ -72,14 +72,14 @@ function renderBoards(){
   const na="toast('접근할 수 없습니다')";
   const hot=S.posts.filter(p=>!isOff(p.board)).sort((a,b)=>b.likes-a.likes);   // 막힌 게시판 글은 인기글/HOT에서 제외
   const sh=(t)=>`<div class="sh"><b>${t}</b><span class="mr" onclick="${na}">더보기 ${ic('right',12)}</span></div>`;
-  const cnt=p=>`<span class="r">${phIc(p)}<b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
+  const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
     const l=S.posts.find(p=>p.board===b.id);   // off 게시판도 미리보기는 보여주고, 눌렀을 때만 막음
     return `<div class="bi" onclick="${b.off?"toast('접근할 수 없는 게시판입니다')":`openBoard('${b.id}')`}"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
-  h+=sh("실시간 인기 글")+hot.filter(p=>!HOT_EXCLUDE.includes(p.id)).slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
+  h+=sh("실시간 인기 글")+hot.filter(p=>!HOT_EXCLUDE.includes(p.id)).slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${phI(p)}${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
   h+=sh("최근 강의평")+LECTURES.map(l=>`<div class="card lec"><div class="stars">${"★".repeat(l.stars)}${"☆".repeat(5-l.stars)}</div><div class="lt"><b>${esc(l.course)}</b> ${esc(l.text)}</div></div>`).join("");
-  h+=sh("HOT 게시물")+'<div class="card list">'+hot.slice(0,4).map(p=>`<div class="hr" onclick="openPostFrom('${p.id}')"><span class="hd">${esc(p.time)}</span><span class="hp">${esc(pv(p))}</span>${cnt(p)}</div>`).join("")+'</div>';
+  h+=sh("HOT 게시물")+'<div class="card list">'+hot.slice(0,4).map(p=>`<div class="hr" onclick="openPostFrom('${p.id}')"><span class="hd">${esc(p.time)}</span><span class="hp">${phI(p)}${esc(pv(p))}</span>${cnt(p)}</div>`).join("")+'</div>';
   h+=sh("교내 소식")+'<div class="card list">'+NEWS.map(n=>`<div class="hr" onclick="${na}"><span class="hp">${esc(n)}</span></div>`).join("")+'</div><div style="height:12px"></div>';
   $("blbody").innerHTML=h;
 }
@@ -91,10 +91,10 @@ function renderFeed(){
   const list=S.posts.filter(p=>p.board===curBoard);
   if(!list.length){ f.innerHTML='<div class="empty">아직 게시물이 없습니다.<br>첫 글을 남겨보세요!</div>'; return; }
   f.innerHTML=list.map(p=>`<div class="et" onclick="openPost('${p.id}')"><div class="etb"><div class="etc">
-      ${p.title?`<div class="ptitle">${esc(p.title)}</div>`:''}
-      <div class="txt clamp">${esc(p.text)}</div><div class="more">더보기</div></div>
+      ${p.title?`<div class="ptitle">${phI(p)}${esc(p.title)}</div>`:''}
+      <div class="txt clamp">${p.title?'':phI(p)}${esc(p.text)}</div><div class="more">더보기</div></div>
       </div>
-      <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r">${phIc(p)}<b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
+      <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
   f.querySelectorAll(".clamp").forEach(el=>{ if(el.scrollHeight>el.clientHeight+1) el.nextElementSibling.style.display="block"; });
 }
 /* 사진 첨부 (최대 MAX_PHOTOS장, 자동 축소) */
