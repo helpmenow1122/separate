@@ -214,7 +214,7 @@ const SEED_POSTS = [
 //정보, 새내기, 헌페스게시판 미리보기
    { id:"p100", board:"info", nick:"S254", text:"1학기 장학금 신청 기간", likes:0, time:"9월 1일", comments:[] },
    { id:"p101", board:"fresh", nick:"S022", text:"장학금 신청하려고 하는데 어디로 들어가야해?", likes:0, time:"9월 7일", comments:[] },
-   { id:"p102", board:"h-rps", nick:"S451", text:"야미친공식기사떴다맞잖아둘이사귀잖아", likes:0, time:"5월 11일", comments:[] }
+   { id:"p102", board:"h-rps", nick:"S451", text:"야미친공식기사떴다내말이맞잖아둘이사귀잖아", likes:0, time:"5월 11일", comments:[] }
 
 ];
 
@@ -325,17 +325,17 @@ const DUNGEON_SITE = {
   name:    "던전 공략팀 모집",
   url:     "dungeon-party.kr",
   tagline: "함께 게이트를 클리어할 공략팀을 찾아보세요",
-  categories: ["전체", "게이트", "레이드", "일반 던전", "길드", "장비·거래"],
+  categories: ["전체", "던전", "레이드", "일반 던전", "길드", "장비·거래"],
   footer:  "© 던전공략연합 · 이 사이트는 가상의 세계관입니다",
   posts: [
-    { title:"[B급 게이트] 강남 레이드 힐러 1명 급구합니다 (보상 균등분배)", rank:"B", roles:["힐러"],         party:"4/5",   author:"각성자_민혁",   time:"5분 전",  views:128,  replies:7,  status:"모집중" },
-    { title:"A급 던전 공략팀 탱커·딜러 모집 / 협회 등록 헌터 우대",            rank:"A", roles:["탱커","딜러"], party:"3/6",   author:"철벽방패",     time:"12분 전", views:342,  replies:15, status:"모집중" },
-    { title:"E급 던전 초보 동행 구해요 (각성 1개월 미만 환영)",               rank:"E", roles:["보조계"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
-    { title:"[S급 레이드] 대규모 공략대 지원자 모집 - 인원 마감 임박",         rank:"S", roles:["탱커","힐러","딜러"], party:"29/30", author:"길드마스터_한", time:"34분 전", views:1204, replies:58, status:"모집중" },
-    { title:"C급 게이트 야간 클리어팟 / 마정석 전량 판매 후 N빵",              rank:"C", roles:["딜러"],         party:"3/5",   author:"야간근무자",   time:"1시간 전", views:215,  replies:9,  status:"모집중" },
-    { title:"던전 브레이크 대비 임시 파티 구함 (지방 거점)",                   rank:"D", roles:["탱커"],         party:"1/4",   author:"지방헌터",     time:"2시간 전", views:97,   replies:2,  status:"모집중" },
-    { title:"[마감] 서울역 지하 던전 공략팀",                                  rank:"B", roles:["힐러","딜러"], party:"5/5",   author:"지하탐험대",   time:"3시간 전", views:410,  replies:21, status:"마감" },
-    { title:"정령사·소환사 구합니다 / 속성 상성 맞는 분",                      rank:"A", roles:["딜러"],         party:"2/5",   author:"불꽃의_서연",  time:"어제",    views:276,  replies:12, status:"모집중" },
+    { title:"[B급 던전] 강남 레이드 힐러 1명 급구합니다 (보상 균등분배)", rank:"B", roles:["힐러"],         party:"4/5",   author:"각성자_민혁",   time:"5분 전",  views:128,  replies:7,  status:"모집중" },
+    { title:"[A급 던전] 공략팀 탱커·딜러 모집 / 협회 등록 헌터 우대",            rank:"A", roles:["탱커","딜러"], party:"3/6",   author:"철벽방패",     time:"12분 전", views:342,  replies:15, status:"모집중" },
+    { title:"[E급 던전] 초보 동행 구해요 (각성 6개월 미만 환영)",               rank:"E", roles:["보조계"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
+    { title:"[S급 던전] 대규모 공략대 지원자 모집 - 인원 마감 임박",         rank:"S", roles:["탱커","힐러","딜러"], party:"29/30", author:"길드마스터_한", time:"34분 전", views:1204, replies:58, status:"모집중" },
+    { title:"[C급 던전] 야간 클리어팟 / 마정석 전량 판매 후 N빵",              rank:"C", roles:["딜러"],         party:"3/5",   author:"야간근무자",   time:"1시간 전", views:215,  replies:9,  status:"모집중" },
+    { title:"- (지방 거점)",                   rank:"D", roles:["탱커"],         party:"1/4",   author:"지방헌터",     time:"2시간 전", views:97,   replies:2,  status:"모집중" },
+    { title:"[마감] 마석수거팀 모집",                                  rank:"B", roles:["힐러","딜러"], party:"5/5",   author:"지하탐험대",   time:"3시간 전", views:410,  replies:21, status:"마감" },
+    { title:"- / 속성 상성 맞는 분",                      rank:"A", roles:["딜러"],         party:"2/5",   author:"불꽃의_서연",  time:"어제",    views:276,  replies:12, status:"모집중" },
     { title:"[길드] 신생 길드 '새벽의 검' 정예 길드원 모집",                   rank:"C", roles:["탱커","힐러","딜러"], party:"8/20",  author:"새벽의검",     time:"어제",    views:533,  replies:31, status:"모집중" },
     { title:"[마감] D급 던전 정기 파티원 모집합니다",                          rank:"D", roles:["딜러"],         party:"4/4",   author:"정기파티장",   time:"2일 전",  views:180,  replies:6,  status:"마감" }
   ]
