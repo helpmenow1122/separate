@@ -210,7 +210,12 @@ const SEED_POSTS = [
   },
   { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
     comments:[
-       {id:"c610", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:1, time:"4월 17일"}]}   
+       {id:"c610", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:1, time:"4월 17일"}]},
+//정보, 새내기, 헌페스게시판 미리보기
+   { id:"p100", board:"info", nick:"S254", text:"1학기 장학금 신청 기간", likes:0, time:"9월 1일", comments:[] },
+   { id:"p101", board:"fresh", nick:"S022", text:"1학기 장학금 신청하려고 하는데 어디로 들어가야해?", likes:0, time:"9월 7일", comments:[] },
+   { id:"p102", board:"h-rps", nick:"S451", text:"야미친공식기사떴다맞잖아둘이사귀잖아", likes:0, time:"5월 11일", comments:[] }
+
 ];
 
 
