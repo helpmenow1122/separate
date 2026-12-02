@@ -283,4 +283,57 @@ const SMS = [
   { id:"s3", name:"엄마", msgs:[{ from:"them", text:"와이파이 안 터져서 문자줘용", time:"오후 2:10" }] },
   { id:"s4", name:"위급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }]}
 ];
+
+
+// ===== 추가 설정 (에타 인기글 제외 · 글 속 링크 · 유튜브 채널 프로필 · 인터넷 앱 · 재난문자) =====
+
+// [에타] "실시간 인기 글"에서 뺄 글의 id (HOT 게시물에는 그대로 나옵니다)
+const HOT_EXCLUDE = ["p41", "p42"];
+
+// [에타] 글 본문 속 글자를 누르면 유튜브 영상으로 이동
+//  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
+const POST_LINKS = {
+  p11: [ { text:"url", video:"y1" } ]
+};
+
+// [유튜브] 채널 프로필 사진: "채널 이름": "이미지 경로"   (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
+const CHANNEL_AVATARS = {
+  "헌터TV": "",
+  "먹방러": "",
+  "Lofi Night": ""
+};
+
+// [인터넷] 던전 공략팀 모집 사이트 (화면에서 누르기는 막혀 있고 스크롤만 됩니다)
+//  title(게시글 제목)을 자유롭게 바꾸세요.  rank: S/A/B/C/D/E   status: "모집중" 또는 "마감"
+const DUNGEON_SITE = {
+  name:    "던전 공략팀 모집",
+  url:     "dungeon-party.kr",
+  tagline: "함께 게이트를 클리어할 공략팀을 찾아보세요",
+  categories: ["전체", "게이트", "레이드", "일반 던전", "길드", "장비·거래"],
+  footer:  "© 던전공략연합 · 이 사이트는 가상의 세계관입니다",
+  posts: [
+    { title:"[B급 게이트] 강남 레이드 힐러 1명 급구합니다 (보상 균등분배)", rank:"B", roles:["힐러"],         party:"4/5",   author:"각성자_민혁",   time:"5분 전",  views:128,  replies:7,  status:"모집중" },
+    { title:"A급 던전 공략팀 탱커·딜러 모집 / 협회 등록 헌터 우대",            rank:"A", roles:["탱커","딜러"], party:"3/6",   author:"철벽방패",     time:"12분 전", views:342,  replies:15, status:"모집중" },
+    { title:"E급 던전 초보 동행 구해요 (각성 1개월 미만 환영)",               rank:"E", roles:["딜러"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
+    { title:"[S급 레이드] 대규모 공략대 지원자 모집 - 인원 마감 임박",         rank:"S", roles:["탱커","힐러","딜러"], party:"29/30", author:"길드마스터_한", time:"34분 전", views:1204, replies:58, status:"모집중" },
+    { title:"C급 게이트 야간 클리어팟 / 마정석 전량 판매 후 N빵",              rank:"C", roles:["딜러"],         party:"3/5",   author:"야간근무자",   time:"1시간 전", views:215,  replies:9,  status:"모집중" },
+    { title:"던전 브레이크 대비 임시 파티 구함 (지방 거점)",                   rank:"D", roles:["탱커"],         party:"1/4",   author:"지방헌터",     time:"2시간 전", views:97,   replies:2,  status:"모집중" },
+    { title:"[마감] 서울역 지하 던전 공략팀",                                  rank:"B", roles:["힐러","딜러"], party:"5/5",   author:"지하탐험대",   time:"3시간 전", views:410,  replies:21, status:"마감" },
+    { title:"정령사·소환사 구합니다 / 속성 상성 맞는 분",                      rank:"A", roles:["딜러"],         party:"2/5",   author:"불꽃의_서연",  time:"어제",    views:276,  replies:12, status:"모집중" },
+    { title:"[길드] 신생 길드 '새벽의 검' 정예 길드원 모집",                   rank:"C", roles:["탱커","힐러","딜러"], party:"8/20",  author:"새벽의검",     time:"어제",    views:533,  replies:31, status:"모집중" },
+    { title:"[마감] D급 던전 정기 파티원 모집합니다",                          rank:"D", roles:["딜러"],         party:"4/4",   author:"정기파티장",   time:"2일 전",  views:180,  replies:6,  status:"마감" }
+  ]
+};
+
+// [재난문자] 접속 후 일정 시간이 지나면 위급 재난 문자 알림이 뜨고, 누르면 메시지 앱으로 이동합니다
+const DISASTER = {
+  enabled:  true,
+  delaySec: 90,                      // 접속 후 몇 초 뒤에 띄울지 (90초 = 1분 30초)
+  title:    "긴급재난문자",
+  sender:   "게이트재난대책본부",
+  text:     "[게이트재난대책본부] 서울 일대에 B급 게이트가 발생했습니다. 반경 2km 이내 주민께서는 즉시 인근 대피소로 이동하시고, 안내가 있을 때까지 외출을 삼가시기 바랍니다.",
+  vibrate:  true                     // 휴대폰 진동 (브라우저가 허용하는 경우에만)
+};
+
+
 /* ===================================================== */
