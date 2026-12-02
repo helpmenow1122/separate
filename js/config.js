@@ -1,7 +1,3 @@
- /* =====================================================
-   ★ 이벤트 운영자 설정 영역 (여기만 수정하세요) ★
-   ===================================================== */
-
 // 리디북스 외부링크
 const LINKS = {
   ridi: "https://ridibooks.com/books/2065016312"
@@ -14,7 +10,7 @@ const COMM_ICON_IMG = "images/every.png";
 const LECTURES = [
   { course:"빅데이터의 이해 : 김서윤", stars:1, text:"이 교수님 강의는 듣지 마세요..." },
   { course:"독일어 기초 : 오민재", stars:4, text:"재밌어요. 학생들 수준에 맞게 잘 가르쳐 주십니다." },
-  { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험기간에..." }];
+  { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험..." }];
 const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
 
 // 게시판 목록 (off:true 안 열리는 게시판) 
@@ -29,12 +25,10 @@ const BOARDS = [
   { id:"h-rps",  name:"헌페스게시판", off:true }
 ];
 
-// 에타 초기 게시글
-//  images: (선택) 글에 붙일 사진 경로 목록. 예) images:["images/a.jpg","images/b.jpg"]
-//          글 목록에는 첫 사진이 썸네일로, 사진이 2장 이상이면 장수도 같이 표시됩니다.
+// 초기 게시글
 const SEED_POSTS = [
   { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까.? 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n현재 자유·질문·비밀·졸업생게시판이 활성화 되어있습니다.\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
-//자유게시판 글
+//자유게시판
   { id:"p14", board:"free", nick:"S222", title:"저번에 한윶 팬밑 다녀온 사람들아 이번에 새로 뜬 도담 굿즈 그때 미리 받은거 맞음?", text:"ㅈㄱㄴ", likes:2, time:"5월 29일",
     comments:[
       { id:"c140", nick:"S596", text:"ㅇㅇ", likes:0, time:"5월 29일"},
@@ -74,7 +68,7 @@ const SEED_POSTS = [
     comments:[
       { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"4월 2일"},
       { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"4월 2일"}]},
-//비밀게시판 글
+//비밀게시판
   { id:"p43", board:"secret", nick:"S124", text:"주식 꼬라지", likes:0, time:"11월 27일",
     comments:[
       {id:"c430", nick:"S242", text:"ㅠㅠ", likes:0, time:"11월 27일"}] },
@@ -157,7 +151,7 @@ const SEED_POSTS = [
       {id:"c400", nick:"S888", text:"사진 20장 꽉 채워서 안 올리면 신고당해", likes:7, time:"4월 8일",
          replies:[{id:"r400", nick:"S350", text:"헉 정말?", likes:0, time:"4월 8일"}]}] },
   { id:"p41", board:"secret", nick:"S405", text:"노아야 생일 축하해\n#하늘을_가르는_금빛천사", likes:100, time:"4월 5일", comments:[] },
-//질문게시판 글   
+//질문게시판
   { id:"p54", board:"qna", nick:"S847", text:"님들아 부모님 모시고 여행가려는데 패키지가 낫겠지?", likes:0, time:"5월 1일",
     comments:[
        {id:"c540", nick:"S703", text:"무조건", likes:0, time:"5월 1일",
@@ -267,7 +261,7 @@ const CHANNEL_AVATARS = {
 };
 
 
-// 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
+// 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시
 const INSTA = [
   { id:"i1", user:"Dodam_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
     caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12000, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
