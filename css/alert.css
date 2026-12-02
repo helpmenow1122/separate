@@ -1,0 +1,8 @@
+/* 위급 재난 문자 팝업 */
+.alertpop{position:absolute;top:42px;left:10px;right:10px;z-index:150;display:none;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);border:2px solid #e53935;overflow:hidden;cursor:pointer}
+.alertpop.on{display:block;animation:alertDrop .35s ease-out}
+.alertpop .ah{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#e53935;color:#fff;font-size:14px}
+.alertpop .ah b{font-weight:700}
+.alertpop .ah span{margin-left:auto;font-size:11px;opacity:.9}
+.alertpop .ab{padding:12px;font-size:13.5px;line-height:1.5;color:#222;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+@keyframes alertDrop{from{transform:translateY(-130%);opacity:0}to{transform:none;opacity:1}}

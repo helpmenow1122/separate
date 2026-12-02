@@ -2,7 +2,7 @@
 addViews(`
 <!-- COMMUNITY (에브리타임 UI) -->
 <section class="view" id="boards" style="top:34px;background:#f4f4f6">
-  <div class="etbar"><img src="images/every.png" alt="" style="width:24px;height:24px;object-fit:contain"><span id="school">S대학교</span><span class="rt"><span onclick="toast('접근할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('menu',22)}</span></span></div>
+  <div class="etbar"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 10a7 7 0 0 0 14 0" fill="none" stroke="#c62917" stroke-width="3" stroke-linecap="round"/><circle cx="17.5" cy="5" r="2" fill="#c62917"/></svg><span id="school">에브리대학교</span><span class="rt"><span onclick="toast('접근할 수 없습니다')">${ic('search',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('bell',22)}</span><span onclick="toast('접근할 수 없습니다')">${ic('menu',22)}</span></span></div>
   <div class="body" id="blbody"></div>
   <div class="tabs etabs"><div class="on"><span>${ic('home',22)}</span>홈</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('calendar',22)}</span>시간표</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('board',22)}</span>게시판</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('chat',22)}</span>채팅</div><div onclick="toast('접근할 수 없습니다')"><span>${ic('bag',22)}</span>쇼핑</div></div>
 </section>
@@ -46,6 +46,25 @@ let curBoard="review", wImgs=[];
 const MAX_PHOTOS=5;               // 글 하나에 올릴 수 있는 사진 수
 const boardName=id=>BOARDS.find(b=>b.id===id).name;
 const isOff=id=>{ const b=BOARDS.find(b=>b.id===id); return !!(b&&b.off); };
+/* 사진 경로 처리: images를 배열 또는 글자 하나로 적어도 되고, 앞의 "/"나 "./", 공백/한글/작은따옴표가 있는 파일 이름도 처리합니다 */
+const imgList=p=>Array.isArray(p.images)?p.images:(p.images?[p.images]:[]);
+/* 글 본문 속 글자를 누르면 유튜브 영상으로 이동 (POST_LINKS: config.js) */
+function linkify(p){
+  let h=esc(p.text);
+  ((typeof POST_LINKS!=="undefined"&&POST_LINKS[p.id])||[]).forEach(l=>{
+    const t=esc(l.text); h=h.split(t).join(`<a class="lnk" onclick="openVideoFrom('${l.video}')">${t}</a>`);
+  });
+  return h;
+}
+function openVideoFrom(id){
+  if(!YOUTUBE.find(v=>v.id===id)){ toast("영상을 찾을 수 없습니다"); return; }
+  openVideo(id); BACK.ytw="detail";          // 영상에서 뒤로가기 하면 이 글로 돌아옴
+}
+function imgFail(el){                                            // 사진을 못 찾으면 어떤 경로가 문제인지 화면에 표시
+  const d=document.createElement("div"); d.className="imgerr";
+  d.innerHTML='사진을 불러올 수 없습니다<small>'+esc(el.getAttribute("src"))+'</small>'; el.replaceWith(d);
+}
+const phIc=p=>imgList(p).length?`<b class="ph" title="사진">${ic('image',14)}</b>`:'';   // 사진이 있는 글 표시
 const pv=p=>(p.title||p.text).replace(/\n/g," ");
 function renderBoards(){
   $("school").textContent=SCHOOL;
@@ -53,12 +72,12 @@ function renderBoards(){
   const na="toast('접근할 수 없습니다')";
   const hot=S.posts.filter(p=>!isOff(p.board)).sort((a,b)=>b.likes-a.likes);   // 막힌 게시판 글은 인기글/HOT에서 제외
   const sh=(t)=>`<div class="sh"><b>${t}</b><span class="mr" onclick="${na}">더보기 ${ic('right',12)}</span></div>`;
-  const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
+  const cnt=p=>`<span class="r">${phIc(p)}<b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
     const l=S.posts.find(p=>p.board===b.id);   // off 게시판도 미리보기는 보여주고, 눌렀을 때만 막음
     return `<div class="bi" onclick="${b.off?"toast('접근할 수 없는 게시판입니다')":`openBoard('${b.id}')`}"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
-  h+=sh("실시간 인기 글")+hot.slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
+  h+=sh("실시간 인기 글")+hot.filter(p=>!HOT_EXCLUDE.includes(p.id)).slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
   h+=sh("최근 강의평")+LECTURES.map(l=>`<div class="card lec"><div class="stars">${"★".repeat(l.stars)}${"☆".repeat(5-l.stars)}</div><div class="lt"><b>${esc(l.course)}</b> ${esc(l.text)}</div></div>`).join("");
   h+=sh("HOT 게시물")+'<div class="card list">'+hot.slice(0,4).map(p=>`<div class="hr" onclick="openPostFrom('${p.id}')"><span class="hd">${esc(p.time)}</span><span class="hp">${esc(pv(p))}</span>${cnt(p)}</div>`).join("")+'</div>';
   h+=sh("교내 소식")+'<div class="card list">'+NEWS.map(n=>`<div class="hr" onclick="${na}"><span class="hp">${esc(n)}</span></div>`).join("")+'</div><div style="height:12px"></div>';
@@ -74,11 +93,11 @@ function renderFeed(){
   f.innerHTML=list.map(p=>`<div class="et" onclick="openPost('${p.id}')"><div class="etb"><div class="etc">
       ${p.title?`<div class="ptitle">${esc(p.title)}</div>`:''}
       <div class="txt clamp">${esc(p.text)}</div><div class="more">더보기</div></div>
-      ${(p.images&&p.images.length)?`<div class="th" style="background-image:url('${p.images[0]}')">${p.images.length>1?`<i class="thn">${p.images.length}</i>`:''}</div>`:''}</div>
-      <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
+      </div>
+      <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r">${phIc(p)}<b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
   f.querySelectorAll(".clamp").forEach(el=>{ if(el.scrollHeight>el.clientHeight+1) el.nextElementSibling.style.display="block"; });
 }
-/* 사진 첨부 (최대 3장, 자동 축소) */
+/* 사진 첨부 (최대 MAX_PHOTOS장, 자동 축소) */
 function renderPrev(){
   $("wprev").innerHTML=wImgs.map((u,i)=>`<div style="background-image:url('${u}')"><i onclick="wImgs.splice(${i},1);renderPrev()">×</i></div>`).join("");
   $("wcnt").textContent=wImgs.length+"/"+MAX_PHOTOS;
@@ -116,8 +135,8 @@ function renderDetail(){
   const on=S.liked[p.id];
   let h=`<div class="dp"><div class="dau"><div class="pf">${AV}</div><div><div class="dn">${esc(p.nick)}${S.myNick[p.id]===p.nick?' <small>(나)</small>':''}</div><div class="dt">${esc(p.time)}</div></div></div>
     ${p.title?`<div class="ptitle" style="font-size:17px;margin:12px 0 6px">${esc(p.title)}</div>`:'<div style="height:10px"></div>'}
-    <div class="dtx">${esc(p.text)}</div>
-    ${(p.images||[]).map(u=>`<img class="dimg" src="${u}" alt="">`).join("")}
+    <div class="dtx">${linkify(p)}</div>
+    ${imgList(p).map(u=>`<img class="dimg" src="${imgSrc(u)}" alt="" onerror="imgFail(this)">`).join("")}
     <div class="etm" style="margin-top:12px"><button class="lkb ${on?'on':''}" onclick="toggleLike('${p.id}')">${ic('thumb',15,on)} ${p.likes}</button><b class="cc">${IC_CM} ${countC(p)}</b></div></div>`;
   if(!p.comments.length) h+='<div class="empty" style="padding:30px 0">첫 댓글을 남겨보세요</div>';
   h+=threadHtml(p.comments,0);

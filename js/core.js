@@ -3,6 +3,8 @@ const $ = id => document.getElementById(id);
 const I = {"search": "<circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4.5 4.5\"/>", "bell": "<path d=\"M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/>", "menu": "<path d=\"M4 7h16M4 12h16M4 17h16\"/>", "pencil": "<path d=\"M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z\"/>", "send": "<path d=\"M3.5 11.5L20.5 4l-4 16-4.5-6.5-8.5-2z\"/><path d=\"M12 13.5L20.5 4\"/>", "home": "<path d=\"M4 11l8-7 8 7v9H4z\"/><path d=\"M10 20v-6h4v6\"/>", "calendar": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M4 10h16M8 3.5v4M16 3.5v4\"/>", "board": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><path d=\"M8 9h8M8 13h8M8 17h5\"/>", "chat": "<path d=\"M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z\"/>", "bag": "<path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>", "thumb": "<path d=\"M7 11v9H4v-9h3zM7 11l4-8c1.5 0 2.5 1 2 3l-.7 3H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7\"/>", "plus": "<path d=\"M12 5v14M5 12h14\"/>", "plusc": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v8M8 12h8\"/>", "play": "<path d=\"M8 5l11 7-11 7z\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.5 20c0-4 3.5-6 7.5-6s7.5 2 7.5 6\"/>", "gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1\"/>", "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.5 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z\"/>", "more": "<g fill=\"currentColor\" stroke=\"none\"><circle cx=\"12\" cy=\"5\" r=\"1.4\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\"/><circle cx=\"12\" cy=\"19\" r=\"1.4\"/></g>", "image": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><circle cx=\"9\" cy=\"10\" r=\"1.5\"/><path d=\"M4 17l5-4 4 3 3-2 4 3\"/>", "close": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "back": "<path d=\"M15 5l-7 7 7 7\"/>", "down": "<path d=\"M6 9l6 6 6-6\"/>", "right": "<path d=\"M9 5l7 7-7 7\"/>", "shorts": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"3\"/><path d=\"M11 9.5l3 2.5-3 2.5z\"/>", "subs": "<rect x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M7 5h10\"/>", "lib": "<rect x=\"4\" y=\"9\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M7 5.5h10\"/>"};
 I.trash = '<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>';
 I.users = '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.8-5.6 6.5-5.6s6.5 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c3 .1 5 1.8 5 4.9"/>';
+I.lock = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
+I.warn = '<path d="M12 3.5l10 17.5H2z"/><path d="M12 10v5M12 18v.5"/>';
 const ic = (n,s=20,f=false)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 // 프로필 기본 아이콘: 머리 + 어깨 실루엣. 어깨가 원 밖으로 나가게 그려서, 둥근 테두리에 깔끔하게 잘려 보입니다
 const AV = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9.3" r="4.4"/><path d="M2 25c0-6.3 4.4-9.4 10-9.4s10 3.1 10 9.4z"/></svg>';
@@ -101,3 +103,12 @@ function fmtCount(n){
   if(n<1000000) return Math.floor(n/1000)+"k";
   return tr(Math.floor(n/100000),"M");
 }
+
+/* 사진 경로 처리: 앞의 "/"나 "./", 공백/한글/작은따옴표가 있는 파일 이름도 처리 (에브리타임 사진, 유튜브 채널 프로필 등에서 공통 사용) */
+const imgSrc=u=>{
+  u=String(u).trim();
+  if(/^(data:|blob:|https?:\/\/)/i.test(u)) return u;          // 직접 올린 사진(data:)이나 인터넷 주소는 그대로
+  u=u.replace(/^(\.?\/)+/,"");                                   // "/images/a.jpg" → "images/a.jpg" (GitHub Pages에서는 앞의 /가 있으면 경로가 틀어짐)
+  try{ u=encodeURI(decodeURI(u)); }catch(e){}
+  return u.replace(/'/g,"%27");
+};

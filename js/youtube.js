@@ -17,9 +17,14 @@ addViews(`
 /* ---- 유튜브 ---- */
 /* 공동작업자(collab): 채널 아이콘이 겹쳐 보이고 이름이 "A 및 B"로 표시됩니다 */
 const ytNames=v=>{ const a=[v.channel,...(v.collab||[])]; return a.length===1?a[0]:a.length===2?a[0]+" 및 "+a[1]:a[0]+" 외 "+(a.length-1)+"개 채널"; };
+/* 채널 프로필 사진: CHANNEL_AVATARS(config.js)에 이미지 경로가 있으면 사진, 없으면 기본 사람 아이콘 */
+const chAv=(name,cls,st)=>{
+  const u=((typeof CHANNEL_AVATARS!=="undefined"&&CHANNEL_AVATARS[name])||"").trim();
+  return `<div class="av ${cls||''}" style="${st||''}${u?`;background:url('${imgSrc(u)}') center/cover`:''}">${u?'':AV}</div>`;
+};
 const ytAv=v=>(v.collab&&v.collab.length)
-  ? `<div class="avs"><div class="av">${AV}</div><div class="av b">${AV}</div></div>`
-  : `<div class="av" style="width:36px;height:36px;border-radius:50%;flex:none">${AV}</div>`;
+  ? `<div class="avs">${chAv(v.channel)}${chAv(v.collab[0],'b')}</div>`
+  : chAv(v.channel,'','width:36px;height:36px;border-radius:50%;flex:none');
 function renderYt(){
   $("ytbody").innerHTML=YOUTUBE.map(v=>`<div class="yv" onclick="openVideo('${v.id}')">
     <div class="thumb" style="${pic(v)}"><span class="dur">${esc(v.duration)}</span></div>
@@ -28,6 +33,7 @@ function renderYt(){
 }
 let curVid=null;
 function openVideo(id){
+  BACK.ytw="yt";                                  // 기본: 영상에서 뒤로가기 → 유튜브 목록
   curVid=YOUTUBE.find(x=>x.id===id);
   $("ytplayer").innerHTML=curVid.video
     ? `<video src="${curVid.video}" controls autoplay playsinline style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>`

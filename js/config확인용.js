@@ -1,0 +1,313 @@
+/* =====================================================
+   ★ 이벤트 운영자 설정 영역 (여기만 수정하세요) ★
+   ===================================================== */
+
+// 리디북스 외부링크
+const LINKS = {
+  ridi: "https://ridibooks.com/books/2065016312"
+};
+
+
+// ===== 에브리타임 설정 =====
+const SCHOOL = "S대학교";
+const COMM_ICON_IMG = "";                                        // 실제 에브리타임 아이콘 파일 경로(예: "images/everytime.png"). 비우면 직접 그린 아이콘
+const LECTURES = [
+  { course:"빅데이터의 이해 : 김서윤", stars:1, text:"이 교수님 강의는 듣지 마세요..." },
+  { course:"독일어 기초 : 오민재", stars:4, text:"재밌어요. 학생들 수준에 맞게 잘 가르쳐 주십니다." },
+  { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험기간에 편합니다." }];
+const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
+
+// 게시판 목록: 이 순서대로 화면에 표시됩니다. (id는 SEED_POSTS의 board 값과 일치해야 함)
+// off:true 인 게시판은 목록에는 보이지만 눌러도 열리지 않습니다.
+const BOARDS = [
+  { id:"review", name:"♥후기♥" },
+  { id:"free",   name:"자유게시판" },
+  { id:"info",   name:"정보게시판", off:true },
+  { id:"fresh",  name:"새내기게시판", off:true },
+  { id:"qna",    name:"질문게시판" },
+  { id:"secret", name:"비밀게시판" },
+  { id:"grad",   name:"졸업생게시판" },
+  { id:"h-rps",  name:"헌페스게시판" }
+];
+
+// 에타 초기 게시글
+//  images: (선택) 글에 붙일 사진 경로 목록. 예) images:["images/a.jpg","images/b.jpg"]  ← 사진 파일은 저장소의 images 폴더에 올리세요.
+//          글 목록에는 첫 사진이 썸네일로, 사진이 2장 이상이면 장수도 같이 표시됩니다.
+const SEED_POSTS = [
+  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까. 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n요즘 캠퍼스 분위기는 잘 몰라서 그냥 제 시절st로 적었습니다.\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
+//자유게시판 글
+  { id:"p14", board:"free", nick:"S222", title:"저번에 한윶 팬밑 다녀온 사람들아 이번에 새로 뜬 도담 굿즈 그때 미리 받은거 맞음?", text:"ㅈㄱㄴ", likes:2, time:"5월 29일",
+    comments:[
+      { id:"c140", nick:"S596", text:"ㅇㅇ", likes:0, time:"5월 29일"},
+      { id:"c141", nick:"S415", text:"맞음 근데 아직 안 뜬거 몇개 더 있는데 얘는 더 나중에 공개될 건가봄?", likes:0, time:"5월 29일",
+          replies:[{id:"r142", nick:"084", text:"울 언니가 도담에서 일해서 물어봤는데 팬미팅 기념 굿즈로 따로 만든거라고 안 판대", likes:11, time:"5월 29일",
+                      replies:[{id:"r143", nick:"S415", text:"헐", likes:0, time:"5월 29일"},
+                               {id:"r144", nick:"S377", text:"???????????????????????", likes:0, time:"5월 29일"},
+                               {id:"r145", nick:"S940", text:"에바 이건아니죠", likes:0, time:"5월 29일"},
+                               {id:"r146", nick:"S405", text:"20개 한정판 실화냐", likes:0, time:"5월 29일"},
+                               {id:"r147", nick:"S941", text:"무덤까지 갖고 간다 한소장님 사랑해요", likes:0, time:"5월 29일"},
+                               {id:"r148", nick:"S314", text:"뭐 줬는데? 구경이나 해보자", likes:0, time:"5월 29일"}]}]},
+      { id:"c148", nick:"S320", text:"맞아~ 6월 여름휴가버전", likes:0, time:"5월 29일"}]},
+  { id:"p12", board:"free", nick:"S931", title:"아니 ㅅㅂ 나 한소장 과팅 깜카 갔었던 팬인데", text:"저사람 세성길짱이었다고? 구라치지마", likes:83, time:"5월 7일",
+    comments:[
+      { id:"c120", nick:"S893", text:"너네도 몰랐던거였음?", likes:0, time:"5월 7일",
+          replies:[{id:"r120", nick:"S931", text:"당연하지 알면 같이 앉아서 히히덕 안 거렸음 미친인간이 왜 여기에", likes:27, time:"5월 7일",
+                    replies:[{id:"r123", nick:"S131", text:"ㅅㅎㅈ ㅎㅇㅈ ㅈㄴ 좋아하잔음", likes:13, time:"5월 7일"}]}]},
+      { id:"c121", nick:"S260", text:"액자식 구성의 깜짝카메라", likes:1, time:"5월 7일",
+          replies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일"}]},
+      { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
+          replies:[{id:"r122", nick:"S931", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일",
+                    replies:[{id:"r124", nick:"S794", text:"뭐야 왜 말을 하다말아 ㅁㅊ 말 못하는 뭔가가잇나봄?", likes:0, time:"5월 7일"},
+                             {id:"r125", nick:"S099", text:"헐 설마 새 굿즈?", likes:0, time:"5월 7일"},
+                             {id:"r126", nick:"S129", text:"이거면 진짜 ㄱ부럽다", likes:0, time:"5월 7일"}]}]}]},
+  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n한소장님 이상형\n잘 알아들엇습니다.", likes:33, time:"5월 7일",comments:[]},
+  { id:"p13", board:"free", nick:"S306", title:"어~ 다들 공부하느라 수고링", text:"\n\n\n\n\n잘가라", likes:22, time:"4월 15일",
+    comments:[
+      {id:"r130", nick:"S359", text:"샤갈", likes:0, time:"4월 15일"},
+      {id:"r131", nick:"S111", text:"이런거 올릴거면 가게이름도 알려줘야지 기본이 안 되어있네;;;;;", likes:7, time:"4월 15일"},
+      {id:"r132", nick:"S900", text:"아 배고파 ㅅㅂ", likes:0, time:"4월 15일"},
+      {id:"r133", nick:"S678", text:"맛있는데 혼자 다 갔네", likes:0, time:"4월 15일",
+         replies:[{id:"r134", nick:"S306", text:"애인이랑도 가떠염", likes:0, time:"4월 15일",
+                    replies:[{id:"r135", nick:"S678", text:"ㅗ안궁금해", likes:10, time:"4월 15일"}]}]},
+      {id:"r136", nick:"S794", text:"음식 사진 잘찍는다", likes:0, time:"4월 15일"}
+      ]},
+  { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"4월 2일",
+    comments:[
+      { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"4월 2일"},
+      { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"4월 2일"}]},
+//비밀게시판 글
+  { id:"p39", board:"secret", nick:"S716", text:"아씨바 둘이사귄다고? 하 성현젲ㄴ다가졌네욕심쟁이새끼", likes:0, time:"5월 11일",
+    comments:[
+      {id:"c390", nick:"S555", text:"왤케화남", likes:0, time:"5월 11일",
+         replies:[{id:"r391", nick:"S716", text:"71억안줘서", likes:18, time:"5월 11일"}]}] },
+  { id:"p34", board:"secret", nick:"S807", text:"마지막에 인터뷰 좀 룽하다.. 한소장님 오래 사세요", likes:3, time:"5월 7일", comments:[] },
+  { id:"p38", board:"secret", nick:"S333", text:"파트너에겐 비밀이라고 쉿.ezr", likes:0, time:"5월 7일",
+    comments:[
+      {id:"c380", nick:"S648", text:"ㅎㅇㅈ 이거 안보긴할것같음ㅋㅋㄲ", likes:0, time:"5월 7일"}] },
+  { id:"p33", board:"secret", nick:"S530", text:"미인계 지렷다고 생각했는데 샹 세성길짱ㅋㅋㅋㅋㅋㅋㅋㅋㅋ\n ...그 자리가 내 자리였어야 했어", likes:0, time:"5월 7일",
+    comments:[
+      {id:"c330", nick:"S480", text:"내말이", likes:0, time:"5월 7일"}] },
+  { id:"p32", board:"secret", nick:"S217", text:"야 성현제 미친ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
+  { id:"p31", board:"secret", nick:"S744", text:"뭐임?", likes:0, time:"5월 7일", comments:[] },
+  { id:"p30", board:"secret", nick:"S735", text:"저요 제발 저요 한소장님싸인받고싶은사람제발저요 하 내가리뺏어가서당연하다는듯이살지마", likes:0, time:"5월 7일",
+    comments:[
+      {id:"c300", nick:"S818", text:"내가리는 뭔 오타야 내 대가리의 줄임말?", likes:0, time:"5월 7일",
+         replies:[{id:"r300", nick:"S052", text:"갑자기 분위기 호러", likes:0, time:"5월 7일"}]}]},
+  { id:"p29", board:"secret", nick:"S315", text:"PPL이고 뭐고 저 한정판 피스 인형이랑 피규어 재판해라 ㅈㅂ 플미 조오오온나 심함", likes:11, time:"5월 7일",
+    comments:[
+      {id:"c290", nick:"S127", text:"굿즈만 보느라 오히려 광고 효과가 반감되는 효과", likes:0, time:"5월 7일",
+         replies:[{id:"r290", nick:"S511", text:"도담 마케팅팀의 큰 그림", likes:0, time:"5월 7일"},
+                   {id:"r291", nick:"S010", text:"이정도면 굿즈 홍보다 ㅅㅂ 방송 나오고 값 더 올라갔잖아;", likes:0, time:"5월 7일"}]},
+      {id:"c291", nick:"S011", text:"조카랑 같이 보다가 생일선물로 갖고싶대서 식은땀흘림", likes:0, time:"5월 7일"},
+      {id:"c292", nick:"S525", text:"난 잇다^^", likes:2, time:"5월 7일",
+         replies:[{id:"r292", nick:"S315", text:"문 열고 자라.", likes:6, time:"5월 7일"}]}]},
+  { id:"p28", board:"secret", nick:"S629", text:"PPL이 샐러드 밀키트ㅋㅋㅋㅋ 동생들이 건강걱정해서 그런가", likes:0, time:"5월 7일",
+    comments:[
+      {id:"c280", nick:"S926", text:"디저트 초콜릿도 ㅈㄴ 고급임", likes:0, time:"5월 7일"}] },
+  { id:"p27", board:"secret", nick:"S111", text:"ㄹㅈㄷ 짤 탄생", likes:27, time:"5월 7일", comments:[] },
+  { id:"p26", board:"secret", nick:"S158", text:"팬들 옷 차려입고 온거 봐라ㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일", comments:[] },
+  { id:"p25", board:"secret", nick:"S074", text:"아니 저런건 신청을 어디서 받은거임? 나도 갈래ㅁㅊ 왜 나빼고하는데", likes:1, time:"5월 7일",
+    comments:[
+      {id:"c250", nick:"S765", text:"도담 소장 팬은 팬사이트에서 따로 모집한 듯", likes:0, time:"5월 7일"},
+      {id:"c251", nick:"S756", text:"한유진 보고싶으면 교육학과 강의 청강해", likes:0, time:"5월 7일",
+         replies:[{id:"r250", nick:"S163", text:"교수님이 한유진이 수강하는 시간대는 안받는댔음", likes:0, time:"5월 7일",
+                   replies:[{id:"r251", nick:"S970", text:"다른 헌터들도 잘만 다니는데 프급 대우 지리네;", likes:0, time:"5월 7일",
+                             replies:[{id:"r252", nick:"S074", text:"니새끼가 지금 방구석에 누워 이딴 댓글다는거 그거 다 한유진이 이 세상을 구해줘서 할 수 있는거라고", likes:10, time:"5월 7일"},
+                                      {id:"r253", nick:"S581", text:"너 뭐 어디 동결건조 됐다 왓냐??", likes:0, time:"5월 7일"}]}]},
+                  {id:"r254", nick:"S492", text:"그정도 수준은 걍 스토커잔슴 학교 조용히 다니게 냅둬라", likes:3, time:"5월 7일"}]}
+   ] },
+  { id:"p24", board:"secret", nick:"S937", text:"ㅎㅇㅈ과팅이 뭔말이냐이게", likes:0, time:"5월 7일", comments:[] },
+  { id:"p23", board:"secret", nick:"S765", text:"왜 벌써 덥냐;;;", likes:1, time:"5월 7일", comments:[] },
+  { id:"p36", board:"secret", nick:"S777", text:"내 최적화 각성 스킬은 몰까", likes:0, time:"4월 24일",
+    comments:[
+      {id:"c360", nick:"S666", text:"보나마나 별볼일 없을 듯ㅋ", likes:0, time:"4월 24일",
+          replies:[{id:"r361", nick:"S777", text:"왜 갑자기 시비질", likes:0, time:"4월 24일"},
+                   {id:"r362", nick:"S549", text:"[방구석 키보드 찌질이' 칭호를 획득하셨습니다.]", likes:4, time:"4월 24일",
+                      replies:[{id:"r363", nick:"S971", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"4월 24일"}]},
+                   {id:"r364", nick:"S666", text:"ㅎ", likes:0, time:"4월 24일"}]}]},
+  { id:"p22", board:"secret", nick:"S055", text:"포케 포장하러 갔는데 여기 골목에 사람 왤케 많아 카메라도 있네", likes:0, time:"4월 23일",
+    comments:[
+      {id:"c220", nick:"S139", text:"연예인 오나?", likes:0, time:"4월 23일",
+          replies:[{id:"r220", nick:"S444", text:"광고 촬영인가", likes:0, time:"4월 23일"}]}]},
+  { id:"p21", board:"secret", nick:"S274", text:"예림이 생일파티 개쩔었네 이 가짜 이모도 끼워다오.", likes:1, time:"4월 13일",
+    comments:[
+      {id:"c210", nick:"S166", text:"???: 아 저리 가세요", likes:0, time:"4월 13일"}]},
+  { id:"p37", board:"secret", nick:"S810", text:"지금에서야 안거지만 나 입학식 무조건 가야되는 줄 알았음", likes:0, time:"4월 13일",
+    comments:[
+       {id:"c370", nick:"S123", text:"ㅇ즘 누가 대학교 입학식을 가", likes:3, time:"4월 13일",
+           replies:[{id:"r370", nick:"S830", text:"근데 한유진이 온다면?", likes:9, time:"4월 13일",
+                    replies:[{id:"r371", nick:"S123", text:"입학대상변경", likes:5, time:"4월 13일",
+                              replies:[{id:"r372", nick:"S777", text:"ㅆㅋㅋㅋㅋㅋ 뭐 도담 유치원감?", likes:2, time:"4월 13일"}]},
+                              {id:"r373", nick:"S492", text:"이날 에타 리젠 ㄹㅈㄷ였지...", likes:0, time:"4월 13일"}]}]}]},
+  { id:"p20", board:"secret", nick:"S246", text:"천원의 아침밥 다 나감. 내가 막타침", likes:0, time:"4월 13일",
+    comments:[
+      {id:"c200", nick:"S813", text:"방금 본관 도착했는데 까비", likes:0, time:"4월 13일"}]},
+  { id:"p35", board:"secret", nick:"S647", text:"과거의 나새끼를 죽이고싶다\n왜 진작 안하고 밤새는거지 도저히 이해가 안가네", likes:1, time:"4월 12일", comments:[]},
+  { id:"p42", board:"secret", nick:"S411", text:"예림아 생일 축하해\n#세상에_물보라를_일으킬_거대한_파도", likes:100, time:"4월 11일", comments:[] },
+  { id:"p40", board:"secret", nick:"S350", text:"우리 털동생 귀욥지", likes:14, time:"4월 8일",
+    comments:[
+      {id:"c400", nick:"S888", text:"사진 20장 꽉 채워서 안 올리면 신고당해", likes:7, time:"4월 8일",
+         replies:[{id:"r400", nick:"S350", text:"헉 정말?", likes:0, time:"4월 8일"}]}] },
+  { id:"p41", board:"secret", nick:"S405", text:"노아야 생일 축하해\n#하늘을_가르는_금빛천사", likes:100, time:"4월 5일", comments:[] },
+//질문게시판 글   
+  { id:"p54", board:"qna", nick:"S847", text:"님들아 부모님 모시고 여행가려는데 패키지가 낫겠지?", likes:0, time:"5월 1일",
+    comments:[
+       {id:"c540", nick:"S703", text:"무조건", likes:0, time:"5월 1일",
+          replies:[{id:"r540", nick:"S847", text:"ㄱㅅ", likes:0, time:"5월 1일"}]}]},
+  { id:"p51", board:"qna", nick:"S999", text:"팅팅팅자로 끝나는 말은", likes:0, time:"4월 29일",
+    comments:[
+       {id:"c510", nick:"S685", text:"플러팅", likes:0, time:"4월 29일"},
+       {id:"c511", nick:"S745", text:"마케팅", likes:0, time:"4월 29일"},
+       {id:"c512", nick:"S459", text:"미팅, 파이팅", likes:0, time:"4월 29일"},
+       {id:"c513", nick:"S864", text:"과팅, 소개팅", likes:0, time:"4월 29일"},
+       {id:"c514", nick:"S912", text:"팬미팅", likes:0, time:"4월 29일"},
+       {id:"c515", nick:"S609", text:"채팅", likes:0, time:"4월 29일"},
+       {id:"c516", nick:"S475", text:"썬팅", likes:0, time:"4월 29일"},
+       {id:"c517", nick:"S543", text:"헌팅", likes:0, time:"4월 29일"}]},
+  { id:"p50", board:"qna", nick:"S714", text:"한소장님 학교 다니긴 하시는거? 난 왜 한 번도 본 적 없냐", likes:1, time:"4월 13일",
+    comments:[
+       {id:"c500", nick:"S125", text:"교육학개론 듣잖아", likes:1, time:"4월 13일"},
+       {id:"c501", nick:"S543", text:"교양수업에서 봤는데. 나 뒷자리에 앉아서 강의 안 듣고 소장님 뒤통수만 쳐다봄 두상 동그랗더라", likes:2, time:"4월 13일"},
+       {id:"c502", nick:"S919", text:"사육소 공식 일정 없는 날 꼬박꼬박 수업 들으러 옴", likes:3, time:"4월 13일",
+           replies:[{id:"r500", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
+   { id:"p53", board:"qna", nick:"S537", text:"이거 살말?", likes:0, time:"4월 2일",
+    comments:[
+       {id:"c530", nick:"S669", text:"둘 다 별론데", likes:3, time:"4월 2일",
+          replies:[{id:"r530", nick:"S941", text:"222", likes:1, time:"4월 2일"},
+                   {id:"r531", nick:"S537", text:"그래? 하 여렵네", likes:0, time:"4월 2일"}]},
+       {id:"c531", nick:"S437", text:"와 개 비싸다", likes:0, time:"4월 2일",
+          replies:[{id:"r532", nick:"S669", text:"코트는 좀 비싸게 사서 오래 입어야됨", likes:0, time:"4월 2일"}]},
+       {id:"c532", nick:"S921", text:"두번째거 실레키아 날개 닮지 않음?", likes:5, time:"4월 2일",
+           replies:[{id:"r533", nick:"S749", text:"느낌있다", likes:0, time:"4월 2일"},
+                    {id:"r534", nick:"S624", text:"아 어디서 많이 봤다했는뎈ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"4월 2일"},
+                    {id:"r535", nick:"S000", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"4월 2일"}]}]},
+  { id:"p52", board:"qna", nick:"S519", text:"너네 요즘 무슨 노래 들어\n추천해주고 가", likes:1, time:"4월 1일",
+    comments:[
+       {id:"c520", nick:"S883", text:"같은 곳에서", likes:0, time:"4월 1일"},
+       {id:"c521", nick:"S117", text:"방콕시티-오렌지캬라멜", likes:0, time:"4월 1일"},
+       {id:"c522", nick:"S489", text:"윤하가 부른 블랙홀", likes:0, time:"4월 1일",
+           replies:[{id:"r523", nick:"S489", text:"이랑 라이프 리뷰~", likes:0, time:"4월 1일"}]},
+       {id:"c524", nick:"S883", text:"레벨 In & Out", likes:0, time:"4월 1일"},
+       {id:"c525", nick:"S130", text:"온앤오프 뷰티풀뷰티풀 노래 좋아!", likes:0, time:"4월 1일"}]},
+//졸업생게시판 글
+  { id:"p60", board:"grad", nick:"S217", text:"너넨 거래처 사장한테 저렇게 웃어주는거 가능?", likes:0, time:"5월 7일",
+    comments:[
+      { id:"c600", nick:"S356", text:"내가 이걸 왜 고민해야해", likes:6, time:"5월 7일",
+          replies:[{ id:"r600", nick:"S123", text:"ㅍㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일" }]},
+      { id:"c601", nick:"S543", text:"헌페스 게시판으로 가라", likes:0, time:"5월 7일",
+          replies:[{ id:"r601", nick:"S127", text:"이게 왜", likes:0, time:"5월 7일" }]},
+      { id:"c602", nick:"S447", text:"솔직히 둘이 ㄹㅇ 사귀는것같", likes:2, time:"5월 7일",
+         replies:[{ id:"r602", nick:"S133", text:"걍 장난칠 생각에 신난거지 뭘 또", likes:0, time:"5월 7일",
+                    replies:[{id:"r603", nick:"S474", text:"거래처사장한테장난칠생각에신난다는 문장 자체가 뭐랄까 좀 이상하게 느껴짐", likes:1, time:"5월 7일"}]}]}]
+  },
+  { id:"p61", board:"grad", nick:"S158", text:"취준 어렵다\n선배님들... 다들 어떻게 하신거예요ㅠ", likes:1, time:"4월 17일",
+    comments:[
+       {id:"c610", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:1, time:"4월 17일"}]}   
+];
+
+
+// ===== 헌톡 설정 =====
+const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
+
+// 헌톡 친구 + 채팅방 (from:"them"=상대, "me"=나)
+const CHATS = [
+  { id:"k1", name:"김헌터", status:"조용히 해, 들키면 안 돼.", unread:2,
+    msgs:[
+      { from:"them", text:"여기서 얘기하는 건 위험해.", time:"오후 3:12" },
+      { from:"them", text:"조용히 해, 들키면 안 돼.", time:"오후 3:13" }
+    ]},
+  { id:"k2", name:"엄마", status:"밥은 먹었니?", unread:0,
+    msgs:[ { from:"them", text:"밥은 먹었니?", time:"오전 11:02" } ]},
+  { id:"k3", name:"단톡방 (5)", status:"내일 몇 시에 모여?", unread:5,
+    msgs:[ { from:"them", who:"이도윤", text:"내일 몇 시에 모여?", time:"오후 1:40" } ]}
+];
+
+// 유튜브 영상 목록
+//  img: 썸네일 사진 경로(예: "images/t1.jpg"), 비우면 bg+emoji로 표시
+//  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
+//  collab: (선택) 공동작업자 채널 이름들. 예) collab:["채널B"] → 아이콘이 겹쳐 보이고 "채널A 및 채널B"로 표시
+const YOUTUBE = [
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"헌터TV", collab:["Lofi Night"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
+    duration:"30:27", views:"조회수 12만회", time:"6개월 전", likes:1200, desc:"영상 설명을 여기에 적으세요." },
+  { id:"y2", title:"편의점 신상 라면 10종 먹어봤습니다", channel:"먹방러", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
+    duration:"8:21", views:"조회수 3.4만회", time:"1주 전", likes:540, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
+  { id:"y3", title:"노동요 플레이리스트", channel:"Lofi Night", bg:"linear-gradient(135deg,#0f2027,#2c5364)", img:"", video:"",
+    duration:"1:02:10", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"공부할 때, 쉴 때 듣기 좋은 음악." }
+];
+
+// 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
+const INSTA = [
+  { id:"i1", user:"Dodam_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
+    caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12000, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
+  { id:"i2", user:"doyun_lee", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"",
+    caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
+];
+
+// 갤러리 사진 (img를 비우면 bg+emoji로 표시됨)
+const GALLERY = [
+  { id:"g1", bg:"#cfd8dc", img:"", title:"IMG_0231", date:"11월 24일" },
+  { id:"g2", bg:"#ffe0b2", img:"", title:"IMG_0232", date:"11월 24일" },
+  { id:"g3", bg:"#9fa8da", img:"", title:"IMG_0233", date:"11월 23일" },
+  { id:"g4", bg:"#c8e6c9", img:"", title:"IMG_0234", date:"11월 22일" }
+];
+
+// 메시지(문자) 앱 대화
+const SMS = [
+  { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
+  { id:"s2", name:"택배", msgs:[{ from:"them", text:"고객님의 상품이 배송 완료되었습니다.", time:"오전 9:30" }] },
+  { id:"s3", name:"엄마", msgs:[{ from:"them", text:"와이파이 안 터져서 문자줘용", time:"오후 2:10" }] },
+  { id:"s4", name:"위급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }]}
+];
+
+
+// ===== 추가 설정 (에타 인기글 제외 · 글 속 링크 · 유튜브 채널 프로필 · 인터넷 앱 · 재난문자) =====
+
+// [에타] "실시간 인기 글"에서 뺄 글의 id (HOT 게시물에는 그대로 나옵니다)
+const HOT_EXCLUDE = ["p41", "p42"];
+
+// [에타] 글 본문 속 글자를 누르면 유튜브 영상으로 이동
+//  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
+const POST_LINKS = {
+  p11: [ { text:"url", video:"y1" } ]
+};
+
+// [유튜브] 채널 프로필 사진: "채널 이름": "이미지 경로"   (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
+const CHANNEL_AVATARS = {
+  "헌터TV": "",
+  "먹방러": "",
+  "Lofi Night": ""
+};
+
+// [인터넷] 던전 공략팀 모집 사이트 (화면에서 누르기는 막혀 있고 스크롤만 됩니다)
+//  title(게시글 제목)을 자유롭게 바꾸세요.  rank: S/A/B/C/D/E   status: "모집중" 또는 "마감"
+const DUNGEON_SITE = {
+  name:    "던전 공략팀 모집",
+  url:     "dungeon-party.kr",
+  tagline: "함께 게이트를 클리어할 공략팀을 찾아보세요",
+  categories: ["전체", "게이트", "레이드", "일반 던전", "길드", "장비·거래"],
+  footer:  "© 던전공략연합 · 이 사이트는 가상의 세계관입니다",
+  posts: [
+    { title:"[B급 게이트] 강남 레이드 힐러 1명 급구합니다 (보상 균등분배)", rank:"B", roles:["힐러"],         party:"4/5",   author:"각성자_민혁",   time:"5분 전",  views:128,  replies:7,  status:"모집중" },
+    { title:"A급 던전 공략팀 탱커·딜러 모집 / 협회 등록 헌터 우대",            rank:"A", roles:["탱커","딜러"], party:"3/6",   author:"철벽방패",     time:"12분 전", views:342,  replies:15, status:"모집중" },
+    { title:"E급 던전 초보 동행 구해요 (각성 1개월 미만 환영)",               rank:"E", roles:["딜러"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
+    { title:"[S급 레이드] 대규모 공략대 지원자 모집 - 인원 마감 임박",         rank:"S", roles:["탱커","힐러","딜러"], party:"29/30", author:"길드마스터_한", time:"34분 전", views:1204, replies:58, status:"모집중" },
+    { title:"C급 게이트 야간 클리어팟 / 마정석 전량 판매 후 N빵",              rank:"C", roles:["딜러"],         party:"3/5",   author:"야간근무자",   time:"1시간 전", views:215,  replies:9,  status:"모집중" },
+    { title:"던전 브레이크 대비 임시 파티 구함 (지방 거점)",                   rank:"D", roles:["탱커"],         party:"1/4",   author:"지방헌터",     time:"2시간 전", views:97,   replies:2,  status:"모집중" },
+    { title:"[마감] 서울역 지하 던전 공략팀",                                  rank:"B", roles:["힐러","딜러"], party:"5/5",   author:"지하탐험대",   time:"3시간 전", views:410,  replies:21, status:"마감" },
+    { title:"정령사·소환사 구합니다 / 속성 상성 맞는 분",                      rank:"A", roles:["딜러"],         party:"2/5",   author:"불꽃의_서연",  time:"어제",    views:276,  replies:12, status:"모집중" },
+    { title:"[길드] 신생 길드 '새벽의 검' 정예 길드원 모집",                   rank:"C", roles:["탱커","힐러","딜러"], party:"8/20",  author:"새벽의검",     time:"어제",    views:533,  replies:31, status:"모집중" },
+    { title:"[마감] D급 던전 정기 파티원 모집합니다",                          rank:"D", roles:["딜러"],         party:"4/4",   author:"정기파티장",   time:"2일 전",  views:180,  replies:6,  status:"마감" }
+  ]
+};
+
+// [재난문자] 접속 후 일정 시간이 지나면 위급 재난 문자 알림이 뜨고, 누르면 메시지 앱으로 이동합니다
+const DISASTER = {
+  enabled:  true,
+  delaySec: 90,                      // 접속 후 몇 초 뒤에 띄울지 (90초 = 1분 30초)
+  title:    "긴급재난문자",
+  sender:   "게이트재난대책본부",
+  text:     "[게이트재난대책본부] 서울 일대에 B급 게이트가 발생했습니다. 반경 2km 이내 주민께서는 즉시 인근 대피소로 이동하시고, 안내가 있을 때까지 외출을 삼가시기 바랍니다.",
+  vibrate:  true                     // 휴대폰 진동 (브라우저가 허용하는 경우에만)
+};
+
+/* ===================================================== */

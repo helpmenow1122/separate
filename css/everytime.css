@@ -97,3 +97,7 @@
 .sbox button{width:100%;padding:13px;border:0;border-radius:10px;font-size:15px;margin-top:8px;font-family:inherit;cursor:pointer;background:#f1f1f1;color:#222}
 .sbox .sdel{background:#c62917;color:#fff;font-weight:700}
 .thn{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.6);color:#fff;font-size:10px;font-style:normal;padding:1px 6px;border-radius:8px}
+.imgerr{margin-top:10px;padding:18px 12px;border-radius:8px;background:#f3f3f3;color:#888;font-size:12px;text-align:center}
+.imgerr small{display:block;margin-top:4px;word-break:break-all;color:#aaa}
+.ph{color:#999}
+.lnk{color:#1a6fe0;text-decoration:underline;cursor:pointer}

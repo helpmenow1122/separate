@@ -11,9 +11,11 @@ css/
   messages.css      메시지(문자)   ※ huntalk.css 뒤에 불러와야 함
   instagram.css     인스타그램
   youtube.css       유튜브
+  internet.css      인터넷 앱
+  alert.css         재난문자 팝업
   gallery.css       갤러리
 js/
-  config.js         ★ 이벤트 운영자 설정 (내용 수정은 대부분 여기서)
+  config.js         ★ 이벤트 운영자 설정 (글, 대화, 영상, 인터넷 앱, 재난문자 등 모든 설정)
   core.js           공통 기능 (저장, 화면 전환, 아이콘 함수)
   everytime.js      에브리타임 화면 + 동작
   huntalk.js        카카오톡 화면 + 동작
@@ -21,6 +23,8 @@ js/
   instagram.js      인스타그램
   youtube.js        유튜브
   gallery.js        갤러리
+  internet.js       인터넷 앱 (던전 공략팀 모집 사이트)
+  alert.js          위급 재난 문자 알림
   main.js           시작 화면 설정 (맨 마지막에 실행)
 ```
 

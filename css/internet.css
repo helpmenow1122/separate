@@ -1,0 +1,28 @@
+/* 인터넷 앱 (던전 공략팀 모집 사이트) */
+#web .wbar{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:#f1f3f4;color:#555}
+#web .wurl{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border-radius:18px;padding:8px 12px;font-size:13px;color:#444}
+#web .wtab{width:20px;height:20px;border:2px solid #555;border-radius:5px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#web .wmore{display:flex}
+#web .wbody{flex:1;overflow-y:auto;background:#0f1220;color:#e7e9f3;user-select:none;-webkit-user-select:none}
+#web .wbody *{pointer-events:none;cursor:default}   /* 누르기 막기 (스크롤은 가능) */
+#web .sh1{display:flex;align-items:center;gap:8px;padding:14px 16px;background:#161a2e;border-bottom:1px solid #262c4a}
+#web .sh1 b{font-size:17px;color:#e0b34a}
+#web .sm{margin-left:auto;display:flex;color:#aab}
+#web .hero{padding:22px 16px;background:linear-gradient(135deg,#2a1b4d,#0f1b3d 60%,#1d3b5c)}
+#web .hs{font-size:15px;font-weight:700;line-height:1.4}
+#web .hn{margin-top:8px;font-size:12.5px;color:#b9c0e0}#web .hn b{color:#e0b34a}
+#web .wch{display:flex;gap:8px;padding:12px 16px;overflow:hidden;white-space:nowrap}
+#web .wch span{flex:none;padding:6px 12px;border-radius:16px;background:#1b2038;font-size:12.5px;color:#b9c0e0}
+#web .wch span.on{background:#e0b34a;color:#1a1400;font-weight:700}
+#web .wlist{padding:0 12px}
+#web .wp{display:flex;align-items:center;gap:10px;padding:13px 10px;margin-bottom:8px;background:#171b30;border:1px solid #262c4a;border-radius:12px}
+#web .rk{flex:none;width:34px;height:34px;border-radius:9px;color:#fff;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+#web .wm{flex:1;min-width:0}
+#web .wt{font-size:14px;font-weight:700;line-height:1.35}
+#web .wtg{display:flex;gap:5px;margin:6px 0 4px;flex-wrap:wrap}
+#web .wtg i{font-style:normal;font-size:11px;padding:2px 7px;border-radius:8px;background:#232949;color:#c7cdf0}
+#web .wtg i.pt{background:#3a2d12;color:#e0b34a}
+#web .wi{font-size:11px;color:#8890b5}
+#web .st{flex:none;font-size:11px;font-weight:700;padding:3px 8px;border-radius:9px;background:#14532d;color:#86efac}
+#web .st.off{background:#2a2f45;color:#8890b5}
+#web .wfoot{padding:18px 16px 24px;text-align:center;font-size:11px;color:#6b7399}
