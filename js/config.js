@@ -198,6 +198,10 @@ const SEED_POSTS = [
        {id:"c524", nick:"S883", text:"레벨 In & Out", likes:0, time:"4월 1일"},
        {id:"c525", nick:"S130", text:"온앤오프 뷰티풀뷰티풀 노래 좋아!", likes:0, time:"4월 1일"}]},
 //졸업생게시판 글
+  { id:"p63", board:"grad", nick:"S724", text:"아싸 연말 보너스 받았다 하라픽 살거야!!!!!!!!!!!", likes:1, time:"어제", comments:[]},
+  { id:"p62", board:"grad", nick:"S404", text:"로또 당첨", likes:3, time:"11월 29일",
+    comments:[
+       {id:"c620", nick:"S404", text:"인생여전 당첨", likes:1, time:"11월 29일"}]},
   { id:"p60", board:"grad", nick:"S217", text:"너넨 거래처 사장한테 저렇게 웃어주는거 가능?", likes:0, time:"5월 7일",
     comments:[
       { id:"c600", nick:"S356", text:"내가 이걸 왜 고민해야해", likes:6, time:"5월 7일",
