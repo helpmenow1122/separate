@@ -330,7 +330,7 @@ const DUNGEON_SITE = {
   posts: [
     { title:"[B급 게이트] 강남 레이드 힐러 1명 급구합니다 (보상 균등분배)", rank:"B", roles:["힐러"],         party:"4/5",   author:"각성자_민혁",   time:"5분 전",  views:128,  replies:7,  status:"모집중" },
     { title:"A급 던전 공략팀 탱커·딜러 모집 / 협회 등록 헌터 우대",            rank:"A", roles:["탱커","딜러"], party:"3/6",   author:"철벽방패",     time:"12분 전", views:342,  replies:15, status:"모집중" },
-    { title:"E급 던전 초보 동행 구해요 (각성 1개월 미만 환영)",               rank:"E", roles:["딜러"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
+    { title:"E급 던전 초보 동행 구해요 (각성 1개월 미만 환영)",               rank:"E", roles:["보조계"],         party:"2/4",   author:"뉴비헌터",     time:"20분 전", views:89,   replies:4,  status:"모집중" },
     { title:"[S급 레이드] 대규모 공략대 지원자 모집 - 인원 마감 임박",         rank:"S", roles:["탱커","힐러","딜러"], party:"29/30", author:"길드마스터_한", time:"34분 전", views:1204, replies:58, status:"모집중" },
     { title:"C급 게이트 야간 클리어팟 / 마정석 전량 판매 후 N빵",              rank:"C", roles:["딜러"],         party:"3/5",   author:"야간근무자",   time:"1시간 전", views:215,  replies:9,  status:"모집중" },
     { title:"던전 브레이크 대비 임시 파티 구함 (지방 거점)",                   rank:"D", roles:["탱커"],         party:"1/4",   author:"지방헌터",     time:"2시간 전", views:97,   replies:2,  status:"모집중" },
