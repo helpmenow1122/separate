@@ -14,7 +14,7 @@ const COMM_ICON_IMG = "images/every.png";
 const LECTURES = [
   { course:"빅데이터의 이해 : 김서윤", stars:1, text:"이 교수님 강의는 듣지 마세요..." },
   { course:"독일어 기초 : 오민재", stars:4, text:"재밌어요. 학생들 수준에 맞게 잘 가르쳐 주십니다." },
-  { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험기간에 편합니다." }];
+  { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험기간에..." }];
 const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
 
 // 게시판 목록 (off:true 안 열리는 게시판) 
@@ -59,7 +59,7 @@ const SEED_POSTS = [
                     replies:[{id:"r124", nick:"S794", text:"뭐야 왜 말을 하다말아 ㅁㅊ 말 못하는 뭔가가잇나봄?", likes:0, time:"5월 7일"},
                              {id:"r125", nick:"S099", text:"헐 설마 새 굿즈?", likes:0, time:"5월 7일"},
                              {id:"r126", nick:"S129", text:"이거면 진짜 ㄱ부럽다", likes:0, time:"5월 7일"}]}]}]},
-  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"(url)\n한소장님 이상형\n잘 알아들엇습니다.", likes:33, time:"5월 7일",comments:[]},
+  { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"https://youtu.be/HpdY2cdljd7a\n한소장님 이상형\n잘 알아들엇습니다.", likes:33, time:"5월 7일",comments:[]},
   { id:"p13", board:"free", nick:"S306", title:"어~ 다들 공부하느라 수고링", text:"\n\n\n\n\n잘가라", likes:22, time:"4월 15일",images:["images/food1.jpg","images/food2.jpg","images/food3.jpg","images/food4.jpg","images/food5.jpg"],
     comments:[
       {id:"r130", nick:"S359", text:"샤갈", likes:0, time:"4월 15일"},
@@ -213,10 +213,17 @@ const SEED_POSTS = [
        {id:"c610", nick:"S656", text:"ㅌㄷㅌㄷ 할 수 있다!", likes:1, time:"4월 17일"}]},
 //정보, 새내기, 헌페스게시판 미리보기
    { id:"p100", board:"info", nick:"S254", text:"1학기 장학금 신청 기간", likes:0, time:"9월 1일", comments:[] },
-   { id:"p101", board:"fresh", nick:"S022", text:"1학기 장학금 신청하려고 하는데 어디로 들어가야해?", likes:0, time:"9월 7일", comments:[] },
+   { id:"p101", board:"fresh", nick:"S022", text:"장학금 신청하려고 하는데 어디로 들어가야해?", likes:0, time:"9월 7일", comments:[] },
    { id:"p102", board:"h-rps", nick:"S451", text:"야미친공식기사떴다맞잖아둘이사귀잖아", likes:0, time:"5월 11일", comments:[] }
 
 ];
+
+// 실시간 인기 글 탭 제외 글
+const HOT_EXCLUDE = ["p41", "p42"];
+
+// 글 본문 속 글자를 누르면 유튜브 영상으로 이동
+//  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
+const POST_LINKS = {  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ]};
 
 
 // ===== 헌톡 설정 =====
@@ -235,17 +242,26 @@ const CHATS = [
     msgs:[ { from:"them", who:"이도윤", text:"내일 몇 시에 모여?", time:"오후 1:40" } ]}
 ];
 
+
 // 유튜브 영상 목록
-//  img: 썸네일 사진 경로(예: "images/t1.jpg"), 비우면 bg+emoji로 표시
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
 const YOUTUBE = [
   { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
     duration:"30:27", views:"조회수 285만회", time:"6개월 전", likes:12000, desc:"영상 설명을 여기에 적으세요." },
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
-    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"오늘은 편의점 신상 라면을 먹어봅니다." },
+    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"본 캠페인은~." },
   { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }
 ];
+
+// [유튜브] 채널 프로필 사진: "채널 이름": "이미지 경로"   (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
+const CHANNEL_AVATARS = {
+  "아무튼 헌터": "",
+  "도담 기승수 사육소": "",
+  "대한민국 각성자 관리실": "",
+  "십이월":""
+};
+
 
 // 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시되고, 비우면 bg+emoji로 표시됨
 const INSTA = [
@@ -254,6 +270,7 @@ const INSTA = [
   { id:"i2", user:"doyun_lee", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"",
     caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
 ];
+
 
 // 갤러리 사진
 const GALLERY = [
@@ -281,6 +298,7 @@ const GALLERY = [
   { id:"g22", img:"images/20241220_2.png", title:"IMG_7000", date:"2024년 12월 20일" }
 ];
 
+
 // 문자
 const SMS = [
   { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
@@ -290,25 +308,18 @@ const SMS = [
 ];
 
 
-// ===== 추가 설정 (에타 인기글 제외 · 글 속 링크 · 유튜브 채널 프로필 · 인터넷 앱 · 재난문자) =====
-
-// [에타] "실시간 인기 글"에서 뺄 글의 id (HOT 게시물에는 그대로 나옵니다)
-const HOT_EXCLUDE = ["p41", "p42"];
-
-// [에타] 글 본문 속 글자를 누르면 유튜브 영상으로 이동
-//  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
-const POST_LINKS = {
-  p11: [ { text:"url", video:"y1" } ]
+// 재난문자
+const DISASTER = {
+  enabled:  true,
+  delaySec: 90,                      // 접속 후 몇 초 뒤에 띄울지 (90초 = 1분 30초)
+  title:    "긴급재난문자",
+  sender:   "헌터협회",
+  text:     "[대한민국 헌터 협회] 서울 일대에 B급 던전 브레이크가 발생했습니다. 반경 2km 이내 주민께서는 즉시 인근 대피소로 이동하시고, 안내가 있을 때까지 외출을 삼가시기 바랍니다.",
+  vibrate:  true                     // 휴대폰 진동 (브라우저가 허용하는 경우에만)
 };
 
-// [유튜브] 채널 프로필 사진: "채널 이름": "이미지 경로"   (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
-const CHANNEL_AVATARS = {
-  "헌터TV": "",
-  "먹방러": "",
-  "Lofi Night": ""
-};
 
-// [인터넷] 던전 공략팀 모집 사이트 (화면에서 누르기는 막혀 있고 스크롤만 됩니다)
+// 인터넷 던전 공략팀 모집 사이트 (스크롤만)
 //  title(게시글 제목)을 자유롭게 바꾸세요.  rank: S/A/B/C/D/E   status: "모집중" 또는 "마감"
 const DUNGEON_SITE = {
   name:    "던전 공략팀 모집",
@@ -328,16 +339,6 @@ const DUNGEON_SITE = {
     { title:"[길드] 신생 길드 '새벽의 검' 정예 길드원 모집",                   rank:"C", roles:["탱커","힐러","딜러"], party:"8/20",  author:"새벽의검",     time:"어제",    views:533,  replies:31, status:"모집중" },
     { title:"[마감] D급 던전 정기 파티원 모집합니다",                          rank:"D", roles:["딜러"],         party:"4/4",   author:"정기파티장",   time:"2일 전",  views:180,  replies:6,  status:"마감" }
   ]
-};
-
-// [재난문자] 접속 후 일정 시간이 지나면 위급 재난 문자 알림이 뜨고, 누르면 메시지 앱으로 이동합니다
-const DISASTER = {
-  enabled:  true,
-  delaySec: 90,                      // 접속 후 몇 초 뒤에 띄울지 (90초 = 1분 30초)
-  title:    "긴급재난문자",
-  sender:   "헌터협회",
-  text:     "[게이트재난대책본부] 서울 일대에 B급 게이트가 발생했습니다. 반경 2km 이내 주민께서는 즉시 인근 대피소로 이동하시고, 안내가 있을 때까지 외출을 삼가시기 바랍니다.",
-  vibrate:  true                     // 휴대폰 진동 (브라우저가 허용하는 경우에만)
 };
 
 
