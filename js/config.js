@@ -240,7 +240,7 @@ const HOT_EXCLUDE = ["p41", "p42"];
 // 글 본문 속 글자를 누르면 유튜브 영상으로 이동
 //  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
 const POST_LINKS = {  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ]};
-const POST_LINKS = {  p64: [ { text:"Kordle.Kr", url:{"https://Kordle.Kr"}} ]};
+const POST_LINKS = {  p64: [ { text:"Kordle.Kr", url:"https://Kordle.Kr"} ]};
 
 // ===== 헌톡 설정 =====
 const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
