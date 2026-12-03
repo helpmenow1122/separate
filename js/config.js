@@ -269,10 +269,10 @@ const YOUTUBE = [
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }
 ];
 
-// [유튜브] 채널 프로필 사진: "채널 이름": "이미지 경로"   (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
+// [유튜브] 채널 프로필 사진 (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
 const CHANNEL_AVATARS = {
-  "아무튼 헌터": "",
-  "도담 기승수 사육소": "",
+  "아무튼 헌터": "images/you_hunter.png",
+  "도담 기승수 사육소": "images/dodam.png",
   "대한민국 각성자 관리실": "",
   "십이월":""
 };
