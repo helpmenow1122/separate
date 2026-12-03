@@ -152,6 +152,15 @@ const SEED_POSTS = [
          replies:[{id:"r400", nick:"S350", text:"헉 정말?", likes:0, time:"4월 8일"}]}] },
   { id:"p41", board:"secret", nick:"S405", text:"노아야 생일 축하해\n#하늘을_가르는_금빛천사", likes:100, time:"4월 5일", comments:[] },
 //질문게시판
+  { id:"p56", board:"qna", nick:"S850", text:"나 오늘 치팅데이임 저메추 plz", likes:0, time:"12월 4일",
+    comments:[
+       {id:"c560", nick:"S241", text:"김치찜 사실은 내가 먹고싶어서 ㅊㅊ", likes:0, time:"12월 4일"},
+       {id:"c561", nick:"S243", text:"양꼬치", likes:0, time:"12월 4일"},
+       {id:"c562", nick:"S954", text:"곱창대창염통", likes:0, time:"12월 4일"},
+       {id:"c563", nick:"S002", text:"떡볶이", likes:0, time:"12월 4일"},
+       {id:"c564", nick:"S026", text:"피ㅣㅅ자", likes:0, time:"12월 4일"},
+       {id:"c565", nick:"S963", text:"이번에 ㅁㄴ에 새로나온 버거 맛있더라", likes:0, time:"12월 4일"},
+       {id:"c566", nick:"S850", text:"고마워 다 먹을게", likes:0, time:"12월 4일"},]},
   { id:"p54", board:"qna", nick:"S847", text:"님들아 부모님 모시고 여행가려는데 패키지가 낫겠지?", likes:0, time:"5월 1일",
     comments:[
        {id:"c540", nick:"S703", text:"무조건", likes:0, time:"5월 1일",
@@ -160,7 +169,7 @@ const SEED_POSTS = [
     comments:[
        {id:"c510", nick:"S685", text:"플러팅", likes:0, time:"4월 29일"},
        {id:"c511", nick:"S745", text:"마케팅", likes:0, time:"4월 29일"},
-       {id:"c512", nick:"S459", text:"미팅, 파이팅", likes:0, time:"4월 29일"},
+       {id:"c512", nick:"S459", text:"미팅, 파이팅, 치팅", likes:0, time:"4월 29일"},
        {id:"c513", nick:"S864", text:"과팅, 소개팅", likes:0, time:"4월 29일"},
        {id:"c514", nick:"S912", text:"팬미팅", likes:0, time:"4월 29일"},
        {id:"c515", nick:"S609", text:"채팅", likes:0, time:"4월 29일"},
@@ -174,7 +183,7 @@ const SEED_POSTS = [
            replies:[{id:"r500", nick:"S582", text:"그 꼬박꼬박이 입학식날에도 해당되는지 몰 랏 어", likes:0, time:"4월 13일"}]}]},
    { id:"p53", board:"qna", nick:"S537", text:"이거 살말?", likes:0, time:"4월 2일", images:["images/p53_1.png","images/p53_2.png"],
     comments:[
-       {id:"c530", nick:"S669", text:"둘 다 별론데", likes:3, time:"4월 2일",
+       {id:"c530", nick:"S669", text:"둘 다 별론디", likes:3, time:"4월 2일",
           replies:[{id:"r530", nick:"S941", text:"222", likes:1, time:"4월 2일"},
                    {id:"r531", nick:"S537", text:"그래? 하 어렵네", likes:0, time:"4월 2일"}]},
        {id:"c531", nick:"S437", text:"와 개 비싸다", likes:0, time:"4월 2일",
@@ -191,11 +200,20 @@ const SEED_POSTS = [
            replies:[{id:"r523", nick:"S489", text:"이랑 라이프 리뷰~", likes:0, time:"4월 1일"}]},
        {id:"c524", nick:"S883", text:"레벨 In & Out", likes:0, time:"4월 1일"},
        {id:"c525", nick:"S130", text:"온앤오프 뷰티풀뷰티풀 노래 좋아!", likes:0, time:"4월 1일"}]},
+  { id:"p55", board:"qna", nick:"S351", text:"ㅎㅇㅈ이랑 결혼하려면 어떻게 해야하나요", likes:1, time:"3월 13일",
+    comments:[
+      {id:"c550", nick:"S124", text:"시댁 식구들 감당 ㄱㄴ??", likes:0, time:"3월 13일",
+         replies:[{id:"r550", nick:"S351", text:"너 내가 그런 각오 없이 어중간한 마음으로 질문했다고 생각해?", likes:2, time:"3월 13일"}]},
+      {id:"c551", nick:"S968", text:"아이구 ㅅㅎㅈ랑 기사났던데... 결혼하려면 성모씨랑 싸워서 이겨야돼 쟌넨....", likes:0, time:"5월 11일"}]},
 //졸업생게시판 글
   { id:"p63", board:"grad", nick:"S724", text:"아싸 연말 보너스 받았다 하라픽 살거야!!!!!!!!!!!", likes:1, time:"어제", comments:[]},
+  { id:"p64", board:"grad", nick:"S484", text:"중간에 바보짓 햇당\n꼬들 1798 5/6 Kordle.Kr 🔥\n\n🟨🟨⬜️⬜️⬜️🟨\n⬜️🟨🟨🟩⬜️⬜️\n🟩🟨⬜️🟩🟩🟩\n⬜️🟩🟩🟩🟩🟩\n🟩🟩🟩🟩🟩🟩\n", likes:1, time:"12월 4일",
+    comments:[
+       {id:"c640", nick:"S714", text:"3번만에 맞춤Vv", likes:0, time:"12월 4일"}]},
   { id:"p62", board:"grad", nick:"S404", text:"로또 당첨", likes:3, time:"11월 29일",
     comments:[
        {id:"c620", nick:"S404", text:"인생여전 당첨", likes:1, time:"11월 29일"}]},
+  { id:"p65", board:"grad", nick:"S416", text:"둥근해 미친것 또떴네", likes:10, time:"6월 1일", comments:[]},
   { id:"p60", board:"grad", nick:"S217", text:"너넨 거래처 사장한테 저렇게 웃어주는거 가능?", likes:0, time:"5월 7일",
     comments:[
       { id:"c600", nick:"S356", text:"내가 이걸 왜 고민해야해", likes:6, time:"5월 7일",
