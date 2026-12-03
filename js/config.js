@@ -49,8 +49,8 @@ const SEED_POSTS = [
       { id:"c121", nick:"S260", text:"액자식 구성의 깜짝카메라", likes:1, time:"5월 7일",
           replies:[{id:"r121", nick:"S454", text:"ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ", likes:0, time:"5월 7일"}]},
       { id:"c122", nick:"S129", text:"개부럽다 쇼핑백에 뭐들었어?", likes:0, time:"5월 7일",
-          replies:[{id:"r122", nick:"S931", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:0, time:"5월 7일",
-                    replies:[{id:"r124", nick:"S794", text:"뭐야 왜 말을 하다말아 ㅁㅊ 말 못하는 뭔가가잇나봄?", likes:0, time:"5월 7일"},
+          replies:[{id:"r122", nick:"S931", text:"PPL한거랑 도담샵에서 파는 굿즈들 그리고... 더보기", likes:2, time:"5월 7일",
+                    replies:[{id:"r124", nick:"S794", text:"뭐야 왜 말을 하다말아 ㅁㅊ 말 못하는 뭔가가잇나봄?", likes:3, time:"5월 7일"},
                              {id:"r125", nick:"S099", text:"헐 설마 새 굿즈?", likes:0, time:"5월 7일"},
                              {id:"r126", nick:"S129", text:"이거면 진짜 ㄱ부럽다", likes:0, time:"5월 7일"}]}]}]},
   { id:"p11", board:"free", nick:"S474", title:"잼컨왔다", text:"https://youtu.be/HpdY2cdljd7a\n한소장님 이상형\n잘 알아들엇습니다.", likes:33, time:"5월 7일",comments:[]},
@@ -64,7 +64,7 @@ const SEED_POSTS = [
                     replies:[{id:"r135", nick:"S678", text:"ㅗ안궁금해", likes:10, time:"4월 15일"}]}]},
       {id:"r136", nick:"S794", text:"음식 사진 잘찍는다", likes:0, time:"4월 15일"}
       ]},
-  { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"동물행동학과에 반려동물 데려오는 강의도 있던데 한유진은 피스 데려오는거임?", likes:3, time:"4월 2일",
+  { id:"p10", board:"free", nick:"S159", title:"뻘하게 궁금한거", text:"반려동물학과에 찐으로 반려동물 데려오는 강의도 있던데 그럼 한유진은 피스 데려올 수 있는거임?", likes:3, time:"4월 2일",
     comments:[
       { id:"c100", nick:"S511", text:"너 N이지", likes:10, time:"4월 2일"},
       { id:"c101", nick:"S008", text:"어지간히 공부하기 싫은 듯", likes:11, time:"4월 2일"}]},
@@ -240,7 +240,7 @@ const HOT_EXCLUDE = ["p41", "p42"];
 // 글 본문 속 글자를 누르면 유튜브 영상으로 이동
 //  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
 const POST_LINKS = {  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ]};
-
+const POST_LINKS = {  p64: [ { text:"Kordle.Kr", url:{"https://Kordle.Kr"}} ]};
 
 // ===== 헌톡 설정 =====
 const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
