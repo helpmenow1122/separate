@@ -240,7 +240,6 @@ const HOT_EXCLUDE = ["p41", "p42"];
 // 글 본문 속 글자를 누르면 유튜브 영상으로 이동
 //  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
 const POST_LINKS = {  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ]};
-const POST_LINKS = {  p64: [ { text:"Kordle.Kr", url:"https://Kordle.Kr"} ]};
 
 // ===== 헌톡 설정 =====
 const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
@@ -320,7 +319,7 @@ const SMS = [
   { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
   { id:"s2", name:"택배", msgs:[{ from:"them", text:"고객님의 상품이 배송 완료되었습니다.", time:"오전 9:30" }] },
   { id:"s3", name:"엄마", msgs:[{ from:"them", text:"와이파이 안 터져서 문자줘용", time:"오후 2:10" }] },
-  { id:"s4", name:"위급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }]}
+  { id:"s4", name:"긴급 재난 문자", msgs:[{ from:"them", text:"S급 던전 발생", time:"오후 2:10" }]}
 ];
 
 
