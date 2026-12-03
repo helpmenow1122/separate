@@ -278,12 +278,12 @@ const CHANNEL_AVATARS = {
 };
 
 
-// 인스타그램 게시물: img에 사진 경로(예: "images/a.jpg")를 넣으면 사진이 표시
+// 인스타그램 게시물
 const INSTA = [
-  { id:"i1", user:"Dodam_official", bg:"linear-gradient(135deg,#232526,#414345)", img:"",
-    caption:"6월 신상 굿즈 소개 여름 휴가.Ver", likes:12000, time:"6개월 전", comments:[{user:"minji_0", text:"이거 못가지면 저 죽어요"}] },
-  { id:"i2", user:"doyun_lee", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"",
-    caption:"헌터증 발급!", likes:42, time:"어제", comments:[] }
+  { id:"i1", user:"Dodam_official", img:"images/goods.png",
+    caption:"6월 신상 굿즈(여름 휴가.Ver)를 소개합니다!", likes:25000, time:"6개월 전", comments:[{user:"that_is_mine", text:"이거 못가지면 저 죽어요"}] },
+  { id:"i2", user:"some_one", img:"images/newHunter.png",
+    caption:"헌터증 발급!", likes:42, time:"어제", comments:[{user:"C_Class_Hunter", text:"ㅊㅋㅊㅋ"}] }
 ];
 
 
