@@ -14,8 +14,9 @@ addViews(`
 
 /* ---- 메시지(문자) ---- */
 let curSms=null;
+const HIDDEN_THREADS=new Set();   // 목록에서 숨길 대화 id (재난문자는 팝업이 뜬 뒤에 나타남: js/alert.js)
 function renderSmsList(){
-  $("slbody").innerHTML=S.sms.map(c=>{ const l=c.msgs[c.msgs.length-1]||{text:"",time:""};
+  $("slbody").innerHTML=S.sms.filter(c=>!HIDDEN_THREADS.has(c.id)).map(c=>{ const l=c.msgs[c.msgs.length-1]||{text:"",time:""};
     return `<div class="ppl" onclick="openSms('${c.id}')"><div class="av">${AV}</div><div><div class="n">${esc(c.name)}</div><div class="s">${esc(l.text)}</div></div><div class="e">${esc(l.time)}</div></div>`; }).join("");
 }
 function openSms(id){ curSms=S.sms.find(c=>c.id===id); $("stname").textContent=curSms.name; show("smst"); renderSmsMsgs(); }

@@ -3,7 +3,7 @@
   const home=$("home"), track=$("pages"), dock=home.querySelector(".dock"), screen=$("screen");
   const N=3, MAIN=0;                 // 페이지 3장, 처음 페이지(0)가 메인 홈
   const LONG_MS=420, MAX_DOCK=5, LAYOUT_KEY="galaxy-home-layout-v1";
-  const LABELS={ phone:"전화", smsl:"메시지", web:"인터넷" };      // 독 아이콘은 이름표가 없어서 여기서 보충
+  const LABELS={ phone:"전화", contacts:"연락처", smsl:"메시지", web:"인터넷" };      // 독 아이콘은 이름표가 없어서 여기서 보충
   let page=MAIN, dx=0, st=null, suppress=false, drawerOpen=false;
   const HOME_ICO=on=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="${on?'#222':'#9a9a9a'}"><path d="M12 3l9 8v10h-6v-6H9v6H3V11z"/></svg>`;
 
@@ -55,7 +55,7 @@
     { label:"Play 스토어", icon:SV('<rect width="64" height="64" fill="#fff"/><path d="M18 14l20 18-20 18z" fill="#00a0ff"/><path d="M18 14l28 16-8 2z" fill="#00e676"/><path d="M18 50l28-16-8-2z" fill="#ff3d57"/><path d="M46 30l6 2-6 2-8-2z" fill="#ffd600"/>') },
     { label:"설정",       icon:SV('<rect width="64" height="64" fill="#6b7280"/><g transform="translate(32 32)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle r="7"/><path d="M0-12v-5M0 12v5M-12 0h-5M12 0h5M8.5-8.5l3.5-3.5M-8.5 8.5l-3.5 3.5M8.5 8.5l3.5 3.5M-8.5-8.5l-3.5-3.5"/></g>') }
   ];
-  const DR_ORDER=["phone","smsl","web","boards","talk","insta","gallery","yt","ridi"];   // 전체 앱 화면에서 기존 앱이 나오는 순서
+  const DR_ORDER=["phone","contacts","smsl","web","boards","talk","insta","gallery","yt","ridi"];   // 전체 앱 화면에서 기존 앱이 나오는 순서
   const items=[
     ...DR_ORDER.filter(id=>reg[id]).map(id=>({ label:reg[id].querySelector(".lb").textContent, icon:reg[id].querySelector(".ico").innerHTML, act:()=>reg[id].click() })),
     ...EXTRA.map(a=>({ label:a.label, icon:a.icon, act:()=>toast("접근할 수 없습니다") }))
