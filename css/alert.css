@@ -1,10 +1,10 @@
 /* 위급 재난 문자 팝업 (화면 정가운데, 어두운 대화상자) */
 .alertbg{position:absolute;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .alertbg.on{display:flex}
-.alertpop{width:86%;max-width:340px;background:#3a3a3c;color:#fff;border-radius:26px;padding:22px 22px 12px;box-shadow:0 14px 44px rgba(0,0,0,.55);cursor:pointer;animation:alertIn .22s ease-out}
+.alertpop{width:86%;max-width:340px;background:#fff;color:#111;border-radius:26px;padding:22px 22px 12px;box-shadow:0 14px 44px rgba(0,0,0,.55);cursor:pointer;animation:alertIn .22s ease-out}
 .alertpop .ah{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:16px}
 .alertpop .ah b{font-weight:500}
-.alertpop .ab{font-size:15.5px;line-height:1.6;color:#f3f3f3;word-break:keep-all}
-.alertpop .lk{color:#7db7ff}
-.alertpop .ok{text-align:center;margin-top:18px;padding:8px 0;font-size:16px;color:#fff}
+.alertpop .ab{font-size:15.5px;line-height:1.6;color:#222;word-break:keep-all}
+.alertpop .lk{color:#1a6fe0}
+.alertpop .ok{text-align:center;margin-top:18px;padding:8px 0;font-size:16px;color:#111}
 @keyframes alertIn{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
