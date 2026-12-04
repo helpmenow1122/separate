@@ -1,13 +1,12 @@
-/* 인스타그램 */
 addViews(`
-<!-- 인스타그램 -->
+
 <section class="view" id="insta" style="top:34px;background:#fff">
   <div class="hdr"><span class="igh">Instagram</span><button onclick="toast('DM은 사용할 수 없습니다')">${ic('send',22)}</button></div>
   <div class="body" id="igbody"></div>
 </section>
 `);
 
-/* ---- 인스타그램 ---- */
+
 function renderInsta(){
   let h='<div class="stories">'+INSTA.map(p=>`<div class="story"><div class="rg"><div>${AV}</div></div>${esc(p.user.slice(0,9))}</div>`).join("")+'</div>';
   h+=INSTA.map(p=>{ const on=S.liked[p.id]; return `<div class="igp">
@@ -20,6 +19,6 @@ function renderInsta(){
 function igLike(id){ if(S.liked[id]) delete S.liked[id]; else S.liked[id]=1; save(); const b=$("igbody"),y=b.scrollTop; renderInsta(); b.scrollTop=y; }
 
 
-/* ---- 화면 등록 ---- */
+
 BACK.insta = "home";
 ON_OPEN.insta = renderInsta;
