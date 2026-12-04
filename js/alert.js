@@ -10,7 +10,6 @@
   const cand=S.sms.filter(c=>c.id===D.threadId||isAlertThread(c));
   let thread=cand.find(c=>c.id!=="disaster")||cand[0];
   if(cand.length>1){ S.sms=S.sms.filter(c=>c===thread||!cand.includes(c)); save(); }
-  if(thread) HIDDEN_THREADS.add(thread.id);                 // 팝업이 뜨기 전에는 목록에서 숨김
 
   const URL_RE=/(https?:\/\/[^\s]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:kr|com|net|org)\b[^\s]*)/gi;   // 주소는 파란색으로
 
@@ -26,7 +25,6 @@
     if(same){ same.time=tm(); delete same.date; thread.msgs.push(thread.msgs.splice(thread.msgs.indexOf(same),1)[0]); }   // 같은 문구가 이미 있으면 도착 시각을 지금으로
     else if(D.appendMessage!==false||!thread.msgs.length) thread.msgs.push({ from:"them", text, time:tm() });             // 이전 재난문자 아래에 이번 문자(오늘, 현재 시각)를 추가
     thread.unread=(thread.unread||0)+1;
-    save(); HIDDEN_THREADS.delete(thread.id);                          // 이제부터 메시지 목록에 보임
     pop.innerHTML=`<div class="ah">${warnIcon(26)}<b>${esc(D.popupTitle||"긴급 재난 문자")}</b></div><div class="ab">${esc(text).replace(URL_RE,'<span class="lk">$1</span>')}</div><div class="ok">확인 (1/${D.total||1})</div>`;
     bg.classList.add("on");
     try{ if(D.vibrate&&typeof navigator!=="undefined"&&navigator.vibrate) navigator.vibrate([400,150,400,150,400]); }catch(e){}
