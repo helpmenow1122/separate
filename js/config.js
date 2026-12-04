@@ -261,10 +261,10 @@ const CHATS = [
 // 유튜브 영상 목록
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
 const YOUTUBE = [
-  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], bg:"linear-gradient(135deg,#667eea,#764ba2)", img:"", video:"",
-    duration:"30:27", views:"조회수 285만회", time:"6개월 전", likes:12000, desc:"영상 설명을 여기에 적으세요." },
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], img:"", video:"",
+    duration:"30:27", views:"조회수 385만회", time:"6개월 전", likes:12000, desc:"#헌터예능 #도담 #포케\n본 영상은 '진짜 포케'의 유료 광고를 포합하고 있습니다.\nhttps://unreal/salad\n아무튼 헌터\nInstagram: @anyway_hunter\n\n도담 기승수 사육소\nInstagram: @Dodam_official"},
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
-    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"본 캠페인은~." },
+    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"#대한민국 본 캠페인은~." },
   { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }
 ];
@@ -273,7 +273,7 @@ const YOUTUBE = [
 const CHANNEL_AVATARS = {
   "아무튼 헌터": "images/you_hunter.png",
   "도담 기승수 사육소": "images/dodam.png",
-  "대한민국 각성자 관리실": "",
+  "대한민국 각성자 관리실": "imgaes/korea.jpg",
   "십이월":""
 };
 
