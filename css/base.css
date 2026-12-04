@@ -1,4 +1,4 @@
-/* 공통: 폰 프레임, 상태바, 내비게이션 바, 홈 화면, 공용 부품 */
+/* 폰 프레임, 상태바, 내비게이션 바, 홈 화면, 기타 공용*/
 :root{--bg:#0b0b0f;--yellow:#fee500;--blue:#3b6cff}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
