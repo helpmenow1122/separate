@@ -261,15 +261,15 @@ const CHATS = [
 // 유튜브 영상 목록
 //  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
 const YOUTUBE = [
-  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], img:"", video:"",
+  { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], img:"images/fanmeeting.png", video:"",
     duration:"30:27", views:"조회수 385만회", time:"6개월 전", likes:12000, desc:"#헌터예능 #도담 #포케\n본 영상은 '진짜 포케'의 유료 광고를 포합하고 있습니다.\nhttps://unreal/salad\n아무튼 헌터\nInstagram: @anyway_hunter\n\n도담 기승수 사육소\nInstagram: @Dodam_official"},
-  { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", bg:"linear-gradient(135deg,#f6d365,#fda085)", img:"", video:"",
-    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"#대한민국 본 캠페인은~." },
+  { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", img:"images/korea_wait.png", video:"",
+    duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"#대한민국 #각성자관리실 #헌터 본 캠페인은 헌터 협회와 함께합니다." },
   { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
     duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }
 ];
 
-// [유튜브] 채널 프로필 사진 (비우면 기본 사람 아이콘, 채널 이름은 YOUTUBE의 channel/collab과 똑같이)
+// 유튜브 채널 프로필 사진
 const CHANNEL_AVATARS = {
   "아무튼 헌터": "images/you_hunter.png",
   "도담 기승수 사육소": "images/dodam.png",
