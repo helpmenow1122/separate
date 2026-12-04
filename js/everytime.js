@@ -52,10 +52,13 @@ const imgList=p=>Array.isArray(p.images)?p.images:(p.images?[p.images]:[]);
 function linkify(p){
   let h=esc(p.text);
   ((typeof POST_LINKS!=="undefined"&&POST_LINKS[p.id])||[]).forEach(l=>{
-    const t=esc(l.text); h=h.split(t).join(`<a class="lnk" onclick="openVideoFrom('${l.video}')">${t}</a>`);
+    const re=new RegExp(esc(l.text).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");         // 대소문자 상관없이 찾음
+    const act=l.url?`openExt(this.dataset.url)`:`openVideoFrom('${l.video}')`;
+    h=h.replace(re,m=>`<a class="lnk" data-url="${esc(l.url||"")}" onclick="${act}">${m}</a>`);
   });
   return h;
 }
+function openExt(u){ if(u) window.open(u,"_blank","noopener"); }      // 실제 웹사이트 열기 (POST_LINKS의 url)
 function openVideoFrom(id){
   if(!YOUTUBE.find(v=>v.id===id)){ toast("영상을 찾을 수 없습니다"); return; }
   openVideo(id); BACK.ytw="detail";          // 영상에서 뒤로가기 하면 이 글로 돌아옴

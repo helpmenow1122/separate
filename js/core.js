@@ -5,6 +5,11 @@ I.trash = '<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>';
 I.users = '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.8-5.6 6.5-5.6s6.5 2 6.5 5.6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.6c3 .1 5 1.8 5 4.9"/>';
 I.lock = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>';
 I.warn = '<path d="M12 3.5l10 17.5H2z"/><path d="M12 10v5M12 18v.5"/>';
+I.camera = '<path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/>';
+I.wave = '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>';
+I.smile = '<circle cx="12" cy="12" r="9"/><path d="M8.5 14c1 1.5 2.2 2.2 3.5 2.2s2.5-.7 3.5-2.2M9 9.6v.4M15 9.6v.4"/>';
+I.bellx = '<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0M3 3l18 18"/>';
+I.chatplus = '<path d="M20 12a8 8 0 0 1-11.5 7.2L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M15.5 12h-7M12 8.5v7"/>';
 const ic = (n,s=20,f=false)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
 // 프로필 기본 아이콘: 머리 + 어깨 실루엣. 어깨가 원 밖으로 나가게 그려서, 둥근 테두리에 깔끔하게 잘려 보입니다
 const AV = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9.3" r="4.4"/><path d="M2 25c0-6.3 4.4-9.4 10-9.4s10 3.1 10 9.4z"/></svg>';
@@ -13,6 +18,23 @@ let S;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
 if (!S) S = { posts: JSON.parse(JSON.stringify(SEED_POSTS)), chats: JSON.parse(JSON.stringify(CHATS)), liked:{}, myNick:{}, sms: JSON.parse(JSON.stringify(SMS)) };
 S.posts.forEach(p=>{ if(!p.comments) p.comments=[]; });   // comments를 빠뜨린 글이 있어도 오류가 나지 않게
+if(!S.smsRead) S.smsRead={};
+
+/* config.js의 SMS(메시지 앱 대화)도 접속할 때마다 설정값으로 다시 맞춥니다.
+   - 대화/문자 내용, 날짜, 읽지 않은 수 등을 config.js에서 고치면 이미 접속해 본 브라우저에서도 바로 반영됩니다.
+   - 방문자가 직접 보낸 문자(user:true)와, 재난문자 팝업이 만든 대화(dyn:true)는 그대로 유지됩니다. */
+(function syncSeedSms(){
+  const saved={}; S.sms.forEach(c=>saved[c.id]=c);
+  const cfgIds=new Set(SMS.map(c=>c.id));
+  const out=SMS.map(sc=>{
+    const c=JSON.parse(JSON.stringify(sc)), old=saved[sc.id];
+    c.msgs=(c.msgs||[]).concat(old?(old.msgs||[]).filter(m=>m.user):[]);
+    if(S.smsRead[sc.id]) c.unread=0;                   // 방문자가 이미 열어 본 대화는 읽음 상태 유지
+    return c;
+  });
+  S.sms.forEach(c=>{ if(!cfgIds.has(c.id)&&c.dyn) out.unshift(c); });
+  S.sms=out;
+})();
 
 /* config.js의 에브리타임 초기 글/댓글/대댓글은 접속할 때마다 설정값으로 다시 맞춥니다.
    - 설정을 고치면(내용, 공감 수, 사진, 시간, 글/댓글 추가·삭제) 이미 접속해 본 브라우저에서도 바로 반영됩니다.

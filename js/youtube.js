@@ -40,6 +40,11 @@ function openVideo(id){
     : `<div class="thumb" style="${pic(curVid)}"><div class="play" onclick="toast('동영상을 재생할 수 없습니다')">${ic('play',24,true)}</div></div>`;
   show("ytw"); renderYtw();
 }
+/* 채널 이름(공동작업자 포함)이 한 줄에 들어가도록 글씨 크기를 화면에 맞춰 줄임 (최소 9.5px) */
+function fitOneLine(el){
+  if(!el) return; let f=13; el.style.fontSize=f+"px";
+  while(el.scrollWidth>el.clientWidth&&f>9.5){ f-=0.5; el.style.fontSize=f+"px"; }
+}
 function renderYtw(){
   const v=curVid, on=S.liked[v.id], sub=S.liked["sub:"+v.channel];
   $("ytwbody").innerHTML=`<div class="ywt">${esc(v.title)}</div><div class="ywm">${esc(v.views)} · ${esc(v.time)}</div>
@@ -47,6 +52,7 @@ function renderYtw(){
    <button class="sbtn ${sub?'on':''}" onclick="ytSub()">${sub?'구독중':'구독'}</button></div>
    <div style="padding:0 14px 8px"><button class="lk ${on?'on':''}" style="font-size:15px;background:#f2f2f2;border-radius:18px;padding:8px 14px" onclick="ytLike()">${ic('thumb',18,on)} ${fmtCount(v.likes+(on?1:0))}</button></div>
    <div class="ywd">${esc(v.desc)}</div>`;
+  fitOneLine(document.querySelector("#ytwbody .ych b"));
 }
 function ytLike(){ const k=curVid.id; if(S.liked[k]) delete S.liked[k]; else S.liked[k]=1; save(); renderYtw(); }
 function ytSub(){ const k="sub:"+curVid.channel; if(S.liked[k]) delete S.liked[k]; else S.liked[k]=1; save(); renderYtw(); }
