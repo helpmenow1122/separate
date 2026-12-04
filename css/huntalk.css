@@ -1,4 +1,4 @@
-/* 카카오톡 (친구/채팅 목록, 채팅방). messages.css가 이 파일의 채팅 스타일을 덮어써서 사용합니다 */
+/* 카카오톡 */
 #talk{background:#fff}
 .ppl{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer}
 .ppl .n{font-size:15px;font-weight:600}
