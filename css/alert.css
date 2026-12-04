@@ -1,4 +1,4 @@
-/* 위급 재난 문자 팝업 (화면 정가운데, 어두운 대화상자) */
+/* 긴급 재난 문자 팝업 */
 .alertbg{position:absolute;inset:0;z-index:150;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .alertbg.on{display:flex}
 .alertpop{width:86%;max-width:340px;background:#fff;color:#111;border-radius:26px;padding:22px 22px 12px;box-shadow:0 14px 44px rgba(0,0,0,.55);cursor:pointer;animation:alertIn .22s ease-out}
