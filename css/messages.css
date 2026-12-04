@@ -12,7 +12,7 @@
 .sm-av{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#e3e3e6;color:#fff;flex:none}
 .sm-av svg{width:62%;height:62%;display:block;color:#a9a9ad}
 .sm-av.ini{background:#93a8ee;color:#f5f8ff;font-weight:500}
-.sm-av.alert{background:#e53935}.sm-av.alert svg{width:50%;height:50%;color:#fff}
+.sm-av.alert{background:#ececef}.sm-av.alert svg{width:60%;height:60%}
 .sm-dot{position:absolute;right:-2px;bottom:-1px;width:15px;height:15px;border-radius:50%;background:#2f7cf6;border:2.5px solid #fafafc;box-sizing:border-box}
 .sm-bd{flex:1;min-width:0;padding:12px 18px 12px 0;border-bottom:1px solid #e4e4e8}
 .sm-row:last-child .sm-bd{border-bottom:0}
@@ -35,9 +35,12 @@
 .sm-m{display:flex;align-items:flex-end;gap:8px;margin-top:5px}
 .sm-m.first{margin-top:13px}
 .sm-m.me{flex-direction:row-reverse}
-.sm-b{max-width:76%;padding:10px 16px;border-radius:22px;background:#f0f0f3;color:#111;font-size:15.5px;line-height:1.4;white-space:pre-wrap;word-break:break-all}
-.sm-m.me .sm-b{background:#2b6af0;color:#fff}
+.sm-b{max-width:76%;padding:9px 15px;border-radius:21px;background:#f0f0f3;color:#111;font-size:14px;line-height:1.4;white-space:pre-wrap;word-break:break-all}
+.sm-m.me .sm-b{background:#05a58d;color:#fff}
 .sm-t{flex:none;font-size:11.5px;color:#76767b;padding-bottom:2px}
 .sm-in{flex:none;align-items:center;gap:13px;padding:8px 14px 12px;background:#fafafc}
 .sm-pill{flex:1;min-width:0;display:flex;align-items:center;height:44px;padding:0 12px 0 16px;border-radius:24px;background:#f0f0f3}
-.sm-pill input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#111}
+.sm-pill input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:#111}
+.sm-b.img{padding:0;background:transparent!important;border-radius:18px;overflow:hidden;max-width:62%}
+.sm-b.img img{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:18px}
+.sm-pi{display:inline-flex;vertical-align:-3px;margin-right:2px;color:#85858a}
