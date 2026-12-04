@@ -55,9 +55,14 @@
     { label:"Play 스토어", icon:SV('<rect width="64" height="64" fill="#fff"/><path d="M18 14l20 18-20 18z" fill="#00a0ff"/><path d="M18 14l28 16-8 2z" fill="#00e676"/><path d="M18 50l28-16-8-2z" fill="#ff3d57"/><path d="M46 30l6 2-6 2-8-2z" fill="#ffd600"/>') },
     { label:"설정",       icon:SV('<rect width="64" height="64" fill="#6b7280"/><g transform="translate(32 32)" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle r="7"/><path d="M0-12v-5M0 12v5M-12 0h-5M12 0h5M8.5-8.5l3.5-3.5M-8.5 8.5l-3.5 3.5M8.5 8.5l3.5 3.5M-8.5-8.5l-3.5-3.5"/></g>') }
   ];
+  const LOCKED={   // 홈 화면에서는 지웠지만 전체 앱에는 남겨 두고, 누르면 "접근할 수 없습니다"가 뜨는 앱 (다시 쓰려면 index.html에 앱 줄을 되돌리세요)
+    talk:{ label:"카카오톡", icon:'<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#fee500"/><ellipse cx="32" cy="29" rx="21" ry="17" fill="#3a1d1d"/><path d="M20 42l-4 10 12-7z" fill="#3a1d1d"/><text x="32" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="#fee500" font-family="Noto Sans KR,sans-serif">TALK</text></svg>' }
+  };
   const DR_ORDER=["phone","contacts","smsl","web","boards","talk","insta","gallery","yt","ridi"];   // 전체 앱 화면에서 기존 앱이 나오는 순서
   const items=[
-    ...DR_ORDER.filter(id=>reg[id]).map(id=>({ label:reg[id].querySelector(".lb").textContent, icon:reg[id].querySelector(".ico").innerHTML, act:()=>reg[id].click() })),
+    ...DR_ORDER.filter(id=>reg[id]||LOCKED[id]).map(id=>reg[id]
+        ? { label:reg[id].querySelector(".lb").textContent, icon:reg[id].querySelector(".ico").innerHTML, act:()=>reg[id].click() }
+        : { label:LOCKED[id].label, icon:LOCKED[id].icon, act:()=>toast("접근할 수 없습니다") }),
     ...EXTRA.map(a=>({ label:a.label, icon:a.icon, act:()=>toast("접근할 수 없습니다") }))
   ];
   home.insertAdjacentHTML("beforeend",`<div class="adr" id="appdrawer" style="transform:translateY(100%)"><div class="adr-search">${ic('search',18)}<span>검색</span></div><div class="adr-grid">${items.map((it,i)=>`<div class="app" data-adr="${i}"><div class="ico">${it.icon}</div><span class="lb">${esc(it.label)}</span></div>`).join("")}</div></div>`);

@@ -134,3 +134,6 @@ const imgSrc=u=>{
   try{ u=encodeURI(decodeURI(u)); }catch(e){}
   return u.replace(/'/g,"%27");
 };
+
+/* 긴급 재난 문자 아이콘 (팝업 제목과 메시지 앱의 재난문자 프로필에 똑같이 사용) */
+const warnIcon=(sz)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}"><path d="M12 3L22 20.5H2z" fill="#ff4b4b" stroke="#ff4b4b" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.6v5.2M12 17.4v.3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`;

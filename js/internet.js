@@ -19,12 +19,6 @@ const CAFE_DEFAULT = {
   navActive:   0,                                  // 선택된 메뉴 번호 (0=첫 번째, 1=두 번째 ...)
   welcomeTitle:"처음 오셨나요?",
   welcomeText: "헌터 등록증 인증 후 모집글 작성이 가능합니다. 실명이나 개인 연락처는 댓글에 남기지 마세요.",
-  hotTitle:    "지금 많이 보는 글",
-  hot: [
-    "C급 군집형 3인 진입은 하지 마세요",
-    "영종도 A급 장기팟 인원 충원",
-    "승인 문자 늦게 오는 분?"
-  ],
   shortcutTitle: "팀 모집 바로가기",
   shortcuts: [ { name:"팀원 구하기", count:86 }, { name:"팀 찾는 헌터", count:34 }, { name:"장기 고정팀 게시판", count:17 } ],
   boardTitle:  "전체글보기",
@@ -68,7 +62,6 @@ function renderWeb(){
       <main class="board">
         <section class="welcome-box"><div><strong>${esc(C.welcomeTitle)}</strong><p>${esc(C.welcomeText)}</p></div></section>
         <section class="quick-panels">
-          ${(C.hot&&C.hot.length)?`<div><h2>${esc(C.hotTitle)}</h2><ol>${C.hot.map((t,i)=>`<li><span>${i+1}</span><a>${esc(t)}</a></li>`).join("")}</ol></div>`:''}
           <div><h2>${esc(C.shortcutTitle)}</h2><ul class="shortcut-list">${(C.shortcuts||[]).map(s=>`<li><a>${esc(s.name)}</a><span>${esc(s.count)}</span></li>`).join("")}</ul></div>
         </section>
         <section class="board-section">

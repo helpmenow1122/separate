@@ -11,9 +11,10 @@ addViews(`
 <section class="view" id="smst" style="top:34px;background:#fafafc">
   <div class="sm-th"><button class="sm-back" onclick="show('smsl');renderSmsList()">${ic('back',24)}</button><div id="stav"></div><span id="stname"></span><span class="sm-dn">${ic('down',18)}</span><span class="sm-ic more" onclick="${NA}">${ic('more',24)}</span></div>
   <div class="sm-msgs" id="stmsgs"></div>
-  <div class="sm-in" id="stin"><span class="sm-ic">${ic('image',27)}</span><span class="sm-ic">${ic('camera',27)}</span><span class="sm-ic">${ic('plus',27)}</span>
+  <div class="sm-in" id="stin"><span class="sm-ic" onclick="$('smfile').click()">${ic('image',27)}</span><span class="sm-ic" onclick="$('smcam').click()">${ic('camera',27)}</span><span class="sm-ic">${ic('plus',27)}</span>
     <div class="sm-pill"><input id="sin" autocomplete="off" oninput="smIn()" onkeydown="if(event.key==='Enter')sendSms()"><span class="sm-ic">${ic('smile',23)}</span></div>
-    <span class="sm-ic" id="smsend" onclick="sendSms()">${ic('wave',27)}</span></div>
+    <span class="sm-ic" id="smsend" onclick="sendSms()">${ic('wave',27)}</span>
+    <input type="file" id="smfile" accept="image/*" multiple hidden onchange="sendImg(this)"><input type="file" id="smcam" accept="image/*" capture="environment" hidden onchange="sendImg(this)"></div>
 </section>
 `);
 
@@ -29,7 +30,7 @@ const listDate=c=>{ const l=(c.msgs||[])[(c.msgs||[]).length-1]||{}; return l.da
 function smAvatar(c,size){
   const a=c.avatar, st=`width:${size}px;height:${size}px`;
   if(a&&a!=="person"&&a!=="initial") return `<div class="sm-av" style="${st};background:#fff url('${imgSrc(a)}') center/cover"></div>`;
-  if(!a&&isAlertThread(c)) return `<div class="sm-av alert" style="${st}">${ic('warn',size*0.5,true)}</div>`;
+  if(!a&&isAlertThread(c)) return `<div class="sm-av alert" style="${st}">${warnIcon(size*0.6)}</div>`;
   const name=String(c.name||"?");
   if(a==="initial"||(!a&&!/^[\d+*#]/.test(name))) return `<div class="sm-av ini" style="${st};font-size:${size*0.42}px">${esc(name[0])}</div>`;
   return `<div class="sm-av" style="${st}">${AV}</div>`;
@@ -40,7 +41,7 @@ function renderSmsList(){
     const l=(c.msgs||[])[(c.msgs||[]).length-1]||{text:""}, un=c.unread>0&&!S.smsRead[c.id]?c.unread:0;
     return `<div class="sm-row" onclick="openSms('${c.id}')"><div class="sm-avw">${smAvatar(c,50)}${c.badge?'<i class="sm-dot"></i>':''}</div>
       <div class="sm-bd"><div class="sm-l1"><b>${esc(c.name)}</b><span class="sm-dt">${esc(listDate(c))}</span></div>
-        <div class="sm-l2"><div class="sm-pv">${esc(l.text)}</div><span class="sm-st">${c.muted?ic('bellx',17):''}${un?`<i class="sm-un">${un}</i>`:''}</span></div></div></div>`; }).join("");
+        <div class="sm-l2"><div class="sm-pv">${l.img&&!l.text?`<span class="sm-pi">${ic('image',15)}</span> 이미지`:esc(l.text)}</div><span class="sm-st">${c.muted?ic('bellx',17):''}${un?`<i class="sm-un">${un}</i>`:''}</span></div></div></div>`; }).join("");
 }
 function openSms(id){
   curSms=S.sms.find(c=>c.id===id); curSms.unread=0; S.smsRead[id]=true; save();
@@ -55,9 +56,27 @@ function renderSmsMsgs(){
     if(d!==lastDate){ h+=`<div class="sm-day">${esc(d)}</div>`; lastDate=d; }
     const nx=ms[i+1], same=nx&&nx.from===m.from&&(nx.date||"오늘")===d&&nx.time===m.time;   // 같은 시각 연속 문자는 마지막에만 시간 표시
     const pv=ms[i-1], first=!pv||pv.from!==m.from||(pv.date||"오늘")!==d;
-    h+=`<div class="sm-m ${m.from==="me"?'me':''} ${first?'first':''}"><div class="sm-b">${esc(m.text)}</div>${same?'':`<span class="sm-t">${esc(m.time||"")}</span>`}</div>`;
+    const t=same?'':`<span class="sm-t">${esc(m.time||"")}</span>`, cls=`sm-m ${m.from==="me"?'me':''} ${first?'first':''}`;
+    if(m.img){   // 이미지 문자 (받은 이미지: config의 img 경로 / 보낸 이미지: 방문자가 고른 사진). 글자가 같이 있으면 이미지 아래에 글자 말풍선
+      h+=`<div class="${cls}"><div class="sm-b img"><img src="${imgSrc(m.img)}" alt="" onload="smBottom()" onerror="imgFail(this);smBottom()"></div>${m.text?'':t}</div>`;
+      if(m.text) h+=`<div class="sm-m ${m.from==="me"?'me':''}"><div class="sm-b">${esc(m.text)}</div>${t}</div>`;
+    } else h+=`<div class="${cls}"><div class="sm-b">${esc(m.text)}</div>${t}</div>`;
   });
   const b=$("stmsgs"); b.innerHTML=h; b.scrollTop=b.scrollHeight;
+}
+function smBottom(){ const b=$("stmsgs"); b.scrollTop=b.scrollHeight; }
+/* 이미지 보내기: 고른 사진을 줄여서(최대 800px) 내가 보낸 문자로 추가. 대화방을 닫았다 열어도 유지됨 */
+function sendImg(inp){
+  if(!curSms||isReadOnly(curSms)){ inp.value=""; return; }
+  [...inp.files].slice(0,5).forEach(f=>{
+    const r=new FileReader();
+    r.onload=()=>{ const im=new Image(); im.onload=()=>{
+      const sc=Math.min(1,800/Math.max(im.width,im.height)), c=document.createElement("canvas");
+      c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      curSms.msgs.push({ from:"me", img:c.toDataURL("image/jpeg",.7), time:tm(), user:true }); save(); renderSmsMsgs(); }; im.src=r.result; };
+    r.readAsDataURL(f);
+  });
+  inp.value="";
 }
 function smIn(){ $("smsend").innerHTML=ic($("sin").value.trim()?'send':'wave',27); }    // 글자를 쓰면 음성 아이콘이 전송 아이콘으로
 function sendSms(){
