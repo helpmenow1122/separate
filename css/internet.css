@@ -77,5 +77,3 @@
 #web .cafe footer strong{color:#555}
 #web .cafe footer a{color:#888}
 #web .cafe footer p{margin-top:9px}
-#web .cafe .quick-panels > div:first-child {display: none;}
-#web .cafe .quick-panels > div + div {border-top: 0;}
