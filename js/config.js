@@ -326,8 +326,8 @@ const GALLERY = [
 //                  avatar:"person"(기본 사람 아이콘) | "initial"(이름 첫 글자) | "images/로고.png"(사진)
 //                  readOnly:true(답장 입력칸 없음. 이름에 "재난"이 들어간 대화는 자동으로 입력칸이 없음)
 const SMS = [
-  { id:"s3", name:"엄마", msgs:[{ from:"them", text:"닭강정 사와", date:"12월 4일", time:"오후 4:10" },
-                                { from:"me", text:"넹", date:"12월 4일", time:"오후 4:10" }] },
+  { id:"s3", name:"엄마", msgs:[{ from:"them", text:"닭강정 사와", date:"12월 4일 금요일", time:"오후 4:10" },
+                                { from:"me", text:"넹", date:"12월 4일 금요일", time:"오후 4:10" }] },
   { id:"s2", name:"010-0830-0207", msgs:[{ from:"them", text:"[Web발신][CJ대한통운_배송출발]\n\n반갑습니다, 고객님.\n고객님의 소중한 상품이 배송 예정입니다.\n\n· 보내는분 : 도담 기승수 사육소\n· 상품명 : 피스 피규어 (도담 카페Ver.)\n· 배송예정시간 : 17-19시\n\n※ 위탁장소 선택, 실시간 배송정보\nhttps://dxsmapp.cjlogistics.com/mmspush/trust.do?empnum=NzM3MTY0&trspbillnum=NTEyMzEwMzY2Njkz\n\n※ 무인락커 사용안내\nhttps://www.cjlogistics.com/ko/newsroom/latest/LT_00000028\n\n일요일에도 신속하게!!\n언제든,어디서든,무엇이든 확인할 건 오네(O-NE)!", date:"12월 1일 화요일", time:"오후 1:58" },
                                          { from:"them", img:"images/deliver.jpg", text:"[Web발신][CJ대한통운_배송완료]\n\n일요일에도 신속하게!!\n모두를 위한 매일매일 배송\nCJ대한통운 매일오네(O-NE)\n\n고객님의 상품이 배송 완료되었습니다.\nㆍ보내는분 : 도담 기승수 사육소\nㆍ상품명 : 피스 피규어 (도담 카페Ver.)\nㆍ인수자(위탁장소) : 김헌터\nㆍ운송장번호 : 201612051000\n\n언제든,어디서든,무엇이든 확인할 건 오네(O-NE)! \n\n※ CJ대한통운 고객센터 : 1588-1255", date:"12월 1일 화요일", time:"오후 5:49" }] },
   { id:"s4", name:"010-1234-5678", msgs:[{ from:"them", text:"김헌터님 우체국택배입니다 택배 킹갓제너럴 101동101호 문앞에 놓았습니다", date:"1월 29일 목요일", time:"오전 10:49" },
