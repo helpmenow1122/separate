@@ -264,7 +264,7 @@ const CHATS = [
 // 유튜브 영상 목록
 const YOUTUBE = [
   { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], img:"images/fanmeeting.png", video:"",
-    duration:"30:27", views:"조회수 385만회", time:"6개월 전", likes:12000, desc:"#헌터예능 #도담 #포케\n\n본 영상은 '진짜 포케'의 유료 광고를 포함하고 있습니다.\nhttps://unreal/salad\n아무튼 헌터\nInstagram: @anyway_hunter\n\n도담 기승수 사육소\nInstagram: @Dodam_official"},
+    duration:"30:27", views:"조회수 385만회", time:"6개월 전", likes:12000, desc:"#헌터예능 #도담 #포케\n\n본 영상은 '진짜 포케'의 유료 광고를 포함하고 있습니다.\nhttps://unreal/salad\n\n아무튼 헌터\nInstagram: @anyway_hunter\n\n도담 기승수 사육소\nInstagram: @Dodam_official"},
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", img:"images/korea_wait.png", video:"",
     duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"#대한민국 #각성자관리실 #헌터\n본 캠페인은 헌터 협회와 함께합니다." },
   { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
@@ -275,7 +275,7 @@ const YOUTUBE = [
 const CHANNEL_AVATARS = {
   "아무튼 헌터": "images/you_hunter.png",
   "도담 기승수 사육소": "images/dodam.png",
-  "대한민국 각성자 관리실": "imgaes/korea.jpg",
+  "대한민국 각성자 관리실": "images/korea.jpg",
   "십이월":""
 };
 
