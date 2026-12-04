@@ -25,9 +25,9 @@ addViews(`
 </section>
 `);
 
-/* ---- 커뮤니티 ---- */
+
 let curPost=null, replyTarget=null;
-/* 댓글 트리를 끝까지(대댓글의 댓글까지) 순회 */
+
 const eachReply=(list,fn)=>(list||[]).forEach(c=>{ fn(c); eachReply(c.replies,fn); });
 function findItem(id){
   for(const p of S.posts){
@@ -43,42 +43,42 @@ function toggleLike(id){
 function countC(p){ let n=0; eachReply(p.comments,c=>{ if(!c.deleted) n++; }); return n; }
 const IC_UP=ic('thumb',14), IC_CM=ic('chat',14);
 let curBoard="review", wImgs=[];
-const MAX_PHOTOS=5;               // 글 하나에 올릴 수 있는 사진 수
+const MAX_PHOTOS=5;             
 const boardName=id=>BOARDS.find(b=>b.id===id).name;
 const isOff=id=>{ const b=BOARDS.find(b=>b.id===id); return !!(b&&b.off); };
-/* 사진 경로 처리: images를 배열 또는 글자 하나로 적어도 되고, 앞의 "/"나 "./", 공백/한글/작은따옴표가 있는 파일 이름도 처리합니다 */
+
 const imgList=p=>Array.isArray(p.images)?p.images:(p.images?[p.images]:[]);
-/* 글 본문 속 글자를 누르면 유튜브 영상으로 이동 (POST_LINKS: config.js) */
+
 function linkify(p){
   let h=esc(p.text);
   ((typeof POST_LINKS!=="undefined"&&POST_LINKS[p.id])||[]).forEach(l=>{
-    const re=new RegExp(esc(l.text).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");         // 대소문자 상관없이 찾음
+    const re=new RegExp(esc(l.text).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");         
     const act=l.url?`openExt(this.dataset.url)`:`openVideoFrom('${l.video}')`;
     h=h.replace(re,m=>`<a class="lnk" data-url="${esc(l.url||"")}" onclick="${act}">${m}</a>`);
   });
   return h;
 }
-function openExt(u){ if(u) window.open(u,"_blank","noopener"); }      // 실제 웹사이트 열기 (POST_LINKS의 url)
+function openExt(u){ if(u) window.open(u,"_blank","noopener"); }      
 function openVideoFrom(id){
   if(!YOUTUBE.find(v=>v.id===id)){ toast("영상을 찾을 수 없습니다"); return; }
-  openVideo(id); BACK.ytw="detail";          // 영상에서 뒤로가기 하면 이 글로 돌아옴
+  openVideo(id); BACK.ytw="detail";          
 }
-function imgFail(el){                                            // 사진을 못 찾으면 어떤 경로가 문제인지 화면에 표시
+function imgFail(el){                                         
   const d=document.createElement("div"); d.className="imgerr";
   d.innerHTML='사진을 불러올 수 없습니다<small>'+esc(el.getAttribute("src"))+'</small>'; el.replaceWith(d);
 }
-const phI=p=>imgList(p).length?`<span class="ph" title="사진">${ic('image',14)}</span>`:'';   // 사진이 있는 글: 제목/내용 맨 앞에 붙는 회색 사진 아이콘
+const phI=p=>imgList(p).length?`<span class="ph" title="사진">${ic('image',14)}</span>`:'';  
 const pv=p=>(p.title||p.text).replace(/\n/g," ");
 function renderBoards(){
   $("school").textContent=SCHOOL;
   const d=new Date(), dateStr=(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+"일월화수목금토"[d.getDay()]+")";
   const na="toast('접근할 수 없습니다')";
-  const hot=S.posts.filter(p=>!isOff(p.board)).sort((a,b)=>b.likes-a.likes);   // 막힌 게시판 글은 인기글/HOT에서 제외
+  const hot=S.posts.filter(p=>!isOff(p.board)).sort((a,b)=>b.likes-a.likes);  
   const sh=(t)=>`<div class="sh"><b>${t}</b><span class="mr" onclick="${na}">더보기 ${ic('right',12)}</span></div>`;
   const cnt=p=>`<span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span>`;
   let h=`<div class="card todo"><div class="ct">오늘의 할일</div><div class="cd">${dateStr}</div><div class="tb"><span onclick="${na}">${ic('plus',13)} 추가</span><span onclick="${na}">${ic('menu',13)} 전체 보기</span></div></div>`;
   h+=sh("즐겨찾는 게시판")+'<div class="card list">'+BOARDS.map(b=>{
-    const l=S.posts.find(p=>p.board===b.id);   // off 게시판도 미리보기는 보여주고, 눌렀을 때만 막음
+    const l=S.posts.find(p=>p.board===b.id);  
     return `<div class="bi" onclick="${b.off?"toast('접근할 수 없는 게시판입니다')":`openBoard('${b.id}')`}"><div class="bn">${b.name}</div><div class="bp">${l?esc(pv(l).slice(0,22)):''}</div>${l?'<i class="nb">N</i>':''}</div>`; }).join("")+'</div>';
   h+=sh("실시간 인기 글")+hot.filter(p=>!HOT_EXCLUDE.includes(p.id)).slice(0,2).map(p=>`<div class="card pcard" onclick="openPostFrom('${p.id}')"><div class="pt"><span class="pf s">${AV}</span><b>${esc(p.nick)}</b><span class="pd">${esc(p.time)}</span></div><div class="pc">${phI(p)}${esc(pv(p))}</div><div class="pb"><span>${boardName(p.board)}</span>${cnt(p)}</div></div>`).join("");
   h+=sh("최근 강의평")+LECTURES.map(l=>`<div class="card lec"><div class="stars">${"★".repeat(l.stars)}${"☆".repeat(5-l.stars)}</div><div class="lt"><b>${esc(l.course)}</b> ${esc(l.text)}</div></div>`).join("");
@@ -100,7 +100,7 @@ function renderFeed(){
       <div class="etm"><span>${esc(p.time)}</span><span>${esc(p.nick)}</span><span class="r"><b class="up">${IC_UP} ${p.likes}</b><b class="cc">${IC_CM} ${countC(p)}</b></span></div></div>`).join("");
   f.querySelectorAll(".clamp").forEach(el=>{ if(el.scrollHeight>el.clientHeight+1) el.nextElementSibling.style.display="block"; });
 }
-/* 사진 첨부 (최대 MAX_PHOTOS장, 자동 축소) */
+
 function renderPrev(){
   $("wprev").innerHTML=wImgs.map((u,i)=>`<div style="background-image:url('${u}')"><i onclick="wImgs.splice(${i},1);renderPrev()">×</i></div>`).join("");
   $("wcnt").textContent=wImgs.length+"/"+MAX_PHOTOS;
@@ -145,7 +145,8 @@ function renderDetail(){
   h+=threadHtml(p.comments,0);
   const b=$("dbody"), st=b.scrollTop; b.innerHTML=h; b.scrollTop=st;
 }
-/* 댓글(0단계) -> 대댓글(1단계) -> 대댓글의 댓글(2단계)... 단계마다 한 칸씩 들여쓰기 */
+
+/* 댓글 들여쓰기 */
 const pad=d=>d?`padding-left:${16+24*Math.min(d,5)}px`:'';
 const threadHtml=(list,d)=>(list||[]).map(c=>cmHtml(c,d)+threadHtml(c.replies,d+1)).join("");
 function cmHtml(c,depth){
@@ -161,7 +162,7 @@ function setReply(cid){
   if(cid){ const c=findItem(cid); $("rtxt").textContent=c.nick+" 님에게 답글 작성 중"; box.style.display="flex"; $("cin").focus(); }
   else box.style.display="none";
 }
-/* 한 글 안에서 내 닉네임은 항상 같고, 다른 사람과 겹치지 않음 */
+
 function nickFor(p){
   if(S.myNick[p.id]) return S.myNick[p.id];
   const used=new Set([p.nick]);
@@ -169,7 +170,7 @@ function nickFor(p){
   let n; do{ n=randNick(); }while(used.has(n));
   return S.myNick[p.id]=n;
 }
-/* ---- 삭제 (내가 쓴 글/댓글만) ---- */
+
 const isMine=(it,p)=>!!(it.mine || (S.myNick[p.id] && it.nick===S.myNick[p.id]));
 let sheetOk=null;
 function openSheet(msg,ok){ $("smsg").textContent=msg; sheetOk=ok; $("sheet").classList.add("on"); }
@@ -199,7 +200,7 @@ function submitComment(){
   const t=$("cin").value.trim(); if(!t) return;
   const p=S.posts.find(x=>x.id===curPost);
   const item={ id:uid(), nick:nickFor(p), text:t, likes:0, time:nowLabel(), mine:true };
-  if(replyTarget){   // 댓글/대댓글/대댓글의 댓글... 어디에든 답글 가능 (대상 바로 아래에 한 칸 더 들여써서 표시)
+  if(replyTarget){   
     const t=findItem(replyTarget);
     (t.replies=t.replies||[]).push(item);
   }
@@ -209,9 +210,9 @@ function submitComment(){
 }
 
 
-/* ---- 화면 등록 ---- */
+
 Object.assign(BACK,{ comm:"boards", boards:"home", write:"comm", detail:"comm" });
 ON_OPEN.boards = renderBoards;
 ON_BACK.comm   = renderFeed;
 ON_BACK.boards = renderBoards;
-ON_HIDE.detail = closeSheet;       // 글 상세를 떠나면 삭제 확인창 닫기
+ON_HIDE.detail = closeSheet;     
