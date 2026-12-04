@@ -259,7 +259,6 @@ const CHATS = [
 
 
 // 유튜브 영상 목록
-//  video: 재생할 영상 파일 경로(예: "videos/a.mp4"), 비우면 재생 불가 안내만 표시
 const YOUTUBE = [
   { id:"y1", title:"한 소장님의 두근두근 첫 과팅", channel:"아무튼 헌터", collab:["도담 기승수 사육소"], img:"images/fanmeeting.png", video:"",
     duration:"30:27", views:"조회수 385만회", time:"6개월 전", likes:12000, desc:"#헌터예능 #도담 #포케\n\n본 영상은 '진짜 포케'의 유료 광고를 포함하고 있습니다.\nhttps://unreal/salad\n아무튼 헌터\nInstagram: @anyway_hunter\n\n도담 기승수 사육소\nInstagram: @Dodam_official"},
