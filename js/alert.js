@@ -10,7 +10,7 @@
   const cand=S.sms.filter(c=>c.id===D.threadId||isAlertThread(c));
   let thread=cand.find(c=>c.id!=="disaster")||cand[0];
   if(cand.length>1){ S.sms=S.sms.filter(c=>c===thread||!cand.includes(c)); save(); }
-  if(thread) HIDDEN_THREADS.add(thread.id);                 // 팝업이 뜨기 전에는 목록에서 숨김
+
 
   const URL_RE=/(https?:\/\/[^\s]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:kr|com|net|org)\b[^\s]*)/gi;   // 주소는 파란색으로
   const WARN='<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3L22 20.5H2z" fill="#ff4b4b" stroke="#ff4b4b" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.6v5.2M12 17.4v.3" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>';
