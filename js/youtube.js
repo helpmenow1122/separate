@@ -1,6 +1,6 @@
-/* 유튜브: 영상 목록, 재생 화면 */
+
 addViews(`
-<!-- 유튜브 -->
+
 <section class="view" id="yt" style="top:34px;background:#fff">
   <div class="hdr"><span class="ytlogo"><i>${ic('play',10,true)}</i>YouTube</span><button onclick="toast('검색은 사용할 수 없습니다')">${ic('search',22)}</button></div>
   <div class="chips"><span>전체</span><span>음악</span><span>게임</span><span>실시간</span><span>뉴스</span><span>최근 업로드</span></div>
@@ -14,10 +14,10 @@ addViews(`
 </section>
 `);
 
-/* ---- 유튜브 ---- */
-/* 공동작업자(collab): 채널 아이콘이 겹쳐 보이고 이름이 "A 및 B"로 표시됩니다 */
+
+
 const ytNames=v=>{ const a=[v.channel,...(v.collab||[])]; return a.length===1?a[0]:a.length===2?a[0]+" 및 "+a[1]:a[0]+" 외 "+(a.length-1)+"개 채널"; };
-/* 채널 프로필 사진: CHANNEL_AVATARS(config.js)에 이미지 경로가 있으면 사진, 없으면 기본 사람 아이콘 */
+
 const chAv=(name,cls,st)=>{
   const u=((typeof CHANNEL_AVATARS!=="undefined"&&CHANNEL_AVATARS[name])||"").trim();
   return `<div class="av ${cls||''}" style="${st||''}${u?`;background:url('${imgSrc(u)}') center/cover`:''}">${u?'':AV}</div>`;
@@ -33,14 +33,14 @@ function renderYt(){
 }
 let curVid=null;
 function openVideo(id){
-  BACK.ytw="yt";                                  // 기본: 영상에서 뒤로가기 → 유튜브 목록
+  BACK.ytw="yt";                                
   curVid=YOUTUBE.find(x=>x.id===id);
   $("ytplayer").innerHTML=curVid.video
     ? `<video src="${curVid.video}" controls autoplay playsinline style="width:100%;aspect-ratio:16/9;background:#000;display:block"></video>`
     : `<div class="thumb" style="${pic(curVid)}"><div class="play" onclick="toast('동영상을 재생할 수 없습니다')">${ic('play',24,true)}</div></div>`;
   show("ytw"); renderYtw();
 }
-/* 채널 이름(공동작업자 포함)이 한 줄에 들어가도록 글씨 크기를 화면에 맞춰 줄임 (최소 9.5px) */
+
 function fitOneLine(el){
   if(!el) return; let f=13; el.style.fontSize=f+"px";
   while(el.scrollWidth>el.clientWidth&&f>9.5){ f-=0.5; el.style.fontSize=f+"px"; }
@@ -58,7 +58,7 @@ function ytLike(){ const k=curVid.id; if(S.liked[k]) delete S.liked[k]; else S.l
 function ytSub(){ const k="sub:"+curVid.channel; if(S.liked[k]) delete S.liked[k]; else S.liked[k]=1; save(); renderYtw(); }
 
 
-/* ---- 화면 등록 ---- */
+
 Object.assign(BACK,{ yt:"home", ytw:"yt" });
 ON_OPEN.yt = renderYt;
 ON_HIDE.ytw = ()=>{ $("ytplayer").innerHTML=""; };   // 재생 화면을 떠나면 영상 정지
