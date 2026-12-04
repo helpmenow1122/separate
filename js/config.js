@@ -239,7 +239,10 @@ const HOT_EXCLUDE = ["p41", "p42"];
 
 // 글 본문 속 글자를 누르면 유튜브 영상으로 이동
 //  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
-const POST_LINKS = {  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ]};
+const POST_LINKS = {
+  p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ],
+  p64: [ {text:"Kordle.kr", url:"https://kordle.kr" }]
+};
 
 // ===== 헌톡 설정 =====
 const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
@@ -314,6 +317,14 @@ const GALLERY = [
 
 
 // 문자
+//  name:   보낸 사람 / msgs: 대화 내용 (위에서부터 오래된 순서)
+//  msgs 항목: from("them"=받은 문자, "me"=내가 보낸 문자) / text / time("오후 2:10")
+//             date(선택) → 오늘이 아닌 날짜에 온 문자. 예) date:"12월 3일 수요일" / date:"2023년 7월 31일 월요일"
+//                          date가 같은 문자끼리 묶여서 대화방 안에 날짜 구분선으로 나오고, 목록에는 마지막 문자의 날짜(요일은 뺀 것)가 나옵니다.
+//                          date를 안 적으면 오늘 온 문자로 보고 목록에는 time이 나옵니다.
+//  대화 선택 항목: unread:4(안 읽은 문자 수 배지) / muted:true(알림 끔 아이콘) / badge:true(프로필 오른쪽 아래 파란 점)
+//                  avatar:"person"(기본 사람 아이콘) | "initial"(이름 첫 글자) | "images/로고.png"(사진)
+//                  readOnly:true(답장 입력칸 없음. 이름에 "재난"이 들어간 대화는 자동으로 입력칸이 없음)
 const SMS = [
   { id:"s1", name:"1544-nnnn", msgs:[{ from:"them", text:"[Web발신] 인증번호는 482913 입니다.", time:"오후 2:10" }] },
   { id:"s2", name:"택배", msgs:[{ from:"them", text:"고객님의 상품이 배송 완료되었습니다.", time:"오전 9:30" }] },
@@ -335,16 +346,19 @@ const DISASTER = {
 
 // 인터넷 던전 공략팀 모집 모바일 사이트
 const DUNGEON_CAFE = {
-  url:         "cafe.naver.com/dungeon_with",
-  logoMark:    "N",     
+  url: "cafe.naver.com/dungeon_with",
+  logoMark: "N",     
   serviceName: "cafe",  
   searchPlaceholder: "카페글 검색",
-  links:       ["카페홈", "내소식", "ㅎㅇㅎㅎ"],
+  links: ["카페홈", "내소식", "ㅎㅇㅎㅎ"],
   bannerSub:   "헌터들아 모여라!",
   bannerTitle: "던전 위드",
-  nav:         ["공지", "카페글", "인기글", "채팅"], // 초록색 메뉴 줄 (첫 번째가 선택된 메뉴)
+  nav: ["공지", "카페글", "인기글", "채팅"],
+  navActive:   1,     // 선택된 메뉴 번호
   welcomeTitle:"처음 오셨나요?",
   welcomeText: "헌터 등록증 인증 후 모집글 작성이 가능합니다. 실명이나 연락처는 게시하지 마세요.",
+  hotTitle:    "지금 많이 보는 글",
+  hot: [],            // "지금 많이 보는 글" 칸: 비워 두면(빈 []) 칸이 통째로 사라짐. 다시 쓰려면 글 제목들을 넣으세요
   shortcutTitle: "팀 모집 바로가기",
   shortcuts: [ { name:"팀원 구하기", count:1204 }, { name:"팀 구하기", count:234 }, { name:"장기 고정팀/팀원 구하기", count:17 } ],
   boardTitle:  "전체글보기",
