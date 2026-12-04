@@ -371,8 +371,6 @@ const DUNGEON_CAFE = {
   navActive:   1,     // 선택된 메뉴 번호
   welcomeTitle:"처음 오셨나요?",
   welcomeText: "헌터 등록증 인증 후 모집글 작성이 가능합니다. 실명이나 연락처는 게시하지 마세요.",
-  hotTitle:    "지금 많이 보는 글",
-  hot: [],            // "지금 많이 보는 글" 칸: 비워 두면(빈 []) 칸이 통째로 사라짐. 다시 쓰려면 글 제목들을 넣으세요
   shortcutTitle: "팀 모집 바로가기",
   shortcuts: [ { name:"팀원 구하기", count:1204 }, { name:"팀 구하기", count:234 }, { name:"장기 고정팀/팀원 구하기", count:17 } ],
   boardTitle:  "전체글보기",
