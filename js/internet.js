@@ -26,6 +26,7 @@ function renderWeb(){
       <main class="board">
         <section class="welcome-box"><div><strong>${esc(C.welcomeTitle)}</strong><p>${esc(C.welcomeText)}</p></div></section>
         <section class="quick-panels">
+          <div><h2>${esc(C.hotTitle)}</h2><ol>${(C.hot||[]).map((t,i)=>`<li><span>${i+1}</span><a>${esc(t)}</a></li>`).join("")}</ol></div>
           <div><h2>${esc(C.shortcutTitle)}</h2><ul class="shortcut-list">${(C.shortcuts||[]).map(s=>`<li><a>${esc(s.name)}</a><span>${esc(s.count)}</span></li>`).join("")}</ul></div>
         </section>
         <section class="board-section">
