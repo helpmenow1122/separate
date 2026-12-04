@@ -1,4 +1,3 @@
-/* 유튜브 */
 .ytlogo{display:flex;align-items:center;gap:4px;font-weight:700;font-size:18px;letter-spacing:-.5px}
 .ytlogo i{background:#f00;color:#fff;border-radius:6px;font-style:normal;font-size:10px;padding:3px 7px}
 .chips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;flex:none}
