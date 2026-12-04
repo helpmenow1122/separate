@@ -347,7 +347,7 @@ const DUNGEON_CAFE = {
   welcomeTitle:"처음 오셨나요?",
   welcomeText: "헌터 등록증 인증 후 모집글 작성이 가능합니다. 실명이나 연락처는 게시하지 마세요.",
   shortcutTitle: "팀 모집 바로가기",
-  shortcuts: [ { name:"팀원 구하기", count:1204 }, { name:"팀 구하기", count:234 }, { name:"장기 고정팀/팀원 구하기", count:17 } ],
+  shortcuts: [ { name:"팀원 구하기", count:1204 }, { name:"팀 구하기", count:756 }, { name:"장기 고정팀/팀원 구하기", count:125 } ],
   boardTitle:  "전체글보기",
   boardSub:    "새로운 글을 확인해 보세요.",
   notices: [{ label:"공지", title:"팀 모집글 작성 양식 및 인증 규정 안내", author:"매니저" }],
