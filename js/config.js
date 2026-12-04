@@ -1,19 +1,20 @@
-// 리디북스 외부링크
+// 리디북스
 const LINKS = {
   ridi: "https://ridibooks.com/books/2065016312"
 };
 
 
-// ===== 에브리타임 설정 =====
+
+// 에브리타임
 const SCHOOL = "S대학교";
 const COMM_ICON_IMG = "images/every.png";
 const LECTURES = [
   { course:"빅데이터의 이해 : 김서윤", stars:1, text:"이 교수님 강의는 듣지 마세요..." },
   { course:"독일어 기초 : 오민재", stars:4, text:"재밌어요. 학생들 수준에 맞게 잘 가르쳐 주십니다." },
   { course:"교육학개론 : 박지우", stars:3, text:"출첵 철저하십니다. 출튀 절대 못해요 시험 대신 레포트 제출하는거라 미리 해두면 시험..." }];
-const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];   // 교내 소식
+const NEWS = ["2학기 셔틀버스 시간표 안내","도서관 운영시간 변경","공학관 공사 안내"];
 
-// 게시판 목록 (off:true 안 열리는 게시판) 
+// 게시판 목록
 const BOARDS = [
   { id:"review", name:"♥후기♥" },
   { id:"free",   name:"자유게시판" },
@@ -22,12 +23,11 @@ const BOARDS = [
   { id:"qna",    name:"질문게시판" },
   { id:"secret", name:"비밀게시판" },
   { id:"grad",   name:"졸업생게시판" },
-  { id:"h-rps",  name:"헌페스게시판", off:true }
-];
+  { id:"h-rps",  name:"헌페스게시판", off:true }];
 
 // 초기 게시글
 const SEED_POSTS = [
-  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학가는게 너무 보고싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까? 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n현재 자유·질문·비밀·졸업생게시판이 활성화 되어있습니다.\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진입니다.", likes:0, time:"12월 5일", comments:[] },
+  { id:"p1", board:"review", nick:"례다", text:"안녕하세요.\n원래 이런 건 회지에 적어야 하는데 몽가 부끄러워서 여기다 적어봅니다.\n유진이 대학 가는게 너무 보고 싶었는데 작가님이 언급만 하고 가신 바람에 저만 홀로 남겨졌지 뭡니까? 그래서 써버렸어요.\n팬미팅은 제 이뤄질 수 없는 사심이었고요.......\n아무튼 글 읽어주시고 이 페이지에 방문해주셔서 감사합니다!\n♡우리 평생 스급해요♡\n\n현재 자유·질문·비밀·졸업생게시판이 활성화 되어있습니다. 일부 앱도 둘러보실 수 있게 만들어놨어요.(사실 안 되는게 더 많아요.)\n\n당연한거지만 S대학교는 동이니셜(?)대학들과 관련 없음을 밝힙니다! 이름들도 가명입니다.\n모든 글은 제가 썼고, 사진도 제가 찍은 실제 사진들이며 그 외는 unsplash 사이트에서 가져와 포토샵으로 직접 편집했습니다.", likes:0, time:"12월 5일", comments:[] },
 //자유게시판
   { id:"p14", board:"free", nick:"S222", title:"저번에 한윶 팬밑 다녀온 사람들아 이번에 새로 뜬 도담 굿즈 그때 미리 받은거 맞음?", text:"ㅈㄱㄴ", likes:2, time:"5월 29일",
     comments:[
@@ -237,28 +237,12 @@ const SEED_POSTS = [
 // 실시간 인기 글 탭 제외 글
 const HOT_EXCLUDE = ["p41", "p42"];
 
-// 글 본문 속 글자를 누르면 유튜브 영상으로 이동
-//  글id: [ { text:"본문에 있는 글자(똑같이)", video:"이동할 영상 id" } ]
+// url 이동
 const POST_LINKS = {
   p11: [ { text:"https://youtu.be/HpdY2cdljd7a", video:"y1" } ],
   p64: [ {text:"Kordle.kr", url:"https://kordle.kr" }]
 };
 
-// ===== 헌톡 설정 =====
-const ME = { name: "나" };          // 헌톡에서 보이는 내 이름
-
-// 헌톡 친구 + 채팅방 (from:"them"=상대, "me"=나)
-const CHATS = [
-  { id:"k1", name:"김헌터", status:"조용히 해, 들키면 안 돼.", unread:2,
-    msgs:[
-      { from:"them", text:"여기서 얘기하는 건 위험해.", time:"오후 3:12" },
-      { from:"them", text:"조용히 해, 들키면 안 돼.", time:"오후 3:13" }
-    ]},
-  { id:"k2", name:"엄마", status:"밥은 먹었니?", unread:0,
-    msgs:[ { from:"them", text:"밥은 먹었니?", time:"오전 11:02" } ]},
-  { id:"k3", name:"단톡방 (5)", status:"내일 몇 시에 모여?", unread:5,
-    msgs:[ { from:"them", who:"이도윤", text:"내일 몇 시에 모여?", time:"오후 1:40" } ]}
-];
 
 
 // 유튜브 영상 목록
@@ -268,16 +252,15 @@ const YOUTUBE = [
   { id:"y2", title:"던전 갈 때 '이것' 꼭 챙겨가세요!", channel:"대한민국 각성자 관리실", img:"images/korea_wait.png", video:"",
     duration:"8:21", views:"조회수 67만회", time:"2년 전", likes:1475, desc:"#대한민국 #각성자관리실 #헌터\n본 캠페인은 헌터 협회와 함께합니다." },
   { id:"y3", title:"노동요 플레이리스트", channel:"십이월", img:"images/5.PNG", video:"",
-    duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }
-];
+    duration:"1:00:00", views:"조회수 88만회", time:"1개월 전", likes:9800, desc:"파이팅" }];
 
 // 유튜브 채널 프로필 사진
 const CHANNEL_AVATARS = {
   "아무튼 헌터": "images/you_hunter.png",
   "도담 기승수 사육소": "images/dodam.png",
   "대한민국 각성자 관리실": "images/korea.jpg",
-  "십이월":""
-};
+  "십이월":""};
+
 
 
 // 인스타그램 게시물
@@ -285,11 +268,11 @@ const INSTA = [
   { id:"i1", user:"Dodam_official", img:"images/goods.png",
     caption:"6월 신상 굿즈(여름 휴가.Ver)를 소개합니다!", likes:25000, time:"6개월 전", comments:[{user:"that_is_mine", text:"이거 못가지면 저 죽어요"}] },
   { id:"i2", user:"some_one", img:"images/newHunter.png",
-    caption:"헌터증 발급!", likes:42, time:"어제", comments:[{user:"C_Class_Hunter", text:"ㅊㅋㅊㅋ"}] }
-];
+    caption:"헌터증 발급!", likes:42, time:"어제", comments:[{user:"C_Class_Hunter", text:"ㅊㅋㅊㅋ"}] }];
 
 
-// 갤러리 사진
+
+// 갤러리
 const GALLERY = [
   { id:"g1", img:"images/20181015.png", title:"IMG_0083", date:"2018년 10월 15일" },
   { id:"g2", img:"images/20181107.png", title:"IMG_0100", date:"2018년 11월 7일" },
@@ -312,19 +295,11 @@ const GALLERY = [
   { id:"g19", img:"images/20220425_2.png", title:"IMG_0851", date:"2022년 4월 25일" },
   { id:"g20", img:"images/20220425_3.png", title:"IMG_0851", date:"2022년 4월 25일" },
   { id:"g21", img:"images/20241220.png", title:"IMG_7000", date:"2024년 12월 20일" },
-  { id:"g22", img:"images/20241220_2.png", title:"IMG_7000", date:"2024년 12월 20일" }
-];
+  { id:"g22", img:"images/20241220_2.png", title:"IMG_7000", date:"2024년 12월 20일" }];
+
 
 
 // 문자
-//  name:   보낸 사람 / msgs: 대화 내용 (위에서부터 오래된 순서)
-//  msgs 항목: from("them"=받은 문자, "me"=내가 보낸 문자) / text / time("오후 2:10")
-//             date(선택) → 오늘이 아닌 날짜에 온 문자. 예) date:"12월 3일 수요일" / date:"2023년 7월 31일 월요일"
-//                          date가 같은 문자끼리 묶여서 대화방 안에 날짜 구분선으로 나오고, 목록에는 마지막 문자의 날짜(요일은 뺀 것)가 나옵니다.
-//                          date를 안 적으면 오늘 온 문자로 보고 목록에는 time이 나옵니다.
-//  대화 선택 항목: unread:4(안 읽은 문자 수 배지) / muted:true(알림 끔 아이콘) / badge:true(프로필 오른쪽 아래 파란 점)
-//                  avatar:"person"(기본 사람 아이콘) | "initial"(이름 첫 글자) | "images/로고.png"(사진)
-//                  readOnly:true(답장 입력칸 없음. 이름에 "재난"이 들어간 대화는 자동으로 입력칸이 없음)
 const SMS = [
   { id:"s3", name:"엄마", msgs:[{ from:"them", text:"닭강정 사와", date:"12월 4일 금요일", time:"오후 4:10" },
                                 { from:"me", text:"넹", date:"12월 4일 금요일", time:"오후 4:10" }] },
@@ -354,11 +329,11 @@ const DISASTER = {
   title:    "긴급재난문자",
   sender:   "헌터협회",
   text:     "[대한민국 헌터 협회] 경기도 용인에서 A급 추정 던전 브레이크가 발생했습니다. 반경 2km 이내 주민께서는 즉시 인근 대피소로 이동하시고, 안내가 있을 때까지 외출을 삼가시기 바랍니다.",
-  vibrate:  true
-};
+  vibrate:  true};
 
 
-// 인터넷 던전 공략팀 모집 모바일 사이트
+
+// 인터넷 - 던전 공략팀 모집 모바일 사이트
 const DUNGEON_CAFE = {
   url: "cafe.naver.com/dungeon_with",
   logoMark: "N",     
@@ -393,6 +368,3 @@ const DUNGEON_CAFE = {
   footerLinks: ["카페 이용약관", "게시중단 요청"],
   footerText:  "카페 내 공략 모집은 회원 간 정보 교환이며, 실제 진입 허가는 헌터 협회에서 확인하세요."
 };
-
-
-/* ===================================================== */
