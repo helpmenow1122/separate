@@ -40,7 +40,7 @@ button,input,textarea{font-family:inherit}
 .tabs div.on{color:#222;font-weight:700}
 .tabs div span{display:block;font-size:20px}
 .av{width:46px;height:46px;border-radius:17px;background:#c3c8d0;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;overflow:hidden}
-.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;padding:8px 16px;border-radius:18px;opacity:0;transition:.3s;pointer-events:none;z-index:200}
+.toast{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;font-size:13px;padding:8px 16px;border-radius:18px;opacity:0;transition:.3s;pointer-events:none;z-index:200;white-space:nowrap}
 .toast.on{opacity:1}
 .pic{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:90px;background-size:cover;background-position:center}
 .ico{overflow:hidden;box-shadow:0 3px 8px rgba(0,0,0,.3)}
